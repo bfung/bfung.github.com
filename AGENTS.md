@@ -51,6 +51,7 @@ Working instructions for this repository — Benson Fung's personal site.
 - Typography: Outfit for headings, Inter for body, each with system-ui fallbacks. No icon fonts; use inline SVG where icons are needed.
 - Layout: fluid, responsive, mobile-first. The resume page has a dedicated print stylesheet — keep print output clean.
 - Accessibility: semantic HTML, skip-to-content link, real `alt` text on images, keyboard-reachable controls.
+- Buttons inside `.guide-article` lose their label colour: its `a` rule (class + element) outranks `.btn-primary`/`.btn-secondary`, so a primary button's text comes out accent-on-accent and unreadable. Keep draggable/button links outside `.guide-article` (a plain `<section>` works); prose lists inside it keep their numbering that way too.
 - SEO basics live in the shared layout: canonical URL, Open Graph + Twitter cards, JSON-LD Person schema, `sitemap.xml`, `robots.txt`. Keep metadata current when URLs or page purposes change.
 
 ## Vibe themes (site-wide, since 2026-11-14)
