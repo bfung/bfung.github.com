@@ -359,7 +359,10 @@
     var dotsTrace = {
       type: 'scatter',
       mode: 'markers',
-      name: 'Longer-run dots',
+      // Short names so the horizontal legend below the chart fits on
+      // one row even on a phone; the section heading already says
+      // Longer run, and the hover text spells it out in full.
+      name: 'Dots',
       x: rows.map(function (d) { return d.vintage; }),
       y: rows.map(function (d) { return d.rate; }),
       text: rows.map(function (d) {
@@ -388,7 +391,7 @@
     var medianTrace = {
       type: 'scatter',
       mode: 'lines+markers',
-      name: 'Longer-run median',
+      name: 'Median',
       x: meds.map(function (m) { return m.vintage; }),
       y: meds.map(function (m) { return m.median_derived; }),
       text: meds.map(function (m) {
@@ -406,11 +409,19 @@
     };
     var layout = {
       autosize: true,
-      margin: { l: 56, r: 16, t: 12, b: 48 },
+      // Bottom margin makes room for the legend below the x-axis title:
+      // the legend used to sit inside the plot at top-right, covering
+      // the latest vintages and squeezing the plot horizontally.
+      margin: { l: 56, r: 16, t: 12, b: 88 },
       paper_bgcolor: 'rgba(0,0,0,0)',
       plot_bgcolor: 'rgba(0,0,0,0)',
       font: { color: t.text, family: 'Inter, system-ui, sans-serif', size: isNarrow() ? 13 : 12 },
-      legend: { font: { size: isNarrow() ? 13 : 12 } },
+      legend: {
+        orientation: 'h',
+        x: 0.5, xanchor: 'center',
+        y: -0.22, yanchor: 'top',
+        font: { size: isNarrow() ? 13 : 12 }
+      },
       xaxis: {
         title: 'SEP vintage',
         nticks: isNarrow() ? 5 : 10,
