@@ -36,7 +36,7 @@
   var plottedLr = false;
 
   var vintageMin = '2012-01-25';
-  var vintageMax = '2026-09-16';
+  var vintageMax = '2026-12-09';
   var yearMin = 2012;
   var yearMax = 2029;
   var showMedian = true;
@@ -538,7 +538,7 @@
   medianToggle.addEventListener('change', readControls);
   lrToggle.addEventListener('change', readControls);
   resetBtn.addEventListener('click', function () {
-    vintageMin = '2012-01-25'; vintageMax = '2026-09-16';
+    vintageMin = '2012-01-25'; vintageMax = '2026-12-09';
     yearMin = 2012; yearMax = 2029;
     showMedian = true; showLr = true;
     vMinInput.value = vintageMin; vMaxInput.value = vintageMax;
