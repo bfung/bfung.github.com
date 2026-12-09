@@ -81,7 +81,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="/assets/css/style.css?v=57166ed4">
+    <link rel="stylesheet" href="/assets/css/style.css?v=5df24800">
 
     <!-- Vibe theme tokens: unlayered, so they override style.css's
          layered theme tokens whenever data-vibe is set. No effect
@@ -165,11 +165,8 @@
     <main id="main-content" class="content-wrapper">
       
 <section class="hero-section fdp-hero" style="text-align: left; align-items: flex-start;">
-  <p class="hero-tagline" style="margin-bottom: 0.5rem;">Fed Dot Plots in 3D</p>
-  <h1>Fourteen years of dot plots, in one cloud</h1>
-  <p class="hero-sub" style="max-width: 680px;">
-    Every dot from every FOMC Summary of Economic Projections since January 2012.
-  </p>
+  <h1 class="hero-tagline" style="margin-bottom: 0.5rem;">Fed Dot Plots in 3D</h1>
+  <p class="fdp-freshness" id="fdp-freshness">Updated Dec 9, 2026 · <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Next SEP Mar 17, 2027</a></p>
 </section>
 
 <section id="fdp" data-json="/assets/data/fed-dot-plots.json?v=127bf693" aria-label="Fed dot plots 3D chart">
@@ -246,13 +243,12 @@
   <h2>Sources</h2>
   <ul class="fdp-sources">
     <li><a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm">Federal Reserve — FOMC Summary of Economic Projections</a>, Figure 2 data tables + Table 1 (retrieved Dec. 9, 2026)</li>
-    <li>Next SEP: Mar. 17, 2027 — <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Fed meeting calendars</a></li>
     <li><a href="/assets/data/fed-dot-plots.json?v=127bf693">Download the JSON data</a></li>
   </ul>
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.3/plotly.min.js" charset="utf-8" defer></script>
-<script src="/assets/js/fed-dot-plots.js?v=2093c1a1" defer></script>
+<script src="/assets/js/fed-dot-plots.js?v=1a546b3f" defer></script>
 
     </main>
 

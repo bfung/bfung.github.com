@@ -1675,6 +1675,9 @@
   /* Tight spacing: the hero already carries the page's top rhythm, so the
      Fed page keeps its own gaps small and lets the chart lead. */
   .fdp-hero { padding-bottom: var(--space-md); }
+  /* Freshness line under the title: one muted line, pulled up under the
+     title like .hero-sub so the chart still leads. */
+  .fdp-freshness { color: var(--color-text-muted); font-size: 0.9rem; margin-top: calc(-1 * var(--space-lg) + var(--space-sm)); margin-bottom: 0; }
   .fdp-filters { margin: 0 0 var(--space-md); }
   .fdp-filters summary { cursor: pointer; font-weight: 700; padding: 0.6rem 0.8rem; border: 1.5px solid var(--color-border); border-radius: 12px; background: var(--color-card); }
   .fdp-filters .afm-controls { margin: var(--space-md) 0 0; }
