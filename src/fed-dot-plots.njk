@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 title: Fed Dot Plots in 3D | Benson Fung
-description: Every FOMC dot plot since 2012 as an interactive 3D scatter — 59 vintages, 4,627 dots — with the median path and the longer-run neutral rate alongside.
+description: Every FOMC dot plot since 2012 as an interactive 3D scatter — 60 vintages, 4,715 dots — with the median path and the longer-run neutral rate alongside.
 ---
 
 <section class="hero-section fdp-hero" style="text-align: left; align-items: flex-start;">
@@ -18,10 +18,10 @@ description: Every FOMC dot plot since 2012 as an interactive 3D scatter — 59 
     <div class="afm-controls">
     <div class="afm-row">
       <label>SEP vintage from
-        <input type="date" id="fdp-vintage-min" value="2012-01-25" min="2012-01-25" max="2026-09-16" aria-label="Earliest SEP vintage">
+        <input type="date" id="fdp-vintage-min" value="2012-01-25" min="2012-01-25" max="2026-12-09" aria-label="Earliest SEP vintage">
       </label>
       <label>to
-        <input type="date" id="fdp-vintage-max" value="2026-09-16" min="2012-01-25" max="2026-09-16" aria-label="Latest SEP vintage">
+        <input type="date" id="fdp-vintage-max" value="2026-12-09" min="2012-01-25" max="2026-12-09" aria-label="Latest SEP vintage">
       </label>
     </div>
     <div class="afm-row">
@@ -71,7 +71,7 @@ description: Every FOMC dot plot since 2012 as an interactive 3D scatter — 59 
     <div class="afm-detail" id="fdp-lr-detail"></div>
   </div>
 
-  <h2>Latest SEP — September 16, 2026: medians</h2>
+  <h2>Latest SEP — December 9, 2026: medians</h2>
   <div class="afm-table-wrap">
     <table class="afm-table" id="fdp-table">
       <thead>
@@ -85,8 +85,8 @@ description: Every FOMC dot plot since 2012 as an interactive 3D scatter — 59 
 
   <h2>Sources</h2>
   <ul class="fdp-sources">
-    <li><a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm">Federal Reserve — FOMC Summary of Economic Projections</a>, Figure 2 data tables + Table 1 (retrieved Nov. 20, 2026)</li>
-    <li>Next SEP: Dec. 9, 2026 — <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Fed meeting calendars</a></li>
+    <li><a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm">Federal Reserve — FOMC Summary of Economic Projections</a>, Figure 2 data tables + Table 1 (retrieved Dec. 9, 2026)</li>
+    <li>Next SEP: Mar. 17, 2027 — <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Fed meeting calendars</a></li>
     <li><a href="{{ '/assets/data/fed-dot-plots.json' | cacheBust }}">Download the JSON data</a></li>
   </ul>
 </section>

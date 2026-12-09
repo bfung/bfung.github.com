@@ -4,36 +4,36 @@
   "source": "Federal Reserve, FOMC Summary of Economic Projections (SEP) projection materials, Figure 2 data tables (accessible HTML version), plus Table 1 memo line for the federal funds rate where available",
   "source_url_pattern": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl{yyyymmdd}.htm",
   "source_name": "Federal Reserve \u2014 FOMC Summary of Economic Projections",
-  "retrieved": "2026-11-20",
+  "retrieved": "2026-12-09",
   "coverage": {
    "first_vintage": "2012-01-25",
-   "last_vintage": "2026-09-16",
-   "n_vintages": 59,
+   "last_vintage": "2026-12-09",
+   "n_vintages": 60,
    "target_years": "2012-2029 plus Longer run"
   },
   "totals": {
-   "dots": 4627,
-   "dots_calendar_years": 3621,
-   "dots_longer_run": 1006,
-   "count_rows": 1581,
-   "count_rows_calendar_years": 1206,
-   "count_rows_longer_run": 375,
-   "median_rows": 265,
-   "median_rows_calendar_years": 206,
-   "median_rows_longer_run": 59
+   "dots": 4715,
+   "dots_calendar_years": 3691,
+   "dots_longer_run": 1024,
+   "count_rows": 1604,
+   "count_rows_calendar_years": 1221,
+   "count_rows_longer_run": 383,
+   "median_rows": 270,
+   "median_rows_calendar_years": 210,
+   "median_rows_longer_run": 60
   },
   "unit": "Midpoint of target range or target level for the federal funds rate, percent",
   "rounding": "Dots are the Fed's published Figure 2 table values, rounded to the nearest 1/8 percentage point (1/4 point in 2012-2013, when the table used target levels), not the unrounded submissions. Published Table 1 medians are rounded to 0.1 percentage point; derived medians are exact on the 1/8-point grid.",
   "anonymity": "Dots are anonymous: no dot can be attributed to a person and no person's dots can be connected across vintages. This dataset shows the distribution moving over time, never an individual's path.",
-  "median_note": "median_derived is computed from the dots for every (vintage, target_year). median_published is the Fed's Table 1 median and exists only for the 40 vintages from Sep 2016 onward (Table 1 is not in the accessible HTML before Sep 2016); for the 19 earlier vintages median_published is null and median_source is 'derived'. Never present a derived pre-Sep-2016 median as published.",
+  "median_note": "median_derived is computed from the dots for every (vintage, target_year). median_published is the Fed's Table 1 median and exists only for the 41 vintages from Sep 2016 onward (Table 1 is not in the accessible HTML before Sep 2016); for the 19 earlier vintages median_published is null and median_source is 'derived'. Never present a derived pre-Sep-2016 median as published.",
   "longer_run": {
    "target_year": "LR",
    "handling": "Longer run has no calendar year and is NOT mapped to a fake year. Its dots and medians live in the separate `longer_run` section of this file; render them as a clearly labelled separate trace/plane or companion strip, never silently plotted at a calendar year such as 2030."
   },
-  "next_sep": "2026-12-09",
-  "next_sep_note": "Next SEP expected with the Dec 8-9, 2026 FOMC meeting. After it is published, re-run parse.py then assemble.py to add vintage 2026-12-09.",
+  "next_sep": "2027-03-17",
+  "next_sep_note": "Next SEP expected with the Mar 16-17, 2027 FOMC meeting. After it is published, re-run parse.py then assemble.py to add vintage 2027-03-17.",
   "notes": [
-   "Participant counts vary (14-19 per vintage-year); this is real, not missing data \u2014 seats vacant, and in 2026 only 18 participants submitted (Chair Warsh did not submit projections). In Jun/Sep 2026 one participant submitted no 2028/2029 dots.",
+   "Participant counts vary (14-19 per vintage-year); this is real, not missing data \u2014 seats vacant, and in 2026 only 18 participants submitted (Chair Warsh did not submit projections). In Jun/Sep/Dec 2026 one participant submitted no 2028/2029 dots.",
    "The Longer run column is usually one dot short of the year columns (one participant does not submit a longer-run projection).",
    "Empty = zero dots. Nothing is invented, interpolated, or imputed.",
    "A dot is a participant's view of appropriate policy under their own outlook, not a forecast of what the Committee will do \u2014 do not plot a prediction-accuracy line from this dataset alone.",
@@ -1337,6 +1337,29 @@
    "longer_run_median_published": 3.2,
    "projection_materials_url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm",
    "press_release_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916b.htm"
+  },
+  {
+   "vintage": "2026-12-09",
+   "meeting_dates": "December 8-9, 2026",
+   "target_years": [
+    2026,
+    2027,
+    2028,
+    2029,
+    "LR"
+   ],
+   "n_participants_by_year": {
+    "2026": 18,
+    "2027": 18,
+    "2028": 17,
+    "2029": 17,
+    "LR": 18
+   },
+   "total_dots": 88,
+   "longer_run_median_derived": 3.4375,
+   "longer_run_median_published": 3.4,
+   "projection_materials_url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+   "press_release_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm"
   }
  ],
  "dots": [
@@ -8575,6 +8598,96 @@
    "target_year": 2029,
    "rate": 3.875,
    "count": 3
+  },
+  {
+   "vintage": "2026-12-09",
+   "target_year": 2026,
+   "rate": 4.125,
+   "count": 18
+  },
+  {
+   "vintage": "2026-12-09",
+   "target_year": 2027,
+   "rate": 3.625,
+   "count": 1
+  },
+  {
+   "vintage": "2026-12-09",
+   "target_year": 2027,
+   "rate": 4.625,
+   "count": 9
+  },
+  {
+   "vintage": "2026-12-09",
+   "target_year": 2027,
+   "rate": 4.875,
+   "count": 8
+  },
+  {
+   "vintage": "2026-12-09",
+   "target_year": 2028,
+   "rate": 3.625,
+   "count": 1
+  },
+  {
+   "vintage": "2026-12-09",
+   "target_year": 2028,
+   "rate": 3.875,
+   "count": 5
+  },
+  {
+   "vintage": "2026-12-09",
+   "target_year": 2028,
+   "rate": 4.125,
+   "count": 5
+  },
+  {
+   "vintage": "2026-12-09",
+   "target_year": 2028,
+   "rate": 4.375,
+   "count": 2
+  },
+  {
+   "vintage": "2026-12-09",
+   "target_year": 2028,
+   "rate": 4.625,
+   "count": 3
+  },
+  {
+   "vintage": "2026-12-09",
+   "target_year": 2028,
+   "rate": 4.875,
+   "count": 1
+  },
+  {
+   "vintage": "2026-12-09",
+   "target_year": 2029,
+   "rate": 3.125,
+   "count": 2
+  },
+  {
+   "vintage": "2026-12-09",
+   "target_year": 2029,
+   "rate": 3.375,
+   "count": 3
+  },
+  {
+   "vintage": "2026-12-09",
+   "target_year": 2029,
+   "rate": 3.625,
+   "count": 4
+  },
+  {
+   "vintage": "2026-12-09",
+   "target_year": 2029,
+   "rate": 3.875,
+   "count": 6
+  },
+  {
+   "vintage": "2026-12-09",
+   "target_year": 2029,
+   "rate": 4.125,
+   "count": 2
   }
  ],
  "medians": [
@@ -13001,6 +13114,102 @@
     2.9,
     3.9
    ]
+  },
+  {
+   "vintage": "2026-12-09",
+   "target_year": 2026,
+   "n_dots": 18,
+   "median_derived": 4.125,
+   "median_published": 4.1,
+   "median_source": "published",
+   "central_tendency_derived": [
+    4.125,
+    4.125
+   ],
+   "range_derived": [
+    4.125,
+    4.125
+   ],
+   "central_tendency_published": [
+    4.1,
+    4.1
+   ],
+   "range_published": [
+    4.1,
+    4.1
+   ]
+  },
+  {
+   "vintage": "2026-12-09",
+   "target_year": 2027,
+   "n_dots": 18,
+   "median_derived": 4.625,
+   "median_published": 4.6,
+   "median_source": "published",
+   "central_tendency_derived": [
+    4.625,
+    4.875
+   ],
+   "range_derived": [
+    3.625,
+    4.875
+   ],
+   "central_tendency_published": [
+    4.6,
+    4.9
+   ],
+   "range_published": [
+    3.6,
+    4.9
+   ]
+  },
+  {
+   "vintage": "2026-12-09",
+   "target_year": 2028,
+   "n_dots": 17,
+   "median_derived": 4.125,
+   "median_published": 4.1,
+   "median_source": "published",
+   "central_tendency_derived": [
+    3.875,
+    4.625
+   ],
+   "range_derived": [
+    3.625,
+    4.875
+   ],
+   "central_tendency_published": [
+    3.9,
+    4.6
+   ],
+   "range_published": [
+    3.6,
+    4.9
+   ]
+  },
+  {
+   "vintage": "2026-12-09",
+   "target_year": 2029,
+   "n_dots": 17,
+   "median_derived": 3.625,
+   "median_published": 3.6,
+   "median_source": "published",
+   "central_tendency_derived": [
+    3.375,
+    3.875
+   ],
+   "range_derived": [
+    3.125,
+    4.125
+   ],
+   "central_tendency_published": [
+    3.4,
+    3.9
+   ],
+   "range_published": [
+    3.1,
+    4.1
+   ]
   }
  ],
  "longer_run": {
@@ -15257,6 +15466,54 @@
     "target_year": "LR",
     "rate": 3.875,
     "count": 2
+   },
+   {
+    "vintage": "2026-12-09",
+    "target_year": "LR",
+    "rate": 3.0,
+    "count": 3
+   },
+   {
+    "vintage": "2026-12-09",
+    "target_year": "LR",
+    "rate": 3.125,
+    "count": 1
+   },
+   {
+    "vintage": "2026-12-09",
+    "target_year": "LR",
+    "rate": 3.25,
+    "count": 2
+   },
+   {
+    "vintage": "2026-12-09",
+    "target_year": "LR",
+    "rate": 3.375,
+    "count": 3
+   },
+   {
+    "vintage": "2026-12-09",
+    "target_year": "LR",
+    "rate": 3.5,
+    "count": 3
+   },
+   {
+    "vintage": "2026-12-09",
+    "target_year": "LR",
+    "rate": 3.625,
+    "count": 3
+   },
+   {
+    "vintage": "2026-12-09",
+    "target_year": "LR",
+    "rate": 3.875,
+    "count": 2
+   },
+   {
+    "vintage": "2026-12-09",
+    "target_year": "LR",
+    "rate": 4.0,
+    "count": 1
    }
   ],
   "medians": [
@@ -16522,6 +16779,30 @@
     "range_published": [
      2.9,
      3.9
+    ]
+   },
+   {
+    "vintage": "2026-12-09",
+    "target_year": "LR",
+    "n_dots": 18,
+    "median_derived": 3.438,
+    "median_published": 3.4,
+    "median_source": "published",
+    "central_tendency_derived": [
+     3.125,
+     3.625
+    ],
+    "range_derived": [
+     3.0,
+     4.0
+    ],
+    "central_tendency_published": [
+     3.1,
+     3.6
+    ],
+    "range_published": [
+     3.0,
+     4.0
     ]
    }
   ]
