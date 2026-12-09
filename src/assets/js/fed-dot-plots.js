@@ -30,6 +30,9 @@
 
   var DAY = 24 * 60 * 60 * 1000;
   var EPOCH = Date.UTC(2012, 0, 25); // first vintage, Jan 25 2012
+  // The viewer's current year, so the highlight follows the calendar
+  // rather than a hard-coded year that goes stale.
+  var CURRENT_YEAR = new Date().getFullYear();
   var MEDIAN_COLOR = '#d97706';
   var data = null;
   var plotted3d = false;
@@ -232,8 +235,54 @@
     };
   }
 
+  function yTicks() {
+    // Target-year ticks, with the current year always present and
+    // starred so it is easy to find — even on narrow screens, where the
+    // every-4-years ticks would otherwise skip it.
+    var years = [];
+    var step = isNarrow() ? 4 : 2;
+    for (var y = 2012; y <= 2028; y += step) years.push(y);
+    if (CURRENT_YEAR >= 2012 && CURRENT_YEAR <= 2029 && years.indexOf(CURRENT_YEAR) === -1) {
+      years.push(CURRENT_YEAR);
+    }
+    years.sort(function (a, b) { return a - b; });
+    return {
+      vals: years,
+      text: years.map(function (y) {
+        return y === CURRENT_YEAR ? y + ' ★' : String(y);
+      })
+    };
+  }
+
+  function buildCurrentYearPlane(t) {
+    // A faint vertical sheet at the current target year, cutting through
+    // the cloud so that year's slice is visible at a glance. mesh3d, not
+    // a surface trace: a surface is z = f(x, y) and cannot stand
+    // vertical at a constant y. Appended last in render3d so the dots
+    // stay curve 0 for tap-to-inspect; it carries no customdata, so
+    // clicks on it are ignored.
+    if (CURRENT_YEAR < 2012 || CURRENT_YEAR > 2029 || !data.vintages.length) return null;
+    var lastVintage = data.vintages[data.vintages.length - 1].vintage;
+    var maxDays = (parseDate(lastVintage) - EPOCH) / DAY;
+    return {
+      type: 'mesh3d',
+      x: [0, maxDays, maxDays, 0],
+      y: [CURRENT_YEAR, CURRENT_YEAR, CURRENT_YEAR, CURRENT_YEAR],
+      z: [-0.5, -0.5, 6.5, 6.5],
+      i: [0, 0],
+      j: [1, 2],
+      k: [2, 3],
+      color: t.accent,
+      opacity: 0.07,
+      hoverinfo: 'skip',
+      showlegend: false,
+      lighting: { ambient: 1, diffuse: 0, specular: 0 }
+    };
+  }
+
   function layout3d(t) {
     var ticks = isNarrow() ? narrowTicks() : yearlyTicks();
+    var yticks = yTicks();
     var narrow = isNarrow();
     return {
       autosize: true,
@@ -255,7 +304,7 @@
         yaxis: {
           title: 'Target year',
           range: [2011.5, 2029.5],
-          dtick: narrow ? 4 : 2,
+          tickvals: yticks.vals, ticktext: yticks.text,
           gridcolor: t.grid, zerolinecolor: t.grid,
           tickfont: { size: narrow ? 12 : 11 }, titlefont: { size: narrow ? 13 : 12 }
         },
@@ -279,6 +328,8 @@
     var rows = filteredDots();
     var traces = [buildDotsTrace(rows, medians)];
     if (showMedian) traces = traces.concat(buildMedianTraces(medians));
+    var plane = buildCurrentYearPlane(t);
+    if (plane) traces.push(plane);
     var p = plotted3d
       ? window.Plotly.react(plotEl, traces, layout3d(t), plotConfig())
       : window.Plotly.newPlot(plotEl, traces, layout3d(t), plotConfig());
@@ -477,6 +528,18 @@
     }
   }
 
+  function renderFreshness() {
+    // Top-of-page freshness line, driven by the JSON metadata so the
+    // next data update refreshes it with no template edit. The template
+    // carries the same values as a static fallback for no-JS.
+    var el = document.getElementById('fdp-freshness');
+    if (!el || !data.metadata) return;
+    var updated = data.metadata.retrieved ? fmtDate(parseDate(data.metadata.retrieved)) : null;
+    var next = data.metadata.next_sep ? fmtDate(parseDate(data.metadata.next_sep)) : null;
+    if (!updated || !next) return;
+    el.innerHTML = 'Updated ' + updated + ' · <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Next SEP ' + next + '</a>';
+  }
+
   function renderTable() {
     var latest = data.vintages[data.vintages.length - 1].vintage;
     var rows = data.medians.filter(function (m) { return m.vintage === latest; })
@@ -589,6 +652,7 @@
     return r.json();
   }).then(function (json) {
     data = json;
+    renderFreshness();
     renderTable();
     waitForPlotly(25, function (ok) {
       if (!ok) {
