@@ -1,5 +1,5 @@
-{#- Shared <head> for every page: base.njk, src/index.njk, and all 16
-   standalone vibe-redesign shells include this file. It is the single
+{#- Shared <head> for every page: base.njk (including src/index.njk)
+   and all 16 standalone vibe-redesign shells include this file. It is the single
    place for head changes (meta, canonical/OG/Twitter, favicon,
    manifest/theme-color, palette.js/css, RUM). The resume.html redirect
    stub deliberately keeps its own minimal head.
@@ -44,7 +44,8 @@
 {% else %}<link rel="canonical" href="{{ headCanonical or (site.url + page.url) }}">
 {% endif %}<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#05070a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f9fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050a0f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site.name }}">
 <meta property="og:title" content="{{ headTitle }}">

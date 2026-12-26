@@ -1,18 +1,8 @@
-{%- set headTitle = "Benson Fung | Software Systems & People Team Builder" -%}
-{%- set headDescription = "Personal website of Benson Fung, a product-focused generalist software systems and engineering leader." -%}
-{%- set headLayout = "tech-modern" -%}
-{%- set headHtmlClass = "no-js" -%}
-{%- set headXuaCompat = true -%}
-{%- set headOgImage = true -%}
-{%- set headJsonLd = true -%}
-{%- set headColorScheme = true -%}
-{%- set headExtra %}<link rel="stylesheet" href="{{ '/assets/css/layouts/tech-modern.css' | cacheBust }}">
-{% endset -%}
-{% include "head.njk" -%}
-<body>
-{% set tmBrandHref = "/" %}
-{% set tmResumeHref = "/resume/" %}
-{% set tmMainSite = true %}
-{% include "tech-modern-home-body.njk" %}
-</body>
-</html>
+---
+layout: base.njk
+title: Benson Fung | Software Systems & People Team Builder
+description: Personal website of Benson Fung, a product-focused generalist software systems and engineering leader.
+---
+
+{% set classicResumeHref = "/resume/" %}
+{% include "classic-home-body.njk" %}

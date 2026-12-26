@@ -1,5 +1,5 @@
 {
-  "background_color": "#05070a",
+  "background_color": "#f6f9fb",
   "description": "Personal website of Benson Fung, a product-focused generalist software systems and engineering leader.",
   "display": "standalone",
   "icons": [
@@ -26,5 +26,5 @@
   "scope": "/",
   "short_name": "Benson Fung",
   "start_url": "/",
-  "theme_color": "#05070a"
+  "theme_color": "#f6f9fb"
 }

@@ -13,14 +13,14 @@
 //
 // Precedence for the initial palette:
 //   1. ?palette=<slug> wins and is persisted; ?palette=none resets to
-//      the initial palette (Tech Modern). The legacy ?vibe= parameter
+//      the initial palette (Classic Indigo). The legacy ?vibe= parameter
 //      is accepted as an alias with the same rules.
 //   2. The stored bfung-palette slug, if valid.
 //   3. Legacy migration: a valid stored bfung-vibe slug (the old
 //      site-wide theme picker) becomes the palette, is persisted
 //      under the new key, and the legacy key is removed. An absent
 //      or invalid legacy value means the initial palette.
-//   4. Otherwise the initial palette, Tech Modern. It is not
+//   4. Otherwise the initial palette, Classic Indigo. It is not
 //      persisted in this case: absence means "no choice yet", so the
 //      initial experience can change without overriding a choice.
 // Unknown slugs are ignored, never stored, so a stale or mistyped
@@ -47,8 +47,8 @@
   // in src/_includes/palette-picker.njk. This is also the cycle order
   // for the picker's tap-to-cycle button.
   var PALETTES = {
-    "tech-modern": "Tech Modern",
     "classic-indigo": "Classic Indigo",
+    "tech-modern": "Tech Modern",
     "art-deco": "Art Deco",
     "conservative": "Conservative",
     "experimental": "Experimental",
@@ -58,8 +58,8 @@
     "swiss": "Swiss",
   };
   var ORDER = [
-    "tech-modern",
     "classic-indigo",
+    "tech-modern",
     "art-deco",
     "conservative",
     "experimental",
@@ -68,7 +68,7 @@
     "neubrutalist",
     "swiss",
   ];
-  var INITIAL = "tech-modern";
+  var INITIAL = "classic-indigo";
   var KEY = "bfung-palette";
   var LEGACY_KEY = "bfung-vibe";
   // Fixed dark palettes (color-scheme: dark in palettes.css). Classic
