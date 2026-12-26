@@ -4,8 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Work Files — PROOF OF CHAOS | VibeRedesign</title>
-<meta name="description" content="Benson Fung's work history as stamped case files: 7 jobs, 6 skill zones, zero redactions. Same facts, louder paper.">
+<meta name="description" content="Benson Fung&#39;s work history as stamped case files: 7 jobs, 6 skill zones, zero redactions. Same facts, louder paper.">
 <link rel="canonical" href="https://bfung.github.io/vibe-redesign/experimental/resume/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#05070a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Benson Fung">
 <meta property="og:title" content="Work Files — PROOF OF CHAOS | VibeRedesign">
@@ -14,10 +17,10 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Work Files — PROOF OF CHAOS | VibeRedesign">
 <meta name="twitter:description" content="A résumé like a punk zine stapled to a terminal: the work files.">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#05070a">
-<!-- Color palette: independent of layout; sets data-palette before paint. See src/assets/js/palette.js. -->
+<!-- Color palette: loaded synchronously in <head>, before the
+     stylesheets, so palette.js sets data-palette (and data-theme for
+     the Classic Indigo variants) before first paint. Layout is chosen
+     by URL; palette is colors only. See src/assets/js/palette.js. -->
 <script src="/assets/js/palette.js?v=e8307d55"></script>
 <style>
 /* ============ TOKENS ============ */
@@ -233,9 +236,11 @@ footer a{color:var(--lime)}
 }
 </style>
 <noscript><style>.boot{display:none!important}</style></noscript>
+<!-- Palette tokens + picker styles: after the layout styles so the
+     token remaps win. Colors only; layouts keep type and shape. -->
 <link rel="stylesheet" href="/assets/css/palettes.css?v=30842d5e">
-  <!-- Datadog RUM -->
-  <script src="/assets/js/rum-init.js?v=cbc54720" defer></script>
+<!-- Datadog RUM: page views, resources, and user interactions -->
+<script src="/assets/js/rum-init.js?v=cbc54720" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">skip to content</a>

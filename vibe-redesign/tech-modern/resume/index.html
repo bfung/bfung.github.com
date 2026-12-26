@@ -4,8 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Résumé — Tech Modern layout | VibeRedesign</title>
-<meta name="description" content="Benson Fung's résumé in the Tech Modern layout: changelog-style roles and mono metadata. The nav picker swaps the color palette without changing the layout.">
+<meta name="description" content="Benson Fung&#39;s résumé in the Tech Modern layout: changelog-style roles and mono metadata. The nav picker swaps the color palette without changing the layout.">
 <link rel="canonical" href="https://bfung.github.io/vibe-redesign/tech-modern/resume/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#05070a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Benson Fung">
 <meta property="og:title" content="Résumé — Tech Modern layout | VibeRedesign">
@@ -14,13 +17,11 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Résumé — Tech Modern layout | VibeRedesign">
 <meta name="twitter:description" content="Changelog-style résumé: dark substrate, mono metadata, luminous cyan.">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#05070a">
 <meta name="color-scheme" content="light dark">
-<!-- Color palette: loaded synchronously in <head>, before the stylesheets,
-     so palette.js sets data-palette before first paint. Palette = colors
-     only, independent of this layout. -->
+<!-- Color palette: loaded synchronously in <head>, before the
+     stylesheets, so palette.js sets data-palette (and data-theme for
+     the Classic Indigo variants) before first paint. Layout is chosen
+     by URL; palette is colors only. See src/assets/js/palette.js. -->
 <script src="/assets/js/palette.js?v=e8307d55"></script>
 <style>
 :root{
@@ -163,11 +164,11 @@ footer{border-top:1px solid var(--border-soft);padding:2.2rem 0 2.6rem;margin-to
   .js .rv{opacity:1;transform:none}
 }
 </style>
-<!-- Palette tokens + picker styles: after the inline layout styles so the
-     token remaps win. -->
+<!-- Palette tokens + picker styles: after the layout styles so the
+     token remaps win. Colors only; layouts keep type and shape. -->
 <link rel="stylesheet" href="/assets/css/palettes.css?v=30842d5e">
-  <!-- Datadog RUM -->
-  <script src="/assets/js/rum-init.js?v=cbc54720" defer></script>
+<!-- Datadog RUM: page views, resources, and user interactions -->
+<script src="/assets/js/rum-init.js?v=cbc54720" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

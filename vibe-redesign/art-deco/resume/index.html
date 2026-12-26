@@ -6,6 +6,9 @@
 <title>Resume — Art Deco | VibeRedesign</title>
 <meta name="description" content="Resume of Benson Fung in modern Art Deco style: a center-spine timeline with gold diamond nodes.">
 <link rel="canonical" href="https://bfung.github.io/vibe-redesign/art-deco/resume/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#05070a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Benson Fung">
 <meta property="og:title" content="Resume — Art Deco | VibeRedesign">
@@ -14,10 +17,10 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Resume — Art Deco | VibeRedesign">
 <meta name="twitter:description" content="Modern Art Deco resume: black glass, brass hairlines, and a diamond-spine timeline.">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#05070a">
-<!-- Color palette: independent of layout; sets data-palette before paint. See src/assets/js/palette.js. -->
+<!-- Color palette: loaded synchronously in <head>, before the
+     stylesheets, so palette.js sets data-palette (and data-theme for
+     the Classic Indigo variants) before first paint. Layout is chosen
+     by URL; palette is colors only. See src/assets/js/palette.js. -->
 <script src="/assets/js/palette.js?v=e8307d55"></script>
 <style>
 /* ============ TOKENS ============ */
@@ -214,9 +217,11 @@ section.block .lede{color:var(--smoked);max-width:56ch;margin:0 auto 3.5rem}
   .js .draw{transform:none}
 }
 </style>
+<!-- Palette tokens + picker styles: after the layout styles so the
+     token remaps win. Colors only; layouts keep type and shape. -->
 <link rel="stylesheet" href="/assets/css/palettes.css?v=30842d5e">
-  <!-- Datadog RUM -->
-  <script src="/assets/js/rum-init.js?v=cbc54720" defer></script>
+<!-- Datadog RUM: page views, resources, and user interactions -->
+<script src="/assets/js/rum-init.js?v=cbc54720" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
