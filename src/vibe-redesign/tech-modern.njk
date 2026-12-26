@@ -1,34 +1,13 @@
-<!DOCTYPE html>
-<html lang="en" class="no-js" data-layout="tech-modern">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Benson Fung — Tech Modern layout | VibeRedesign</title>
-<meta name="description" content="Benson Fung's portfolio in the Tech Modern layout — the 2026 dev-tool aesthetic, now also the home page layout. The nav picker swaps the color palette without changing the layout.">
-<link rel="canonical" href="https://bfung.github.io/vibe-redesign/tech-modern/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Benson Fung">
-<meta property="og:title" content="Benson Fung — Tech Modern layout | VibeRedesign">
-<meta property="og:description" content="The Tech Modern layout: dark substrate, luminous cyan, glass panels, mono micro-labels — recolorable via the palette picker.">
-<meta property="og:url" content="https://bfung.github.io/vibe-redesign/tech-modern/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Benson Fung — Tech Modern layout | VibeRedesign">
-<meta name="twitter:description" content="The Tech Modern layout: dark substrate, luminous cyan, glass panels.">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#05070a">
-<meta name="color-scheme" content="light dark">
-<!-- Color palette: loaded synchronously in <head>, before the stylesheets,
-     so palette.js sets data-palette before first paint. Palette = colors
-     only, independent of this layout. -->
-<script src="{{ '/assets/js/palette.js' | cacheBust }}"></script>
-{% include "tech-modern-home-style.njk" %}
-<!-- Palette tokens + picker styles: after the inline layout styles so the
-     token remaps win. -->
-<link rel="stylesheet" href="{{ '/assets/css/palettes.css' | cacheBust }}">
-  <!-- Datadog RUM -->
-  <script src="{{ '/assets/js/rum-init.js' | cacheBust }}" defer></script>
-</head>
+{%- set headTitle = "Benson Fung — Tech Modern layout | VibeRedesign" -%}
+{%- set headDescription = "Benson Fung's portfolio in the Tech Modern layout — the 2026 dev-tool aesthetic, now also the home page layout. The nav picker swaps the color palette without changing the layout." -%}
+{%- set headOgDescription = "The Tech Modern layout: dark substrate, luminous cyan, glass panels, mono micro-labels — recolorable via the palette picker." -%}
+{%- set headTwitterDescription = "The Tech Modern layout: dark substrate, luminous cyan, glass panels." -%}
+{%- set headLayout = "tech-modern" -%}
+{%- set headHtmlClass = "no-js" -%}
+{%- set headColorScheme = true -%}
+{%- set headExtra %}{% include "tech-modern-home-style.njk" -%}
+{% endset -%}
+{% include "head.njk" -%}
 <body>
 {% set tmBrandHref = "/vibe-redesign/tech-modern/" %}
 {% set tmResumeHref = "/vibe-redesign/tech-modern/resume/" %}

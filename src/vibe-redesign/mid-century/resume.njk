@@ -1,25 +1,10 @@
-<!DOCTYPE html>
-<html lang="en" class="no-js" data-layout="mid-century">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Resume — Mid-Century Modern | VibeRedesign</title>
-<meta name="description" content="Resume of Benson Fung in modern mid-century style: atomic-age geometry, warm neutrals, starburst timelines.">
-<link rel="canonical" href="https://bfung.github.io/vibe-redesign/mid-century/resume/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Benson Fung">
-<meta property="og:title" content="Resume — Mid-Century Modern | VibeRedesign">
-<meta property="og:description" content="Atomic-age optimism applied to a resume: geometric motifs, strong grids, warm neutrals.">
-<meta property="og:url" content="https://bfung.github.io/vibe-redesign/mid-century/resume/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Resume — Mid-Century Modern | VibeRedesign">
-<meta name="twitter:description" content="Atomic-age optimism applied to a resume.">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#05070a">
-<!-- Color palette: independent of layout; sets data-palette before paint. See src/assets/js/palette.js. -->
-<script src="{{ '/assets/js/palette.js' | cacheBust }}"></script>
-<style>
+{%- set headTitle = "Resume — Mid-Century Modern | VibeRedesign" -%}
+{%- set headDescription = "Resume of Benson Fung in modern mid-century style: atomic-age geometry, warm neutrals, starburst timelines." -%}
+{%- set headOgDescription = "Atomic-age optimism applied to a resume: geometric motifs, strong grids, warm neutrals." -%}
+{%- set headTwitterDescription = "Atomic-age optimism applied to a resume." -%}
+{%- set headLayout = "mid-century" -%}
+{%- set headHtmlClass = "no-js" -%}
+{%- set headExtra %}<style>
 /* ============ TOKENS ============ */
 :root{
   --oat:var(--palette-bg,#F5EEDF);
@@ -207,10 +192,8 @@ section.block h2{font-size:clamp(1.75rem,4vw,2.6rem);margin-bottom:.4rem}
   .js .rhead h1 .word{transform:none}
 }
 </style>
-<link rel="stylesheet" href="{{ '/assets/css/palettes.css' | cacheBust }}">
-  <!-- Datadog RUM -->
-  <script src="{{ '/assets/js/rum-init.js' | cacheBust }}" defer></script>
-</head>
+{% endset -%}
+{% include "head.njk" -%}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div id="progress" aria-hidden="true"></div>

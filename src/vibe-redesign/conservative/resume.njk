@@ -1,25 +1,8 @@
-<!DOCTYPE html>
-<html lang="en" data-layout="conservative">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Resume — Professional | VibeRedesign</title>
-<meta name="description" content="Resume of Benson Fung in a conservative, professional style: letterpress serif typography and oxblood accents.">
-<link rel="canonical" href="https://bfung.github.io/vibe-redesign/conservative/resume/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Benson Fung">
-<meta property="og:title" content="Resume — Professional | VibeRedesign">
-<meta property="og:description" content="A conservative, professional reading of Benson Fung's resume.">
-<meta property="og:url" content="https://bfung.github.io/vibe-redesign/conservative/resume/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Resume — Professional | VibeRedesign">
-<meta name="twitter:description" content="A conservative, professional reading of Benson Fung's resume.">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#05070a">
-<!-- Color palette: independent of layout; sets data-palette before paint. See src/assets/js/palette.js. -->
-<script src="{{ '/assets/js/palette.js' | cacheBust }}"></script>
-<style>
+{%- set headTitle = "Resume — Professional | VibeRedesign" -%}
+{%- set headDescription = "Resume of Benson Fung in a conservative, professional style: letterpress serif typography and oxblood accents." -%}
+{%- set headOgDescription = "A conservative, professional reading of Benson Fung's resume." -%}
+{%- set headLayout = "conservative" -%}
+{%- set headExtra %}<style>
 /* ============ TOKENS ============ */
 :root{
   --paper:var(--palette-bg,#FAF8F4);
@@ -201,10 +184,8 @@ section.block{max-width:var(--measure);margin:0 auto;padding:3rem 0;scroll-margi
 }
 </style>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-<link rel="stylesheet" href="{{ '/assets/css/palettes.css' | cacheBust }}">
-  <!-- Datadog RUM -->
-  <script src="{{ '/assets/js/rum-init.js' | cacheBust }}" defer></script>
-</head>
+{% endset -%}
+{% include "head.njk" -%}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 

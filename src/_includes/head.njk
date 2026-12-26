@@ -1,0 +1,102 @@
+{#- Shared <head> for every page: base.njk, src/index.njk, and all 16
+   standalone vibe-redesign shells include this file. It is the single
+   place for head changes (meta, canonical/OG/Twitter, favicon,
+   manifest/theme-color, palette.js/css, RUM). The resume.html redirect
+   stub deliberately keeps its own minimal head.
+
+   API — {% set %} these before including:
+     headTitle        (required) <title>, og:title, twitter:title
+     headDescription  (required) meta/og/twitter description
+     headOgDescription      optional, defaults to headDescription
+     headTwitterDescription optional, defaults to headOgDescription
+     headLayout       optional data-layout slug on <html>
+     headHtmlClass    optional class on <html> (e.g. "no-js")
+     headCanonical    optional canonical/og:url override;
+                      default is site.url + page.url
+     headNoindex      optional: robots noindex instead of canonical
+     headXuaCompat    optional: X-UA-Compatible meta (base + home)
+     headOgImage      optional: og:image + twitter:image (base + home)
+     headJsonLd       optional: Person structured data (base + home)
+     headNoJobTitle   optional: omit jobTitle from the Person schema
+     headArticleDate  optional: also emit Article structured data
+     headColorScheme  optional: color-scheme meta
+     headJsClass      optional: inline script adding .js to <html>
+     headExtra        optional captured markup emitted after palette.js
+                      and before palettes.css — per-layout inline
+                      <style> lives here, so palette token remaps in
+                      palettes.css still win over layout styles
+     headExtraAfterPalettes
+                      optional captured markup after palettes.css
+                      (Swiss poster style), before the RUM script
+
+   throwOnUndefined is on: headTitle/headDescription must be set or the
+   build fails; every optional is guarded. -#}
+<!DOCTYPE html>
+<html lang="en"{% if headHtmlClass %} class="{{ headHtmlClass }}"{% endif %}{% if headLayout %} data-layout="{{ headLayout }}"{% endif %}>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% if headXuaCompat %}<meta http-equiv="X-UA-Compatible" content="IE=edge">
+{% endif %}<title>{{ headTitle }}</title>
+<meta name="description" content="{{ headDescription }}">
+{% if headNoindex %}<meta name="robots" content="noindex">
+{% else %}<link rel="canonical" href="{{ headCanonical or (site.url + page.url) }}">
+{% endif %}<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#05070a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ headTitle }}">
+<meta property="og:description" content="{{ headOgDescription or headDescription }}">
+<meta property="og:url" content="{{ headCanonical or (site.url + page.url) }}">
+{% if headOgImage %}<meta property="og:image" content="{{ site.url }}{{ profile.avatar }}">
+{% endif %}<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ headTitle }}">
+<meta name="twitter:description" content="{{ headTwitterDescription or headOgDescription or headDescription }}">
+{% if headOgImage %}<meta name="twitter:image" content="{{ site.url }}{{ profile.avatar }}">
+{% endif %}{% if headJsonLd %}<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "{{ site.name }}",
+  "url": "{{ site.url }}/",
+  "image": "{{ site.url }}{{ profile.avatar }}",
+{% if not headNoJobTitle %}  "jobTitle": {{ profile.title | dump | safe }},
+{% endif %}  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Irvine",
+    "addressRegion": "CA"
+  },
+  "sameAs": [
+{% for s in profile.socials %}{% if s.id != "blog" %}    "{{ s.url }}"{% if not loop.last %},{% endif %}
+{% endif %}{% endfor %}  ]
+}
+</script>
+{% endif %}{% if headArticleDate %}<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ headTitle | dump | safe }},
+  "description": {{ headDescription | dump | safe }},
+  "datePublished": "{{ headArticleDate }}",
+  "author": {
+    "@type": "Person",
+    "name": "{{ site.name }}",
+    "url": "{{ site.url }}/"
+  },
+  "mainEntityOfPage": "{{ site.url }}{{ page.url }}"
+}
+</script>
+{% endif %}{% if headColorScheme %}<meta name="color-scheme" content="light dark">
+{% endif %}{% if headJsClass %}<script>document.documentElement.classList.add("js");</script>
+{% endif %}<!-- Color palette: loaded synchronously in <head>, before the
+     stylesheets, so palette.js sets data-palette (and data-theme for
+     the Classic Indigo variants) before first paint. Layout is chosen
+     by URL; palette is colors only. See src/assets/js/palette.js. -->
+<script src="{{ '/assets/js/palette.js' | cacheBust }}"></script>
+{% if headExtra %}{{ headExtra | safe }}{% endif %}<!-- Palette tokens + picker styles: after the layout styles so the
+     token remaps win. Colors only; layouts keep type and shape. -->
+<link rel="stylesheet" href="{{ '/assets/css/palettes.css' | cacheBust }}">
+{% if headExtraAfterPalettes %}{{ headExtraAfterPalettes | safe }}{% endif %}<!-- Datadog RUM: page views, resources, and user interactions -->
+<script src="{{ '/assets/js/rum-init.js' | cacheBust }}" defer></script>
+</head>

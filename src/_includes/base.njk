@@ -1,94 +1,15 @@
-<!DOCTYPE html>
-<html lang="en" data-layout="classic-indigo">
-  <head>
-    {% set pageTitle = title or "Benson Fung | Software Systems & People Team Builder" %}
-    {% set pageDescription = description or "Portfolio and Resume of Benson Fung, a product-focused generalist software systems and engineering leader." %}
-    {% set pageUrl = site.url + page.url %}
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    
-    <!-- SEO Meta Tags -->
-    <title>{{ pageTitle }}</title>
-    <meta name="description" content="{{ pageDescription }}">
-{% if noindex %}    <meta name="robots" content="noindex">
-{% else %}    <link rel="canonical" href="{{ pageUrl }}">
-{% endif %}
-    
-    <!-- Favicon -->
-    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="theme-color" content="#05070a">
-    
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Benson Fung">
-    <meta property="og:title" content="{{ pageTitle }}">
-    <meta property="og:description" content="{{ pageDescription }}">
-    <meta property="og:url" content="{{ pageUrl }}">
-    <meta property="og:image" content="{{ site.url }}/assets/img/avatar.jpg">
-    
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="{{ pageTitle }}">
-    <meta name="twitter:description" content="{{ pageDescription }}">
-    <meta name="twitter:image" content="{{ site.url }}/assets/img/avatar.jpg">
-    
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Benson Fung",
-      "url": "{{ site.url }}/",
-      "image": "{{ site.url }}/assets/img/avatar.jpg",
-{% if not noJobTitle %}      "jobTitle": "Software Systems & People Team Builder",
-{% endif %}      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Irvine",
-        "addressRegion": "CA"
-      },
-      "sameAs": [
-        "https://github.com/bfung",
-        "https://www.linkedin.com/in/bensonfung",
-        "https://stackoverflow.com/users/45793/benson",
-        "https://news.ycombinator.com/user?id=bfung",
-        "https://twitter.com/fungbenson"
-      ]
-    }
-    </script>
-{% if articleDate %}
-    <!-- Article structured data for guide articles -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": {{ title | dump | safe }},
-      "description": {{ description | dump | safe }},
-      "datePublished": "{{ articleDate }}",
-      "author": {
-        "@type": "Person",
-        "name": "Benson Fung",
-        "url": "{{ site.url }}/"
-      },
-      "mainEntityOfPage": "{{ site.url }}{{ page.url }}"
-    }
-    </script>
-{% endif %}
-
-    <!-- Declare supported color schemes for browser rendering and FOUC prevention -->
-    <meta name="color-scheme" content="light dark">
-    
-    <!-- Mark JS availability for progressive enhancement (mobile nav). -->
-    <script>document.documentElement.classList.add("js");</script>
-
-    <!-- Color palette: loaded synchronously, before the stylesheets,
-         so palette.js can set data-palette (and data-theme for the
-         Classic Indigo light/dark variants) before the first paint.
-         Layout is chosen by URL; palette is colors only and is
-         remembered across pages. See src/assets/js/palette.js. -->
-    <script src="{{ '/assets/js/palette.js' | cacheBust }}"></script>
-
+{%- set headTitle = title or "Benson Fung | Software Systems & People Team Builder" -%}
+{%- set headDescription = description or "Portfolio and Resume of Benson Fung, a product-focused generalist software systems and engineering leader." -%}
+{%- set headLayout = "classic-indigo" -%}
+{%- set headNoindex = noindex or false -%}
+{%- set headNoJobTitle = noJobTitle or false -%}
+{%- set headArticleDate = articleDate or false -%}
+{%- set headXuaCompat = true -%}
+{%- set headOgImage = true -%}
+{%- set headJsonLd = true -%}
+{%- set headColorScheme = true -%}
+{%- set headJsClass = true -%}
+{%- set headExtra -%}
     <!-- Self-hosted variable fonts (Inter + Outfit); see
          src/assets/css/fonts.css. Preload the latin faces used by
          nearly all text; latin-ext loads on demand via unicode-range. -->
@@ -98,15 +19,8 @@
 
     <!-- Stylesheet -->
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | cacheBust }}">
-
-    <!-- Palette tokens: unlayered and after style.css, so the active
-         color palette overrides style.css's layered color tokens.
-         Colors only; this layout keeps its own type and shape. -->
-    <link rel="stylesheet" href="{{ '/assets/css/palettes.css' | cacheBust }}">
-
-    <!-- Datadog RUM: page views, resources, and user interactions -->
-    <script src="{{ '/assets/js/rum-init.js' | cacheBust }}" defer></script>
-  </head>
+{% endset -%}
+{% include "head.njk" -%}
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <header class="site-header">

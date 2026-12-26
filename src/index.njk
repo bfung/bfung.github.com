@@ -1,59 +1,14 @@
-<!DOCTYPE html>
-<html lang="en" class="no-js" data-layout="tech-modern">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<title>Benson Fung | Software Systems &amp; People Team Builder</title>
-<meta name="description" content="Personal website of Benson Fung, a product-focused generalist software systems and engineering leader.">
-<link rel="canonical" href="{{ site.url }}/">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#05070a">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Benson Fung">
-<meta property="og:title" content="Benson Fung | Software Systems &amp; People Team Builder">
-<meta property="og:description" content="Personal website of Benson Fung, a product-focused generalist software systems and engineering leader.">
-<meta property="og:url" content="{{ site.url }}/">
-<meta property="og:image" content="{{ site.url }}/assets/img/avatar.jpg">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Benson Fung | Software Systems &amp; People Team Builder">
-<meta name="twitter:description" content="Personal website of Benson Fung, a product-focused generalist software systems and engineering leader.">
-<meta name="twitter:image" content="{{ site.url }}/assets/img/avatar.jpg">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Benson Fung",
-  "url": "{{ site.url }}/",
-  "image": "{{ site.url }}/assets/img/avatar.jpg",
-  "jobTitle": "Software Systems & People Team Builder",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Irvine",
-    "addressRegion": "CA"
-  },
-  "sameAs": [
-    "https://github.com/bfung",
-    "https://www.linkedin.com/in/bensonfung",
-    "https://stackoverflow.com/users/45793/benson",
-    "https://news.ycombinator.com/user?id=bfung",
-    "https://twitter.com/fungbenson"
-  ]
-}
-</script>
-<meta name="color-scheme" content="light dark">
-<!-- Color palette: loaded synchronously in <head>, before the stylesheets,
-     so palette.js sets data-palette before first paint. Palette = colors
-     only, independent of this layout. -->
-<script src="{{ '/assets/js/palette.js' | cacheBust }}"></script>
-{% include "tech-modern-home-style.njk" %}
-<!-- Palette tokens + picker styles: after the inline layout styles so the
-     token remaps win. -->
-<link rel="stylesheet" href="{{ '/assets/css/palettes.css' | cacheBust }}">
-<!-- Datadog RUM: page views, resources, and user interactions -->
-<script src="{{ '/assets/js/rum-init.js' | cacheBust }}" defer></script>
-</head>
+{%- set headTitle = "Benson Fung | Software Systems & People Team Builder" -%}
+{%- set headDescription = "Personal website of Benson Fung, a product-focused generalist software systems and engineering leader." -%}
+{%- set headLayout = "tech-modern" -%}
+{%- set headHtmlClass = "no-js" -%}
+{%- set headXuaCompat = true -%}
+{%- set headOgImage = true -%}
+{%- set headJsonLd = true -%}
+{%- set headColorScheme = true -%}
+{%- set headExtra %}{% include "tech-modern-home-style.njk" -%}
+{% endset -%}
+{% include "head.njk" -%}
 <body>
 {% set tmBrandHref = "/" %}
 {% set tmResumeHref = "/resume/" %}

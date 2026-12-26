@@ -1,25 +1,9 @@
-<!DOCTYPE html>
-<html lang="en" class="no-js" data-layout="art-deco">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Resume — Art Deco | VibeRedesign</title>
-<meta name="description" content="Resume of Benson Fung in modern Art Deco style: a center-spine timeline with gold diamond nodes.">
-<link rel="canonical" href="https://bfung.github.io/vibe-redesign/art-deco/resume/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Benson Fung">
-<meta property="og:title" content="Resume — Art Deco | VibeRedesign">
-<meta property="og:description" content="Modern Art Deco resume: black glass, brass hairlines, and a diamond-spine timeline.">
-<meta property="og:url" content="https://bfung.github.io/vibe-redesign/art-deco/resume/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Resume — Art Deco | VibeRedesign">
-<meta name="twitter:description" content="Modern Art Deco resume: black glass, brass hairlines, and a diamond-spine timeline.">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#05070a">
-<!-- Color palette: independent of layout; sets data-palette before paint. See src/assets/js/palette.js. -->
-<script src="{{ '/assets/js/palette.js' | cacheBust }}"></script>
-<style>
+{%- set headTitle = "Resume — Art Deco | VibeRedesign" -%}
+{%- set headDescription = "Resume of Benson Fung in modern Art Deco style: a center-spine timeline with gold diamond nodes." -%}
+{%- set headOgDescription = "Modern Art Deco resume: black glass, brass hairlines, and a diamond-spine timeline." -%}
+{%- set headLayout = "art-deco" -%}
+{%- set headHtmlClass = "no-js" -%}
+{%- set headExtra %}<style>
 /* ============ TOKENS ============ */
 :root{
   --noir:var(--palette-bg,#0E1512);
@@ -214,10 +198,8 @@ section.block .lede{color:var(--smoked);max-width:56ch;margin:0 auto 3.5rem}
   .js .draw{transform:none}
 }
 </style>
-<link rel="stylesheet" href="{{ '/assets/css/palettes.css' | cacheBust }}">
-  <!-- Datadog RUM -->
-  <script src="{{ '/assets/js/rum-init.js' | cacheBust }}" defer></script>
-</head>
+{% endset -%}
+{% include "head.njk" -%}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 

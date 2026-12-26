@@ -1,28 +1,11 @@
-<!DOCTYPE html>
-<html lang="en" class="no-js" data-layout="tech-modern">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Résumé — Tech Modern layout | VibeRedesign</title>
-<meta name="description" content="Benson Fung's résumé in the Tech Modern layout: changelog-style roles and mono metadata. The nav picker swaps the color palette without changing the layout.">
-<link rel="canonical" href="https://bfung.github.io/vibe-redesign/tech-modern/resume/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Benson Fung">
-<meta property="og:title" content="Résumé — Tech Modern layout | VibeRedesign">
-<meta property="og:description" content="Changelog-style résumé: dark substrate, mono metadata, luminous cyan accents.">
-<meta property="og:url" content="https://bfung.github.io/vibe-redesign/tech-modern/resume/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Résumé — Tech Modern layout | VibeRedesign">
-<meta name="twitter:description" content="Changelog-style résumé: dark substrate, mono metadata, luminous cyan.">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#05070a">
-<meta name="color-scheme" content="light dark">
-<!-- Color palette: loaded synchronously in <head>, before the stylesheets,
-     so palette.js sets data-palette before first paint. Palette = colors
-     only, independent of this layout. -->
-<script src="{{ '/assets/js/palette.js' | cacheBust }}"></script>
-<style>
+{%- set headTitle = "Résumé — Tech Modern layout | VibeRedesign" -%}
+{%- set headDescription = "Benson Fung's résumé in the Tech Modern layout: changelog-style roles and mono metadata. The nav picker swaps the color palette without changing the layout." -%}
+{%- set headOgDescription = "Changelog-style résumé: dark substrate, mono metadata, luminous cyan accents." -%}
+{%- set headTwitterDescription = "Changelog-style résumé: dark substrate, mono metadata, luminous cyan." -%}
+{%- set headLayout = "tech-modern" -%}
+{%- set headHtmlClass = "no-js" -%}
+{%- set headColorScheme = true -%}
+{%- set headExtra %}<style>
 :root{
   /* Local layout tokens mapped to the shared color palette (palettes.css);
      native Tech Modern hex values are the no-JS/no-palette fallback. */
@@ -163,12 +146,8 @@ footer{border-top:1px solid var(--border-soft);padding:2.2rem 0 2.6rem;margin-to
   .js .rv{opacity:1;transform:none}
 }
 </style>
-<!-- Palette tokens + picker styles: after the inline layout styles so the
-     token remaps win. -->
-<link rel="stylesheet" href="{{ '/assets/css/palettes.css' | cacheBust }}">
-  <!-- Datadog RUM -->
-  <script src="{{ '/assets/js/rum-init.js' | cacheBust }}" defer></script>
-</head>
+{% endset -%}
+{% include "head.njk" -%}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="bg-dots" aria-hidden="true"></div>

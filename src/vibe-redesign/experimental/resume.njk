@@ -1,25 +1,8 @@
-<!DOCTYPE html>
-<html lang="en" data-layout="experimental">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Work Files — PROOF OF CHAOS | VibeRedesign</title>
-<meta name="description" content="Benson Fung's work history as stamped case files: {{ resume.experience | length }} jobs, {{ (resume.skillGroups | length) + 1 }} skill zones, zero redactions. Same facts, louder paper.">
-<link rel="canonical" href="https://bfung.github.io/vibe-redesign/experimental/resume/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Benson Fung">
-<meta property="og:title" content="Work Files — PROOF OF CHAOS | VibeRedesign">
-<meta property="og:description" content="A résumé like a punk zine stapled to a terminal: the work files.">
-<meta property="og:url" content="https://bfung.github.io/vibe-redesign/experimental/resume/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Work Files — PROOF OF CHAOS | VibeRedesign">
-<meta name="twitter:description" content="A résumé like a punk zine stapled to a terminal: the work files.">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#05070a">
-<!-- Color palette: independent of layout; sets data-palette before paint. See src/assets/js/palette.js. -->
-<script src="{{ '/assets/js/palette.js' | cacheBust }}"></script>
-<style>
+{%- set headTitle = "Work Files — PROOF OF CHAOS | VibeRedesign" -%}
+{%- set headDescription = "Benson Fung's work history as stamped case files: " + (resume.experience | length) + " jobs, " + ((resume.skillGroups | length) + 1) + " skill zones, zero redactions. Same facts, louder paper." -%}
+{%- set headOgDescription = "A résumé like a punk zine stapled to a terminal: the work files." -%}
+{%- set headLayout = "experimental" -%}
+{%- set headExtra %}<style>
 /* ============ TOKENS ============ */
 :root{
   --void:var(--palette-bg,#101013);
@@ -233,10 +216,8 @@ footer a{color:var(--lime)}
 }
 </style>
 <noscript><style>.boot{display:none!important}</style></noscript>
-<link rel="stylesheet" href="{{ '/assets/css/palettes.css' | cacheBust }}">
-  <!-- Datadog RUM -->
-  <script src="{{ '/assets/js/rum-init.js' | cacheBust }}" defer></script>
-</head>
+{% endset -%}
+{% include "head.njk" -%}
 <body>
 <a class="skip" href="#main">skip to content</a>
 

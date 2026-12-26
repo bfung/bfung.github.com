@@ -1,25 +1,10 @@
-<!DOCTYPE html>
-<html lang="en" class="no-js" data-layout="neubrutalist">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Resume — Neo-Brutalist | VibeRedesign</title>
-<meta name="description" content="Resume of Benson Fung in neo-brutalist style: chunky numbered job cards, sticker skill blocks, hard shadows throughout.">
-<link rel="canonical" href="https://bfung.github.io/vibe-redesign/neubrutalist/resume/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Benson Fung">
-<meta property="og:title" content="Resume — Neo-Brutalist | VibeRedesign">
-<meta property="og:description" content="Chunky numbered job cards and sticker skill blocks. Raw but friendly.">
-<meta property="og:url" content="https://bfung.github.io/vibe-redesign/neubrutalist/resume/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Resume — Neo-Brutalist | VibeRedesign">
-<meta name="twitter:description" content="Chunky numbered job cards and sticker skill blocks.">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#05070a">
-<!-- Color palette: independent of this layout; sets data-palette before paint. See src/assets/js/palette.js. -->
-<script src="{{ '/assets/js/palette.js' | cacheBust }}"></script>
-<style>
+{%- set headTitle = "Resume — Neo-Brutalist | VibeRedesign" -%}
+{%- set headDescription = "Resume of Benson Fung in neo-brutalist style: chunky numbered job cards, sticker skill blocks, hard shadows throughout." -%}
+{%- set headOgDescription = "Chunky numbered job cards and sticker skill blocks. Raw but friendly." -%}
+{%- set headTwitterDescription = "Chunky numbered job cards and sticker skill blocks." -%}
+{%- set headLayout = "neubrutalist" -%}
+{%- set headHtmlClass = "no-js" -%}
+{%- set headExtra %}<style>
 /* ============ TOKENS ============ */
 :root{
   /* Layout: neubrutalist (thick borders, hard shadows, loud flat fills).
@@ -233,10 +218,8 @@ section.block{padding:64px 0;scroll-margin-top:80px}
   .marquee-inner{animation:none}
 }
 </style>
-<link rel="stylesheet" href="{{ '/assets/css/palettes.css' | cacheBust }}">
-  <!-- Datadog RUM -->
-  <script src="{{ '/assets/js/rum-init.js' | cacheBust }}" defer></script>
-</head>
+{% endset -%}
+{% include "head.njk" -%}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
