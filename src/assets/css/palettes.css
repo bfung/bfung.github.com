@@ -353,9 +353,12 @@ html[data-palette="swiss"] {
 html:not([data-palette="classic-indigo"]) .bf-palette-variant {
   display: none;
 }
-.bf-palette-sun { display: none; }
-html[data-theme="dark"] .bf-palette-sun { display: block; }
-html[data-theme="dark"] .bf-palette-moon { display: none; }
+/* Show the icon for the variant you'd switch to: moon in light mode,
+ * sun in dark. The .bf-palette-variant prefix outranks the generic
+ * ".bf-palette-variant svg { display: block }" rule above. */
+.bf-palette-variant .bf-palette-sun { display: none; }
+html[data-theme="dark"] .bf-palette-variant .bf-palette-sun { display: block; }
+html[data-theme="dark"] .bf-palette-variant .bf-palette-moon { display: none; }
 
 .bf-palette-menu {
   position: absolute;
