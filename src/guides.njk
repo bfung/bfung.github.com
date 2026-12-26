@@ -10,7 +10,7 @@ description: Step-by-step guides by Benson Fung — practical walkthroughs of th
 
   <div class="guides-grid">
     {% for guide in guides.items %}
-      {% include "guide-card.njk" %}
+      {% set cardHeadingLevel = 2 %}{% include "guide-card.njk" %}
     {% endfor %}
   </div>
 </section>

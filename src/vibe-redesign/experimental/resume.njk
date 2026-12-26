@@ -240,7 +240,7 @@ footer a{color:var(--lime)}
 
 <div class="boot" id="boot" role="status" aria-label="Loading">
   <pre id="bootlog" aria-hidden="true"></pre>
-  <button id="booskip" data-cursor="SKIP">SKIP &rarr;</button>
+  <button type="button" id="booskip" data-cursor="SKIP">SKIP &rarr;</button>
 </div>
 
 <div class="cdot" id="cdot" aria-hidden="true"></div>
@@ -262,7 +262,7 @@ footer a{color:var(--lime)}
 
     {% for job in resume.experience %}
     <div class="job" id="job-{{ loop.index }}">
-      <button class="job-head" aria-expanded="false" aria-controls="jb{{ loop.index }}" data-cursor="OPEN">
+      <button type="button" class="job-head" aria-expanded="false" aria-controls="jb{{ loop.index }}" data-cursor="OPEN">
         <span class="jidx" aria-hidden="true">{{ loop.index | pad2 }}</span>
         <span class="jtitle">{{ job.title }}</span>
         <span class="jmeta"><span class="jstamp">{{ job.company }}</span>{% if job.companyNote %}<span class="jperiod">{{ job.companyNote }}</span>{% endif %}<span class="jperiod">{{ job.start }} — {{ job.end }} · {{ job.location }}</span><span class="jplus" aria-hidden="true">+</span></span>
@@ -284,12 +284,12 @@ footer a{color:var(--lime)}
     <p style="margin-bottom:4vh;font-size:.8rem;letter-spacing:.18em;opacity:.75">CLICK A ZONE HEADER TO SHUFFLE ITS TAGS. HOVER TO INTERROGATE.</p>
     <div class="wall">
       <div class="zone">
-        <button class="zone-head" data-cursor="SHUFFLE"><span>Core Expertise</span><span class="shuf">[SHUFFLE]</span></button>
+        <button type="button" class="zone-head" data-cursor="SHUFFLE"><span>Core Expertise</span><span class="shuf">[SHUFFLE]</span></button>
         <div class="tags">{% for skill in resume.coreSkills %}<span class="tag">{{ skill }}</span>{% endfor %}</div>
       </div>
       {% for group in resume.skillGroups %}
       <div class="zone">
-        <button class="zone-head" data-cursor="SHUFFLE"><span>{{ group.category }}</span><span class="shuf">[SHUFFLE]</span></button>
+        <button type="button" class="zone-head" data-cursor="SHUFFLE"><span>{{ group.category }}</span><span class="shuf">[SHUFFLE]</span></button>
         <div class="tags">{% for skill in group.items %}<span class="tag">{{ skill }}</span>{% endfor %}</div>
       </div>
       {% endfor %}

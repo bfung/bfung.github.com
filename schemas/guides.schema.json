@@ -1,0 +1,38 @@
+{
+  "$id": "guides.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+            "type": "string"
+          },
+          "description": { "minLength": 1, "type": "string" },
+          "tags": {
+            "items": { "minLength": 1, "type": "string" },
+            "minItems": 1,
+            "type": "array"
+          },
+          "title": { "minLength": 1, "type": "string" },
+          "url": { "pattern": "^/[^\\s]*$", "type": "string" }
+        },
+        "required": ["title", "date", "description", "tags", "url"],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "tags": {
+      "items": { "minLength": 1, "type": "string" },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": ["items", "tags"],
+  "title": "src/_data/guides.json",
+  "type": "object"
+}

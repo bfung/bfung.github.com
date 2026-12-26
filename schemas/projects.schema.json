@@ -1,0 +1,51 @@
+{
+  "$id": "projects.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "date": { "pattern": "^\\d{4}-(0[1-9]|1[0-2])$", "type": "string" },
+          "description": { "minLength": 1, "type": "string" },
+          "links": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "external": { "type": "boolean" },
+                "label": { "minLength": 1, "type": "string" },
+                "url": {
+                  "pattern": "^(/[^\\s]*|https://[^\\s]+)$",
+                  "type": "string"
+                }
+              },
+              "required": ["label", "url", "external"],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "tags": {
+            "items": { "minLength": 1, "type": "string" },
+            "minItems": 1,
+            "type": "array"
+          },
+          "title": { "minLength": 1, "type": "string" }
+        },
+        "required": ["title", "date", "description", "tags", "links"],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "tags": {
+      "items": { "minLength": 1, "type": "string" },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": ["items", "tags"],
+  "title": "src/_data/projects.json",
+  "type": "object"
+}

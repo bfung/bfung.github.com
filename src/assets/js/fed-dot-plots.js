@@ -180,7 +180,7 @@
     };
   }
 
-  function buildMedianTraces(medians) {
+  function buildMedianTraces() {
     // One line per target year across vintages: a single trace sorted by
     // (vintage, year) would zig-zag through the cloud. All lines share one
     // legend entry via legendgroup.
@@ -327,7 +327,7 @@
     var medians = medianLookup();
     var rows = filteredDots();
     var traces = [buildDotsTrace(rows, medians)];
-    if (showMedian) traces = traces.concat(buildMedianTraces(medians));
+    if (showMedian) traces = traces.concat(buildMedianTraces());
     var plane = buildCurrentYearPlane(t);
     if (plane) traces.push(plane);
     var p = plotted3d

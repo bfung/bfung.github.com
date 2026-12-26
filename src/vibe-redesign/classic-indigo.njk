@@ -34,7 +34,7 @@ permalink: /vibe-redesign/classic-indigo/index.html
   <div class="projects-grid">
     {% for project in projects.items %}
     {% if loop.index <= 6 %}
-      {% include "project-card.njk" %}
+      {% set cardHeadingLevel = 3 %}{% include "project-card.njk" %}
     {% endif %}
     {% endfor %}
   </div>
@@ -46,7 +46,7 @@ permalink: /vibe-redesign/classic-indigo/index.html
   <div class="guides-grid">
     {% for guide in guides.items %}
     {% if loop.index <= 6 %}
-      {% include "guide-card.njk" %}
+      {% set cardHeadingLevel = 3 %}{% include "guide-card.njk" %}
     {% endif %}
     {% endfor %}
   </div>
@@ -54,7 +54,7 @@ permalink: /vibe-redesign/classic-indigo/index.html
 </section>
 
 <section class="social-section" style="margin-top: var(--space-xxl);">
-  <h2>Connect & Links</h2>
+  <h2>Connect &amp; Links</h2>
   <p style="color: var(--color-text-muted); font-size: 0.95rem;">You can find me across these developer and community platforms:</p>
   <div class="social-grid">
     {% for s in profile.socials %}{% if s.id != "github" %}

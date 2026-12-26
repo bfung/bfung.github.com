@@ -342,7 +342,7 @@ footer a{color:var(--lime)}
 
 <div class="boot" id="boot" role="status" aria-label="Loading">
   <pre id="bootlog" aria-hidden="true"></pre>
-  <button id="booskip" data-cursor="SKIP">SKIP &rarr;</button>
+  <button type="button" id="booskip" data-cursor="SKIP">SKIP &rarr;</button>
 </div>
 
 <div class="cdot" id="cdot" aria-hidden="true"></div>
@@ -354,7 +354,7 @@ footer a{color:var(--lime)}
   <p class="hero-kicker">VIBEDESIGN // FILE 02 OF 03 // HANDLE WITH CHAOS</p>
   <h1 id="glitchname" data-cursor="BOOP"><span class="l1">{{ site.name.split(" ")[0] }}</span><span class="l2" data-text="{{ site.name.split(" ")[1] }}">{{ site.name.split(" ")[1] }}</span></h1>
   <div>
-    <button class="stamp" id="bobastamp" data-cursor="BOOP">{{ profile.taglinePrimary }}<span class="stamp-hint">[ PRESS B ]</span></button>
+    <button type="button" class="stamp" id="bobastamp" data-cursor="BOOP">{{ profile.taglinePrimary }}<span class="stamp-hint">[ PRESS B ]</span></button>
   </div>
   <p class="hero-sub">{{ profile.taglineSecondary }}</p>
   <p class="hero-meta"><b>{{ resume.experience[0].title }}</b> — {{ resume.experience[0].company }} // {{ profile.title }}</p>

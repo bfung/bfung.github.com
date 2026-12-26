@@ -1,0 +1,12 @@
+{
+  "$id": "site.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "name": { "minLength": 1, "type": "string" },
+    "url": { "format": "uri", "type": "string" }
+  },
+  "required": ["name", "url"],
+  "title": "src/_data/site.json",
+  "type": "object"
+}

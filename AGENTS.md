@@ -20,12 +20,20 @@ Working instructions for this repository — Benson Fung's personal site.
 
 ## Publishing — GitHub Actions + gh-pages
 
-- `master` holds source only. `.github/workflows/deploy.yml` runs on every push to `master` (plus manual dispatch): checkout with full history → Node 24 → `npm ci` → `npm run build` → verify the build output → deploy the built site to the `gh-pages` branch → upload the RUM source map to Datadog. Pull requests only run the build.
+- `master` holds source only. `.github/workflows/deploy.yml` runs on every push to `master` (plus manual dispatch) as two jobs: `check` (read-only; `npm run check` plus a non-blocking axe step — see Linting & checks) gates `deploy` (master only, serialized): checkout with full history → Node 24 → `npm ci` → `npm run build` → verify the build output → deploy the built site to the `gh-pages` branch → upload the RUM source map to Datadog. Pull requests only run the `check` job.
 - Pages serves the `gh-pages` branch (root). Switch it in Settings > Pages > Build and deployment > Source: "Deploy from a branch", branch `gh-pages`, folder `/ (root)`.
 - The deploy step works in a throwaway clone and pushes the contents of `docs/` (including `.nojekyll`) to `gh-pages`, one commit per deploy, message `Deploy bfung.github.io from <sha>`. The `master` checkout is never disturbed. Deploys are serialized (`concurrency: pages-deploy`).
 - The source-map upload runs after deploy in the same job, using the `DD_API_KEY` repository secret; see Source Code Integration below. The site deploys even if the upload fails.
 - `docs/` is a local build artifact: gitignored, never committed, never hand-edited. Local `npm run build` / `npm run dev` still write it for preview.
 - Cutover complete (2026-10-25): Pages source switched to `gh-pages` / root, live site verified in the browser, and the committed `docs/` removed from `master` — `master` now holds source only.
+
+## Linting & checks
+
+- `npm run check` is the full gate (CI `check` job runs it before deploy): build → ESLint + Stylelint on source (`npm run lint`, works without `docs/`) → html-validate on built HTML (`lint:html`) → ESLint/Stylelint on inline scripts/styles in built HTML (`lint:inline`) → `scripts/check-site.mjs` (`check:site`) → Prettier (`format:check`). `npm run check:a11y` runs axe-core + jsdom over representative built pages; CI runs it non-blocking.
+- `check-site.mjs` enforces cross-file invariants: palette slug consistency (palette.js ORDER = picker menu order = palettes.css token blocks), hardcoded `?v=<semver>` and RUM `version` matching `package.json`, every built page loading `rum-init.js` + `palette.js` (resume.html redirect excepted), no PII (email/phone/zip) in `docs/`, internal links resolving in `docs/`, sitemap coverage, and `src/_data/*.json` validating against `schemas/*.schema.json` (ajv). When adding a `_data` field, update its schema too.
+- Prettier is deliberately scoped (`.prettierignore`): it formats Markdown, workflow YAML, `package.json`, `eleventy.config.js`, `scripts/`, lint configs, and schemas — never `src/` (templates/JS/CSS/`_data` keep hand-tuned formatting; ESLint/Stylelint/html-validate cover them) or generated `docs/`. `npm run format` applies it.
+- Nunjucks runs with `throwOnUndefined: true` (set in `eleventy.config.js`): referencing an undefined variable fails the build instead of rendering empty. Guard genuinely optional values explicitly rather than weakening this.
+- Configs: `eslint.config.js`, `stylelint.config.js`, `.htmlvalidate.json`, `.editorconfig`, `.vscode/` (recommended extensions; format-on-save only for Markdown/YAML/JSON).
 
 ## Analytics — Datadog RUM (the site's only analytics)
 

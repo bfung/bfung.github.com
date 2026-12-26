@@ -1546,7 +1546,7 @@
 
   h1, h2, h3, h4, h5, h6 {
     color: #000000 !important;
-    page-break-after: avoid;
+    break-after: avoid;
   }
 
   h1 {
@@ -1612,7 +1612,7 @@
   }
 
   .timeline-item {
-    page-break-inside: avoid;
+    break-inside: avoid;
   }
 
   .timeline-item::before {
@@ -1667,7 +1667,7 @@
   /* Skills display for print */
   .skills-block {
     margin-bottom: 10pt !important;
-    page-break-inside: avoid;
+    break-inside: avoid;
   }
 
   .skills-category {

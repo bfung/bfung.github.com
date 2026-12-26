@@ -276,7 +276,7 @@
     if (view.b1.length) yB1 = (yi++) * DY;
     yB2 = (yi++) * DY;
     var anyOpen = view.groups.some(function (g) { return g.open && g.children.length; });
-    if (anyOpen) yB3 = (yi++) * DY;
+    if (anyOpen) yB3 = yi * DY;
 
     /* Band 2 (+ band 3 beneath open groups) */
     var gws = view.groups.map(function (g) {

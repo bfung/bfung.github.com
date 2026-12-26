@@ -1,0 +1,10 @@
+# Prettier is scoped to docs/tooling files only. src/ (templates, JS,
+# CSS, _data JSON) keeps its hand-tuned formatting and is checked by
+# ESLint/Stylelint/html-validate instead — reformatting it would be a
+# huge no-op diff. docs/ is generated build output.
+src/
+docs/
+# Historical sync plan, no longer maintained — don't churn it.
+VIBEREDESIGN_SYNC_PLAN.md
+package-lock.json
+node_modules/

@@ -27,7 +27,7 @@ description: A running list of projects by Benson Fung — web apps, data visual
 
   <div class="projects-grid" id="projects-grid">
     {% for project in projects.items %}
-      {% include "project-card.njk" %}
+      {% set cardHeadingLevel = 2 %}{% include "project-card.njk" %}
     {% endfor %}
   </div>
 

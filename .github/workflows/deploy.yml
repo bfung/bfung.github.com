@@ -15,11 +15,13 @@
 #      Switch this after the first run creates the branch; until then
 #      Pages keeps serving `master` / `docs`.
 #
-# Runs on every push to `master` (any change redeploys the site) and on
-# pull requests, where it only builds — deploy and source-map upload are
-# skipped. Manual dispatch is available from the Actions tab.
+# Two jobs: `check` (lint + build + site invariants, read-only) gates
+# `deploy`, which runs only on `master`. Runs on every push to `master`
+# (any change redeploys the site) and on pull requests, where only the
+# check job runs. Manual dispatch is available from the Actions tab.
+# The axe accessibility step in `check` is non-blocking for now.
 #
-# Order inside the job is deliberate: build -> deploy -> upload. The site
+# Order inside the deploy job is deliberate: build -> deploy -> upload. The site
 # always goes out even if Datadog is unreachable; a failed upload just
 # turns the run red and can be re-run. The upload's Git metadata comes
 # from the `master` checkout, which the deploy step never disturbs (it
@@ -34,16 +36,38 @@ on:
     branches: [master]
   workflow_dispatch:
 
-permissions:
-  contents: write
-
-concurrency:
-  group: pages-deploy
-  cancel-in-progress: false
-
 jobs:
-  build-and-deploy:
+  check:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # Build + ESLint/Stylelint (source and inline in built HTML) +
+      # html-validate + site invariants + Prettier scope check.
+      - run: npm run check
+
+      - name: Accessibility check (non-blocking)
+        continue-on-error: true
+        run: npm run check:a11y
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
@@ -73,7 +97,6 @@ jobs:
           fi
 
       - name: Deploy to gh-pages branch
-        if: github.ref == 'refs/heads/master'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -92,12 +115,15 @@ jobs:
           fi
           cp -r docs/. "$DEPLOY_DIR"/
           git -C "$DEPLOY_DIR" add -A
-          git -C "$DEPLOY_DIR" -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit --quiet -m "Deploy bfung.github.io from ${GITHUB_SHA}" || echo "No changes to deploy"
+          if git -C "$DEPLOY_DIR" diff --cached --quiet; then
+            echo "No changes to deploy"
+          else
+            git -C "$DEPLOY_DIR" -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit --quiet -m "Deploy bfung.github.io from ${GITHUB_SHA}"
+          fi
           git -C "$DEPLOY_DIR" push --quiet origin gh-pages
           rm -rf "$DEPLOY_DIR"
 
       - name: Upload source maps to Datadog
-        if: github.ref == 'refs/heads/master'
         run: npm run upload:sourcemaps
         env:
           DD_API_KEY: ${{ secrets.DD_API_KEY }}

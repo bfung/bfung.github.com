@@ -1,0 +1,93 @@
+{
+  "$id": "resume.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "coreSkills": {
+      "items": { "minLength": 1, "type": "string" },
+      "minItems": 1,
+      "type": "array"
+    },
+    "education": {
+      "additionalProperties": false,
+      "properties": {
+        "degree": { "minLength": 1, "type": "string" },
+        "detail": { "minLength": 1, "type": "string" },
+        "end": {
+          "pattern": "^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \\d{4}$",
+          "type": "string"
+        },
+        "school": { "minLength": 1, "type": "string" },
+        "start": {
+          "pattern": "^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \\d{4}$",
+          "type": "string"
+        }
+      },
+      "required": ["school", "start", "end", "degree", "detail"],
+      "type": "object"
+    },
+    "experience": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "bulletsHtml": {
+            "items": { "minLength": 1, "type": "string" },
+            "minItems": 1,
+            "type": "array"
+          },
+          "company": { "minLength": 1, "type": "string" },
+          "companyNote": { "type": ["string", "null"] },
+          "companyUrl": { "format": "uri", "type": ["string", "null"] },
+          "end": {
+            "pattern": "^((Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \\d{4}|Present)$",
+            "type": "string"
+          },
+          "location": { "minLength": 1, "type": "string" },
+          "start": {
+            "pattern": "^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \\d{4}$",
+            "type": "string"
+          },
+          "tags": {
+            "items": { "minLength": 1, "type": "string" },
+            "type": "array"
+          },
+          "title": { "minLength": 1, "type": "string" }
+        },
+        "required": [
+          "title",
+          "company",
+          "companyUrl",
+          "companyNote",
+          "location",
+          "start",
+          "end",
+          "bulletsHtml",
+          "tags"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "skillGroups": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "category": { "minLength": 1, "type": "string" },
+          "items": {
+            "items": { "minLength": 1, "type": "string" },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": ["category", "items"],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": ["experience", "education", "coreSkills", "skillGroups"],
+  "title": "src/_data/resume.json",
+  "type": "object"
+}
