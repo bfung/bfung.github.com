@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-layout="art-deco">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,21 +15,21 @@
 <meta name="twitter:title" content="Benson Fung — Art Deco | VibeRedesign">
 <meta name="twitter:description" content="Modern Art Deco portfolio: black glass, brass hairlines, and perfect symmetry.">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<!-- Vibe theme: records this vibe so the header picker switches to it. See src/assets/js/vibe.js. -->
-<script src="{{ '/assets/js/vibe.js' | cacheBust }}"></script>
+<!-- Color palette: independent of layout; sets data-palette before paint. See src/assets/js/palette.js. -->
+<script src="{{ '/assets/js/palette.js' | cacheBust }}"></script>
 <style>
 /* ============ TOKENS ============ */
 :root{
-  --noir:#0E1512;
-  --panel:#16241F;
-  --emerald:#0F3B3A;
-  --gold:#D4AF37;
-  --gold-bright:#E3C66A;
-  --antique:#8A6F2A;
-  --champagne:#F2EFE6;
-  --smoked:#B9B2A4;
-  --bronze:#3A3322;
-  --ink:#1A1A1A;
+  --noir:var(--palette-bg,#0E1512);
+  --panel:var(--palette-surface,#16241F);
+  --emerald:color-mix(in srgb, var(--palette-accent-2,#0F3B3A) 38%, var(--palette-bg-2,#16241F));
+  --gold:var(--palette-accent,#D4AF37);
+  --gold-bright:var(--palette-accent-hover,#E3C66A);
+  --antique:color-mix(in srgb, var(--palette-accent,#D4AF37) 62%, var(--palette-bg,#0E1512));
+  --champagne:var(--palette-text,#F2EFE6);
+  --smoked:var(--palette-muted,#B9B2A4);
+  --bronze:var(--palette-border,#3A3322);
+  --ink:var(--palette-bg,#1A1A1A);
   --display:Didot,"Bodoni MT","Cochin","Palatino Linotype","Book Antiqua",Palatino,serif;
   --caps:Copperplate,"Copperplate Gothic Light","Copperplate Gothic Bold",Futura,"Century Gothic","Trebuchet MS",sans-serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -47,14 +47,14 @@ body{
   -webkit-font-smoothing:antialiased;
   text-align:center;
 }
-::selection{background:var(--gold);color:#000}
+::selection{background:var(--gold);color:var(--palette-on-accent,#000)}
 a{color:var(--gold)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.16em;line-height:1.2}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 .skip{
   position:fixed;top:-60px;left:50%;transform:translateX(-50%);z-index:999;
-  background:var(--gold);color:#000;font-family:var(--caps);font-size:.75rem;letter-spacing:.2em;
+  background:var(--gold);color:var(--palette-on-accent,#000);font-family:var(--caps);font-size:.75rem;letter-spacing:.2em;
   padding:.8rem 1.4rem;text-decoration:none;transition:top .2s;
 }
 .skip:focus{top:12px}
@@ -67,7 +67,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;let
 .diamond-rule i{width:9px;height:9px;background:var(--gold);transform:rotate(45deg);flex:none}
 .sunburst-fan{
   border-radius:999px 999px 0 0;overflow:hidden;pointer-events:none;
-  background:repeating-conic-gradient(from -90deg, rgba(212,175,55,.5) 0deg 1.5deg, transparent 1.5deg 9deg);
+  background:repeating-conic-gradient(from -90deg, color-mix(in srgb, var(--gold) 50%, transparent) 0deg 1.5deg, transparent 1.5deg 9deg);
 }
 .ziggurat{
   height:64px;background:var(--antique);
@@ -80,7 +80,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;let
     repeating-linear-gradient(45deg, transparent 0 10px, var(--antique) 10px 11px);
   opacity:.7;
 }
-.fluted{background-image:repeating-linear-gradient(90deg, transparent 0 10px, rgba(212,175,55,.05) 10px 11px)}
+.fluted{background-image:repeating-linear-gradient(90deg, transparent 0 10px, color-mix(in srgb, var(--gold) 5%, transparent) 10px 11px)}
 .eyebrow{
   font-family:var(--caps);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);
   margin-bottom:1.4rem;
@@ -96,17 +96,18 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;let
 /* ============ NAV ============ */
 .site-nav{
   position:fixed;top:0;left:0;right:0;z-index:100;
-  background:rgba(14,21,18,.96);
+  background:color-mix(in srgb, var(--noir) 96%, transparent);
   border-top:1px solid var(--antique);
   border-bottom:1px solid var(--bronze);
 }
-.site-nav .wrap{display:flex;align-items:center;justify-content:center;gap:2rem;height:64px}
+.site-nav .wrap{display:flex;align-items:center;justify-content:center;gap:1.25rem;height:64px}
+.site-nav .bf-palette-picker{flex:none}
 .nav-mono{
   width:34px;height:34px;flex:none;border:1px solid var(--gold);transform:rotate(45deg);
   display:flex;align-items:center;justify-content:center;
 }
 .nav-mono span{transform:rotate(-45deg);font-family:var(--display);font-size:.8rem;color:var(--gold);letter-spacing:0}
-.nav-links{display:flex;gap:2rem;list-style:none;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.nav-links{display:flex;gap:2rem;list-style:none;overflow-x:auto;scrollbar-width:none;max-width:100%;min-width:0}
 .nav-links::-webkit-scrollbar{display:none}
 .nav-links li{flex:none}
 .nav-links a{
@@ -144,13 +145,13 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;let
   font-family:var(--caps);font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;
   padding:1rem 2.2rem;display:inline-block;transition:color .35s,border-color .35s;
 }
-.btn-solid{background:var(--gold);color:#000;border:1px solid var(--gold)}
-.btn-solid:hover{color:#000}
+.btn-solid{background:var(--gold);color:var(--palette-on-accent,#000);border:1px solid var(--gold)}
+.btn-solid:hover{color:var(--palette-on-accent,#000)}
 .btn-line{border:1px solid var(--gold);color:var(--gold);background:transparent}
 .btn-line:hover{color:var(--gold-bright);border-color:var(--gold-bright)}
 .btn::after{ /* gold sheen sweep */
   content:"";position:absolute;top:0;bottom:0;width:250%;left:-75%;
-  background:linear-gradient(105deg, transparent 40%, rgba(242,239,230,.35) 50%, transparent 60%);
+  background:linear-gradient(105deg, transparent 40%, color-mix(in srgb, var(--champagne) 35%, transparent) 50%, transparent 60%);
   background-size:250% 100%;background-position:120% 0;
   transition:background-position .9s var(--ease);pointer-events:none;
 }
@@ -160,8 +161,9 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;let
 /* ============ PROJECTS (champagne band) ============ */
 .band-light{background:var(--champagne);color:var(--ink);padding:90px 0}
 .band-light .eyebrow{color:var(--antique)}
+.band-light .diamond-rule i{background:var(--antique)}
 .band-light h2{font-size:clamp(1.7rem,3.6vw,2.6rem);color:var(--ink)}
-.band-light .lede{color:#5a5a5a;max-width:56ch;margin:0 auto 3.5rem}
+.band-light .lede{color:color-mix(in srgb, var(--ink) 66%, var(--champagne));max-width:56ch;margin:0 auto 3.5rem}
 .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 .proj{
   background:var(--champagne);border:1px solid var(--antique);position:relative;
@@ -173,13 +175,13 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;let
 .proj .arch .sunburst-fan{position:absolute;left:50%;bottom:0;width:220px;height:110px;transform:translateX(-50%);opacity:.28;transition:opacity .4s}
 .proj:hover .arch .sunburst-fan{opacity:.55}
 .proj h3{font-size:1.25rem;color:var(--ink);margin:1.6rem 1.4rem .8rem;letter-spacing:.1em}
-.proj p{font-size:.95rem;color:#3a3a3a;margin:0 1.6rem 1.4rem}
+.proj p{font-size:.95rem;color:color-mix(in srgb, var(--ink) 82%, var(--champagne));margin:0 1.6rem 1.4rem}
 .proj .plink{
   font-family:var(--caps);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;
   color:var(--antique);text-decoration:none;border-bottom:1px solid var(--antique);padding-bottom:3px;margin:0 .5rem;
   transition:color .3s,border-color .3s;
 }
-.proj .plink:hover{color:var(--gold);border-color:var(--gold)}
+.proj .plink:hover{color:color-mix(in srgb, var(--gold) 45%, var(--noir));border-color:color-mix(in srgb, var(--gold) 45%, var(--noir))}
 @media(max-width:900px){.proj-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}}
 
 /* ============ CONTACT (emerald band) ============ */
@@ -194,11 +196,11 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;let
 }
 .cbtn::after{
   content:"";position:absolute;top:0;bottom:0;width:250%;left:-75%;
-  background:linear-gradient(105deg, transparent 40%, rgba(14,21,18,.25) 50%, transparent 60%);
+  background:linear-gradient(105deg, transparent 40%, color-mix(in srgb, var(--noir) 25%, transparent) 50%, transparent 60%);
   background-size:250% 100%;background-position:120% 0;
   transition:background-position .9s var(--ease);pointer-events:none;
 }
-.cbtn:hover{background:var(--gold);color:#000}
+.cbtn:hover{background:var(--gold);color:var(--palette-on-accent,#000)}
 .cbtn:hover::after{background-position:-20% 0}
 
 /* ============ FOOTER ============ */
@@ -221,6 +223,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;let
 }
 </style>
 <noscript><style>.hero-panel .fan{opacity:.42}</style></noscript>
+<link rel="stylesheet" href="{{ '/assets/css/palettes.css' | cacheBust }}">
   <!-- Datadog RUM -->
   <script src="/assets/js/rum-init.js?v=1.0.0" defer></script>
 </head>
@@ -235,8 +238,9 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;let
       <li><a href="#guides">Guides</a></li>
       <li><a href="#contact">Correspond</a></li>
       <li><a class="back" href="/vibe-redesign/art-deco/resume/">Resume &rarr;</a></li>
-      <li><a class="back" href="/vibe-redesign/">&larr; All Vibes</a></li>
+      <li><a class="back" href="/vibe-redesign/">&larr; All Layouts</a></li>
     </ul>
+    {% include "palette-picker.njk" %}
   </div>
 </nav>
 

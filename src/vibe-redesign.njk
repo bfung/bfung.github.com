@@ -1,23 +1,35 @@
 ---
 layout: base.njk
 title: VibeRedesign | Benson Fung
-description: One site, eight vibes — the same Home and Resume content reimagined in eight radically different design directions.
+description: One site, nine layouts — the same Home and Resume content in nine radically different layouts, each recolorable with an independent color-palette picker.
 ---
 
 <section class="hero-section" style="text-align: left; align-items: flex-start;">
   <p class="hero-tagline" style="margin-bottom: 0.5rem;">VibeRedesign</p>
-  <h1 style="font-size: clamp(2rem, 5vw, 3rem);">One site, eight vibes.</h1>
+  <h1 style="font-size: clamp(2rem, 5vw, 3rem);">One site, nine layouts.</h1>
   <p class="hero-sub" style="max-width: 620px;">
-    A design experiment: the exact same content from
-    <a href="/">Home</a> and <a href="/resume/">Resume</a>,
-    reimagined in eight radically different visual directions.
-    Each vibe keeps Home and Resume as separate pages, just like the original site.
-    Pick a vibe and take it for a spin &mdash; each one links back here.
+    A design experiment with two independent axes. <strong>Layout</strong> is
+    the structure, typography, and shape, chosen by URL: the exact same
+    content from <a href="/">Home</a> and <a href="/resume/">Resume</a>,
+    reimagined in nine radically different directions, each keeping Home and
+    Resume as separate pages. <strong>Color palette</strong> is colors only,
+    chosen with the picker in the header &mdash; it is present on Home, on
+    every layout below (Home and Resume), and on the shared pages, and
+    changing it never navigates or alters the layout. Visiting a layout
+    never changes your palette, either.
+  </p>
+  <p class="hero-sub" style="max-width: 620px;">
+    Tech Modern is now the home page layout and the initial palette, so the
+    first visit is Tech Modern on Tech Modern. The former default design
+    lives on as the ninth layout, <strong>Classic Indigo</strong> &mdash;
+    also a palette, and the one palette with light and dark variants (the
+    light/dark toggle is enabled only while it is active; the other
+    palettes are fixed looks). Mix freely: Swiss layout, Art Deco colors.
   </p>
 </section>
 
 <section class="projects-section">
-  <h2>The Eight Designs</h2>
+  <h2>The Nine Layouts</h2>
   <div class="projects-grid">
 
     <article class="project-card">
@@ -117,7 +129,8 @@ description: One site, eight vibes — the same Home and Resume content reimagin
       <h3 class="project-title">Dev-Tool Polish</h3>
       <p class="project-desc">
         The 2026 dev-tool aesthetic: dark substrate, luminous cyan, glass
-        panels, and a terminal that types itself. Shipped, not decorated.
+        panels, and a terminal that types itself. Now also the
+        <a href="/">home page</a> layout and the initial color palette.
       </p>
       <div style="display: flex; gap: 8px; margin-bottom: 1rem;" aria-hidden="true">
         <span style="width: 22px; height: 22px; border-radius: 50%; background: #05070A; border: 1px solid var(--color-border);"></span>
@@ -205,14 +218,41 @@ description: One site, eight vibes — the same Home and Resume content reimagin
       </div>
     </article>
 
+    <article class="project-card">
+      <p style="font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 0.5rem;">09 &mdash; Classic Indigo</p>
+      <h3 class="project-title">The Former Default</h3>
+      <p class="project-desc">
+        The original home page design, preserved as a layout of its own:
+        deep indigo accents, glass cards, Outfit headings &mdash; and the
+        only palette with light and dark variants.
+      </p>
+      <div style="display: flex; gap: 8px; margin-bottom: 1rem;" aria-hidden="true">
+        <span style="width: 22px; height: 22px; border-radius: 50%; background: oklch(98% 0.005 240); border: 1px solid var(--color-border);"></span>
+        <span style="width: 22px; height: 22px; border-radius: 50%; background: oklch(48% 0.16 260);"></span>
+        <span style="width: 22px; height: 22px; border-radius: 50%; background: oklch(14% 0.015 250);"></span>
+        <span style="width: 22px; height: 22px; border-radius: 50%; background: oklch(75% 0.12 210);"></span>
+      </div>
+      <div class="project-links">
+        <a href="/vibe-redesign/classic-indigo/">
+          View Home &rarr;
+        </a>
+        <a href="/vibe-redesign/classic-indigo/resume/">
+          View Resume &rarr;
+        </a>
+      </div>
+    </article>
+
   </div>
 </section>
 
 <section class="social-section" style="margin-top: var(--space-xxl);">
   <h2>Ground Rules</h2>
   <p style="color: var(--color-text-muted); font-size: 0.95rem; max-width: 640px;">
-    Every design below is fully self-contained: no webfonts, no CDNs, no
-    third-party requests of any kind. Just HTML, CSS with system font stacks,
-    and vanilla JavaScript. Same content, eight personalities.
+    Layout and palette are separate concerns, so every layout shares the
+    same local palette assets &mdash; one picker, one palette stylesheet,
+    one script &mdash; and your color choice follows you from layout to
+    layout. The standalone layouts still use system font stacks with no
+    CDNs; Classic Indigo uses the shared site chrome. No third-party loads
+    were added for any of this. Same content, nine layouts, nine palettes.
   </p>
 </section>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-layout="mid-century">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,20 +15,24 @@
 <meta name="twitter:title" content="Benson Fung — Mid-Century Modern | VibeRedesign">
 <meta name="twitter:description" content="Atomic-age optimism for a software systems & engineering leader.">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<!-- Vibe theme: records this vibe so the header picker switches to it. See src/assets/js/vibe.js. -->
-<script src="{{ '/assets/js/vibe.js' | cacheBust }}"></script>
+<!-- Color palette: independent of layout; sets data-palette before paint. See src/assets/js/palette.js. -->
+<script src="{{ '/assets/js/palette.js' | cacheBust }}"></script>
 <style>
 /* ============ TOKENS ============ */
 :root{
-  --oat:#F5EEDF;
-  --ink:#232323;
-  --graphite:#2B2B2F;
-  --taupe:#7A756C;
-  --hairline:#D8CFBB;
-  --persimmon:#D96C2C;
-  --teal:#2F6F6A;
-  --mustard:#D9A62E;
-  --porcelain:#FBF8F1;
+  --oat:var(--palette-bg,#F5EEDF);
+  --ink:var(--palette-text,#232323);
+  --graphite:var(--palette-text,#2B2B2F);
+  --taupe:var(--palette-muted,#7A756C);
+  --hairline:var(--palette-border,#D8CFBB);
+  --persimmon:var(--palette-accent,#D96C2C);
+  --teal:color-mix(in srgb, var(--palette-accent-2,#2F6F6A) 72%, var(--palette-text,#232323));
+  --mustard:color-mix(in srgb, var(--palette-accent,#D96C2C) 68%, var(--palette-bg,#F5EEDF));
+  --porcelain:var(--palette-surface,#FBF8F1);
+  --accent-inv:color-mix(in srgb, var(--palette-accent,#D96C2C) 52%, var(--palette-bg,#F5EEDF));
+  --inv-muted:color-mix(in srgb, var(--oat) 70%, var(--ink));
+  --inv-soft:color-mix(in srgb, var(--oat) 86%, var(--ink));
+  --inv-line:color-mix(in srgb, var(--oat) 32%, var(--ink));
   --display:"Futura","Century Gothic","Trebuchet MS","Segoe UI",Verdana,sans-serif;
   --body:Georgia,"Palatino Linotype","Book Antiqua",Palatino,"Times New Roman",serif;
   --ease:cubic-bezier(0.22,1,0.36,1);
@@ -44,7 +48,7 @@ body{
   line-height:1.65;
   -webkit-font-smoothing:antialiased;
 }
-::selection{background:var(--persimmon);color:var(--porcelain)}
+::selection{background:var(--persimmon);color:var(--palette-on-accent,#FBF8F1)}
 img{max-width:100%}
 a{color:var(--teal)}
 h1,h2,h3{font-family:var(--display);line-height:1.08;font-weight:700;letter-spacing:-0.01em}
@@ -69,13 +73,14 @@ h1,h2,h3{font-family:var(--display);line-height:1.08;font-weight:700;letter-spac
 /* ============ NAV ============ */
 .site-nav{
   position:fixed;top:0;left:0;right:0;z-index:100;
-  background:rgba(245,238,223,.94);
+  background:color-mix(in srgb, var(--oat) 94%, transparent);
   border-bottom:1px solid var(--hairline);
 }
-.site-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.brand{font-family:var(--display);font-weight:700;letter-spacing:.18em;font-size:.8rem;color:var(--graphite);text-decoration:none;text-transform:uppercase}
+.site-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{font-family:var(--display);font-weight:700;letter-spacing:.18em;font-size:.8rem;color:var(--graphite);text-decoration:none;text-transform:uppercase;white-space:nowrap;flex:none}
+.site-nav .bf-palette-picker{flex:none}
 .brand b{color:var(--persimmon)}
-.nav-links{display:flex;gap:26px;list-style:none;align-items:center;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.nav-links{display:flex;gap:26px;list-style:none;align-items:center;overflow-x:auto;scrollbar-width:none;max-width:100%;min-width:0}
 .nav-links::-webkit-scrollbar{display:none}
 .nav-links li{flex:none}
 .nav-links a{
@@ -90,7 +95,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.08;font-weight:700;letter-spac
 /* ============ MOTIFS ============ */
 .starburst{border-radius:50%;background:repeating-conic-gradient(var(--persimmon) 0deg 8deg,transparent 8deg 16deg)}
 .starburst.teal{background:repeating-conic-gradient(var(--teal) 0deg 8deg,transparent 8deg 16deg)}
-.starburst.graphite{background:repeating-conic-gradient(var(--graphite) 0deg 10deg,transparent 10deg 20deg)}
+.starburst.graphite{background:repeating-conic-gradient(color-mix(in srgb, var(--graphite) 55%, var(--oat)) 0deg 10deg,transparent 10deg 20deg)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .spin-slow{animation:spin 36s linear infinite}
 .spin-slower{animation:spin 60s linear infinite}
@@ -126,7 +131,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.08;font-weight:700;letter-spac
   color:var(--teal);text-decoration:none;border:1.5px solid var(--teal);border-radius:999px;padding:.6rem 1.1rem;
   transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease);
 }
-.pill:hover{background:var(--teal);color:var(--porcelain);transform:translateY(-2px)}
+.pill:hover{background:var(--persimmon);color:var(--palette-on-accent,#FBF8F1);transform:translateY(-2px)}
 .medallion{position:relative;width:320px;height:320px;margin:0 auto}
 .medallion .rays{position:absolute;inset:0}
 .medallion .core{position:absolute;inset:56px;background:var(--oat);border-radius:50%;border:2px solid var(--graphite);display:flex;align-items:center;justify-content:center}
@@ -175,37 +180,37 @@ section.block h2{font-size:clamp(1.75rem,4vw,2.6rem);margin-bottom:.4rem}
 @media(max-width:900px){.proj-grid{grid-template-columns:1fr}}
 
 /* experience — dark band */
-.band{background:var(--ink);color:#EDE6D3;border-top:none;position:relative;overflow:hidden}
-.band .eyebrow{color:#B9B0A0}
+.band{background:var(--ink);color:var(--oat);border-top:none;position:relative;overflow:hidden}
+.band .eyebrow{color:var(--inv-muted)}
 .band h2{color:var(--porcelain)}
-.band .lede{color:#B9B0A0}
+.band .lede{color:var(--inv-muted)}
 .band-wallpaper{position:absolute;right:-140px;top:-40px;width:520px;height:520px;opacity:.10;pointer-events:none}
 .timeline{position:relative;margin-top:1rem;padding-left:56px}
-.timeline::before{content:"";position:absolute;left:17px;top:8px;bottom:8px;width:2px;background:#4a4a4a}
+.timeline::before{content:"";position:absolute;left:17px;top:8px;bottom:8px;width:2px;background:var(--inv-line)}
 .rail-fill{position:absolute;left:17px;top:8px;width:2px;background:var(--persimmon);height:0}
 .job{position:relative;padding:0 0 3rem;display:grid;grid-template-columns:1fr 1fr;gap:8px 32px}
 .job:last-child{padding-bottom:0}
 .job .node{position:absolute;left:-56px;top:2px;width:36px;height:36px;transition:transform .3s var(--ease)}
 .job:hover .node{transform:scale(1.22) rotate(18deg)}
 .job h3{font-size:1.3rem;color:var(--porcelain);grid-column:1}
-.job .meta{grid-column:2;text-align:right;font-family:var(--display);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mustard)}
-.job .company{grid-column:1/-1;font-family:var(--display);font-size:.85rem;letter-spacing:.08em;color:#B9B0A0;margin-top:-4px}
+.job .meta{grid-column:2;text-align:right;font-family:var(--display);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-inv)}
+.job .company{grid-column:1/-1;font-family:var(--display);font-size:.85rem;letter-spacing:.08em;color:var(--inv-muted);margin-top:-4px}
 .job .company a{color:var(--porcelain);text-decoration-color:var(--persimmon);text-underline-offset:3px}
 .job ul{grid-column:1/-1;list-style:none;display:flex;flex-direction:column;gap:.45rem}
-.job ul li{position:relative;padding-left:1.4rem;font-size:.98rem;color:#D8D0BC}
+.job ul li{position:relative;padding-left:1.4rem;font-size:.98rem;color:var(--inv-soft)}
 .job ul li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:2px;background:var(--persimmon)}
 .job ul a{color:var(--porcelain)}
 .job .pills{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:.4rem}
 .job .pills span{
   font-family:var(--display);font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-  border:1px solid #5a5a5a;color:#CFC7B4;border-radius:999px;padding:.32rem .8rem;
+  border:1px solid color-mix(in srgb, var(--oat) 42%, var(--ink));color:var(--inv-soft);border-radius:999px;padding:.32rem .8rem;
 }
 .job.current .node{width:44px;height:44px;left:-60px;top:-2px}
 .job.current .meta::after{content:" ●";color:var(--persimmon)}
-.edu{margin-top:3.5rem;padding-top:2rem;border-top:1px solid #4a4a4a;display:grid;grid-template-columns:1fr 1fr;gap:8px 32px;position:relative}
+.edu{margin-top:3.5rem;padding-top:2rem;border-top:1px solid var(--inv-line);display:grid;grid-template-columns:1fr 1fr;gap:8px 32px;position:relative}
 .edu h3{font-size:1.15rem;color:var(--porcelain)}
-.edu .meta{font-family:var(--display);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mustard);text-align:right}
-.edu p{grid-column:1/-1;color:#B9B0A0;font-size:.95rem}
+.edu .meta{font-family:var(--display);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-inv);text-align:right}
+.edu p{grid-column:1/-1;color:var(--inv-muted);font-size:.95rem}
 @media(max-width:760px){.job,.edu{grid-template-columns:1fr}.job .meta,.edu .meta{text-align:left}}
 
 /* skills */
@@ -215,8 +220,8 @@ section.block h2{font-size:clamp(1.75rem,4vw,2.6rem);margin-bottom:.4rem}
   padding:30px 28px;transition:background .35s var(--ease),color .35s var(--ease);background:transparent;
 }
 .skill-panel:hover{background:var(--graphite);color:var(--oat)}
-.skill-panel:hover .eyebrow{color:var(--mustard)}
-.skill-panel:hover p{color:#D8D0BC}
+.skill-panel:hover .eyebrow{color:var(--accent-inv)}
+.skill-panel:hover p{color:var(--inv-soft)}
 .skill-ico{width:44px;height:44px;margin-bottom:1rem;position:relative}
 .skill-ico.circle{border-radius:50%;border:2.5px solid var(--persimmon)}
 .skill-ico.triangle{width:0;height:0;border-left:24px solid transparent;border-right:24px solid transparent;border-bottom:40px solid var(--teal)}
@@ -232,29 +237,29 @@ section.block h2{font-size:clamp(1.75rem,4vw,2.6rem);margin-bottom:.4rem}
 @media(max-width:560px){.skills-grid{grid-template-columns:1fr}}
 
 /* contact footer */
-.contact{background:var(--teal);color:var(--porcelain);padding:90px 0 40px;position:relative;overflow:hidden}
-.contact h2{font-size:clamp(2.4rem,6vw,4.2rem);color:var(--porcelain);margin-bottom:.6rem}
-.contact .lede{color:#DCE8E2;max-width:54ch;margin-bottom:2.2rem}
+.contact{background:var(--persimmon);color:var(--palette-on-accent,#FBF8F1);padding:90px 0 40px;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(2.4rem,6vw,4.2rem);color:var(--palette-on-accent,#FBF8F1);margin-bottom:.6rem}
+.contact .lede{color:color-mix(in srgb, var(--palette-on-accent,#FBF8F1) 86%, var(--persimmon));max-width:54ch;margin-bottom:2.2rem}
 .contact-grid{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:2.4rem}
 .cbtn{
   font-family:var(--display);font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
   background:var(--oat);color:var(--graphite);text-decoration:none;border-radius:999px;padding:.85rem 1.6rem;
   transition:transform .3s var(--ease),box-shadow .3s var(--ease);
 }
-.cbtn:hover{transform:translateY(-3px);box-shadow:5px 5px 0 rgba(35,35,35,.45)}
+.cbtn:hover{transform:translateY(-3px);box-shadow:5px 5px 0 color-mix(in srgb, var(--graphite) 45%, transparent)}
 .social-row{display:flex;flex-wrap:wrap;gap:8px 26px;margin-bottom:3rem}
-.social-row a{color:var(--porcelain);font-family:var(--display);font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;position:relative}
+.social-row a{color:var(--palette-on-accent,#FBF8F1);font-family:var(--display);font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;position:relative}
 .social-row a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:var(--mustard);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 .social-row a:hover::after{transform:scaleX(1)}
 .foot-medallion{position:absolute;right:48px;bottom:-70px;width:220px;height:220px;opacity:.9}
 .foot-medallion .core{position:absolute;inset:70px;background:var(--teal);border-radius:50%;border:2px solid var(--porcelain)}
-.colophon{border-top:1px solid rgba(251,248,241,.3);padding-top:1.4rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--display);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#DCE8E2}
-.colophon a{color:var(--porcelain)}
+.colophon{border-top:1px solid color-mix(in srgb, var(--palette-on-accent,#FBF8F1) 30%, transparent);padding-top:1.4rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--display);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb, var(--palette-on-accent,#FBF8F1) 86%, var(--persimmon))}
+.colophon a{color:var(--palette-on-accent,#FBF8F1)}
 @media(max-width:760px){.foot-medallion{width:130px;height:130px;right:16px;bottom:-46px}.foot-medallion .core{inset:41px}}
 
 /* back bar */
 .backbar{background:var(--graphite);color:var(--oat);text-align:center;padding:1.1rem}
-.backbar a{color:var(--mustard);font-family:var(--display);font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+.backbar a{color:var(--accent-inv);font-family:var(--display);font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
 .backbar a:hover{text-decoration:underline;text-underline-offset:4px}
 
 @media (prefers-reduced-motion: reduce){
@@ -264,6 +269,7 @@ section.block h2{font-size:clamp(1.75rem,4vw,2.6rem);margin-bottom:.4rem}
   .js .hero h1 .word{transform:none}
 }
 </style>
+<link rel="stylesheet" href="{{ '/assets/css/palettes.css' | cacheBust }}">
   <!-- Datadog RUM -->
   <script src="/assets/js/rum-init.js?v=1.0.0" defer></script>
 </head>
@@ -278,8 +284,9 @@ section.block h2{font-size:clamp(1.75rem,4vw,2.6rem);margin-bottom:.4rem}
       <li><a href="#guides">Guides</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a class="back" href="/vibe-redesign/mid-century/resume/">Resume &rarr;</a></li>
-      <li><a class="back" href="/vibe-redesign/">&larr; All Vibes</a></li>
+      <li><a class="back" href="/vibe-redesign/">&larr; All Layouts</a></li>
     </ul>
+    {% include "palette-picker.njk" %}
   </div>
 </nav>
 
@@ -361,7 +368,7 @@ section.block h2{font-size:clamp(1.75rem,4vw,2.6rem);margin-bottom:.4rem}
 
 <footer class="contact" id="contact">
   <div class="wrap">
-    <p class="eyebrow" style="color:var(--mustard)"><span class="tick"></span>Say Hello &mdash; 03</p>
+    <p class="eyebrow" style="color:var(--palette-on-accent,#FBF8F1)"><span class="tick"></span>Say Hello &mdash; 03</p>
     <h2 class="reveal">Let's talk.</h2>
     <p class="lede reveal">{{ profile.location }} &bull; Remote-friendly. The fastest way to reach me is below &mdash; pick your platform.</p>
     <div class="contact-grid reveal">
@@ -369,7 +376,7 @@ section.block h2{font-size:clamp(1.75rem,4vw,2.6rem);margin-bottom:.4rem}
       {% endfor %}
     </div>
     <div class="social-row reveal">
-      <span style="color:#DCE8E2">Elsewhere:</span>
+      <span style="color:var(--palette-on-accent,#FBF8F1)">Elsewhere:</span>
       {% for project in projects.items %}<a href="{{ project.links[0].url }}"{% if project.links[0].external %} target="_blank" rel="noopener"{% endif %}>{{ project.title }}</a>
       {% endfor %}
     </div>
@@ -384,7 +391,7 @@ section.block h2{font-size:clamp(1.75rem,4vw,2.6rem);margin-bottom:.4rem}
   </div>
 </footer>
 
-<div class="backbar"><a href="/vibe-redesign/">&larr; Back to all vibes</a></div>
+<div class="backbar"><a href="/vibe-redesign/">&larr; Back to all layouts</a></div>
 
 <script>
 (function(){

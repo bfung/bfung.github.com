@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-layout="art-deco">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,19 +15,19 @@
 <meta name="twitter:title" content="Resume — Art Deco | VibeRedesign">
 <meta name="twitter:description" content="Modern Art Deco resume: black glass, brass hairlines, and a diamond-spine timeline.">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<!-- Vibe theme: records this vibe so the header picker switches to it. See src/assets/js/vibe.js. -->
-<script src="{{ '/assets/js/vibe.js' | cacheBust }}"></script>
+<!-- Color palette: independent of layout; sets data-palette before paint. See src/assets/js/palette.js. -->
+<script src="{{ '/assets/js/palette.js' | cacheBust }}"></script>
 <style>
 /* ============ TOKENS ============ */
 :root{
-  --noir:#0E1512;
-  --panel:#16241F;
-  --gold:#D4AF37;
-  --gold-bright:#E3C66A;
-  --antique:#8A6F2A;
-  --champagne:#F2EFE6;
-  --smoked:#B9B2A4;
-  --bronze:#3A3322;
+  --noir:var(--palette-bg,#0E1512);
+  --panel:var(--palette-surface,#16241F);
+  --gold:var(--palette-accent,#D4AF37);
+  --gold-bright:var(--palette-accent-hover,#E3C66A);
+  --antique:color-mix(in srgb, var(--palette-accent,#D4AF37) 62%, var(--palette-bg,#0E1512));
+  --champagne:var(--palette-text,#F2EFE6);
+  --smoked:var(--palette-muted,#B9B2A4);
+  --bronze:var(--palette-border,#3A3322);
   --display:Didot,"Bodoni MT","Cochin","Palatino Linotype","Book Antiqua",Palatino,serif;
   --caps:Copperplate,"Copperplate Gothic Light","Copperplate Gothic Bold",Futura,"Century Gothic","Trebuchet MS",sans-serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -45,14 +45,14 @@ body{
   -webkit-font-smoothing:antialiased;
   text-align:center;
 }
-::selection{background:var(--gold);color:#000}
+::selection{background:var(--gold);color:var(--palette-on-accent,#000)}
 a{color:var(--gold)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.16em;line-height:1.2}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 .skip{
   position:fixed;top:-60px;left:50%;transform:translateX(-50%);z-index:999;
-  background:var(--gold);color:#000;font-family:var(--caps);font-size:.75rem;letter-spacing:.2em;
+  background:var(--gold);color:var(--palette-on-accent,#000);font-family:var(--caps);font-size:.75rem;letter-spacing:.2em;
   padding:.8rem 1.4rem;text-decoration:none;transition:top .2s;
 }
 .skip:focus{top:12px}
@@ -65,9 +65,9 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;let
 .diamond-rule i{width:9px;height:9px;background:var(--gold);transform:rotate(45deg);flex:none}
 .sunburst-fan{
   border-radius:999px 999px 0 0;overflow:hidden;pointer-events:none;
-  background:repeating-conic-gradient(from -90deg, rgba(212,175,55,.5) 0deg 1.5deg, transparent 1.5deg 9deg);
+  background:repeating-conic-gradient(from -90deg, color-mix(in srgb, var(--gold) 50%, transparent) 0deg 1.5deg, transparent 1.5deg 9deg);
 }
-.fluted{background-image:repeating-linear-gradient(90deg, transparent 0 10px, rgba(212,175,55,.05) 10px 11px)}
+.fluted{background-image:repeating-linear-gradient(90deg, transparent 0 10px, color-mix(in srgb, var(--gold) 5%, transparent) 10px 11px)}
 .eyebrow{
   font-family:var(--caps);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);
   margin-bottom:1.4rem;
@@ -82,17 +82,18 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;let
 /* ============ NAV ============ */
 .site-nav{
   position:fixed;top:0;left:0;right:0;z-index:100;
-  background:rgba(14,21,18,.96);
+  background:color-mix(in srgb, var(--noir) 96%, transparent);
   border-top:1px solid var(--antique);
   border-bottom:1px solid var(--bronze);
 }
-.site-nav .wrap{display:flex;align-items:center;justify-content:center;gap:2rem;height:64px}
+.site-nav .wrap{display:flex;align-items:center;justify-content:center;gap:1.25rem;height:64px}
+.site-nav .bf-palette-picker{flex:none}
 .nav-mono{
   width:34px;height:34px;flex:none;border:1px solid var(--gold);transform:rotate(45deg);
   display:flex;align-items:center;justify-content:center;
 }
 .nav-mono span{transform:rotate(-45deg);font-family:var(--display);font-size:.8rem;color:var(--gold);letter-spacing:0}
-.nav-links{display:flex;gap:2rem;list-style:none;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.nav-links{display:flex;gap:2rem;list-style:none;overflow-x:auto;scrollbar-width:none;max-width:100%;min-width:0}
 .nav-links::-webkit-scrollbar{display:none}
 .nav-links li{flex:none}
 .nav-links a{
@@ -147,7 +148,7 @@ section.block .lede{color:var(--smoked);max-width:56ch;margin:0 auto 3.5rem}
 }
 .job:nth-of-type(odd) .node{right:-55px}
 .job:nth-of-type(even) .node{left:-55px}
-.job .node.lit{background:var(--gold);box-shadow:0 0 0 5px rgba(212,175,55,.18)}
+.job .node.lit{background:var(--gold);box-shadow:0 0 0 5px color-mix(in srgb, var(--gold) 18%, transparent)}
 .job .panel{background:var(--panel);padding:2rem 2.2rem;transition:border-color .4s}
 .job .panel:hover{border-color:var(--gold)}
 .job .panel:hover::before{border-color:var(--gold)}
@@ -211,6 +212,7 @@ section.block .lede{color:var(--smoked);max-width:56ch;margin:0 auto 3.5rem}
   .js .draw{transform:none}
 }
 </style>
+<link rel="stylesheet" href="{{ '/assets/css/palettes.css' | cacheBust }}">
   <!-- Datadog RUM -->
   <script src="/assets/js/rum-init.js?v=1.0.0" defer></script>
 </head>
@@ -225,6 +227,7 @@ section.block .lede{color:var(--smoked);max-width:56ch;margin:0 auto 3.5rem}
       <li><a href="#skills">Skills</a></li>
       <li><a class="back" href="/vibe-redesign/art-deco/">&larr; Home</a></li>
     </ul>
+    {% include "palette-picker.njk" %}
   </div>
 </nav>
 
@@ -310,7 +313,7 @@ section.block .lede{color:var(--smoked);max-width:56ch;margin:0 auto 3.5rem}
   <div class="wrap">
     <div class="foot-mono" aria-hidden="true"><span>BF</span></div>
     <p>&copy; 2026 {{ site.name }} &mdash; Art Deco Resume</p>
-    <p><a href="/vibe-redesign/art-deco/">&larr; Back to Art Deco Home</a> &nbsp;&middot;&nbsp; <a href="/vibe-redesign/">&larr; All Vibes</a></p>
+    <p><a href="/vibe-redesign/art-deco/">&larr; Back to Art Deco Home</a> &nbsp;&middot;&nbsp; <a href="/vibe-redesign/">&larr; All Layouts</a></p>
   </div>
 </footer>
 

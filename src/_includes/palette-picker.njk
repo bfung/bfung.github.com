@@ -1,0 +1,41 @@
+{# Color palette picker (hybrid split button): tap the main button to
+   cycle Tech Modern -> Classic Indigo -> Art Deco -> ... -> Swiss ->
+   Tech Modern; the chevron, or a long press on the main button, opens
+   the full list to jump straight to any palette. The menu order
+   matches ORDER in src/assets/js/palette.js, which wires every picker
+   on the page and keeps the labels/checkmarks in sync with the active
+   palette; styles live in src/assets/css/palettes.css (.bf-palette-*).
+   The static labels below show the initial palette for no-JS. #}
+<div class="bf-palette-picker">
+  <button class="bf-palette-cycle" type="button" data-palette-cycle aria-label="Color palette: Tech Modern — tap for next color palette, hold or use the arrow for all color palettes">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 22C6.49 22 2 17.51 2 12S6.49 2 12 2s10 4.04 10 9c0 3-2.5 5-5 5H12.5c-1.5 0-2.5 1-2.5 2.5 0 1.5 1 2 2 2.5.5.25 1 .5 1 1 0 .5-.5 1-1 1z"></path>
+      <circle cx="7.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"></circle>
+      <circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"></circle>
+      <circle cx="16.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"></circle>
+    </svg>
+    <span class="bf-palette-dot" aria-hidden="true"></span>
+    <span class="bf-palette-sr-only sr-only" data-palette-cycle-name>Tech Modern</span>
+  </button>
+  <button class="bf-palette-menu-btn" type="button" data-palette-menu-btn aria-haspopup="menu" aria-expanded="false" aria-label="Choose color palette">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 9l6 6 6-6"></path>
+    </svg>
+  </button>
+  <button class="bf-palette-variant" type="button" data-palette-variant aria-label="Toggle light/dark variant of the Classic Indigo palette" title="Toggle light/dark variant">
+    <svg class="bf-palette-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+    <svg class="bf-palette-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+  </button>
+  <ul class="bf-palette-menu" role="menu" aria-label="Color palette" data-palette-menu hidden>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="true" data-palette-option="tech-modern"><span class="bf-palette-swatch" style="--bf-swatch-bg: #05070a; --bf-swatch-accent: #22d3ee;" aria-hidden="true"></span>Tech Modern</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="classic-indigo"><span class="bf-palette-swatch" style="--bf-swatch-bg: #ffffff; --bf-swatch-accent: #4f46e5;" aria-hidden="true"></span>Classic Indigo</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="art-deco"><span class="bf-palette-swatch" style="--bf-swatch-bg: #0e1512; --bf-swatch-accent: #d4af37;" aria-hidden="true"></span>Art Deco</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="conservative"><span class="bf-palette-swatch" style="--bf-swatch-bg: #faf8f4; --bf-swatch-accent: #6b1f2a;" aria-hidden="true"></span>Conservative</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="experimental"><span class="bf-palette-swatch" style="--bf-swatch-bg: #101013; --bf-swatch-accent: #c8ff1e;" aria-hidden="true"></span>Experimental</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="mid-century"><span class="bf-palette-swatch" style="--bf-swatch-bg: #f5eedf; --bf-swatch-accent: #c65a1e;" aria-hidden="true"></span>Mid-Century</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="minimalist"><span class="bf-palette-swatch" style="--bf-swatch-bg: #fdfdfb; --bf-swatch-accent: #141414;" aria-hidden="true"></span>Minimalist</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="neubrutalist"><span class="bf-palette-swatch" style="--bf-swatch-bg: #fffdf5; --bf-swatch-accent: #111111;" aria-hidden="true"></span>Neubrutalist</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="swiss"><span class="bf-palette-swatch" style="--bf-swatch-bg: #ffffff; --bf-swatch-accent: #e30613;" aria-hidden="true"></span>Swiss</button></li>
+  </ul>
+  <span class="bf-palette-sr-only sr-only" data-palette-announce aria-live="polite"></span>
+</div>

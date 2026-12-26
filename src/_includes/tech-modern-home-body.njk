@@ -1,0 +1,181 @@
+{# Tech Modern home layout body, shared by / and /vibe-redesign/tech-modern/.
+   Parameters (set before including): tmBrandHref, tmResumeHref, tmMainSite
+   (true on /, which adds Projects/Guides footer links). The palette picker
+   in the nav changes colors only; it never changes this layout. #}
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg-dots" aria-hidden="true"></div>
+<div class="orb orb-a" aria-hidden="true"></div>
+<div class="orb orb-b" aria-hidden="true"></div>
+
+<nav class="nav" id="nav" aria-label="Primary">
+  <div class="nav-in">
+    <a class="brand" href="{{ tmBrandHref }}">bfung<b>_</b></a>
+    <ul class="nav-links">
+      <li class="nav-optional"><a href="#projects">Projects</a></li>
+      <li class="nav-optional"><a href="#guides">Guides</a></li>
+      <li class="nav-optional"><a href="#contact">Contact</a></li>
+      <li><a class="hl" href="{{ tmResumeHref }}">Résumé →</a></li>
+    </ul>
+    {% include "palette-picker.njk" %}
+  </div>
+</nav>
+
+<main id="main">
+  <header class="hero wrap">
+    <p class="status rv"><span class="dot" aria-hidden="true"></span>systems operational</p>
+    <h1 class="rv" style="--d:60ms">{{ site.name }}</h1>
+    <p class="tagline rv" style="--d:120ms">{{ profile.taglinePrimary | replace("boba.", '<span class="boba">boba.</span>') | safe }}</p>
+    <p class="subline rv" style="--d:170ms">{{ profile.taglineSecondary }}</p>
+    <div class="ctas rv" style="--d:220ms">
+      <a class="btn btn-primary" href="{{ tmResumeHref }}">View résumé</a>
+      {% for s in profile.socials %}{% if s.id == "github" %}<a class="btn btn-ghost" href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label }} <span aria-hidden="true">↗</span></a>{% endif %}{% endfor %}
+    </div>
+
+    <div class="term rv" style="--d:280ms" role="img" aria-label="Terminal card showing a short profile of Benson Fung">
+      <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>bfung — zsh</span></div>
+      <div class="term-body" id="termBody" aria-hidden="true"><div><span class="p">$ whoami</span></div><div><span class="o">benson-fung — systems &amp; people team builder</span></div><div><span class="p">$ cat focus.txt</span></div><div><span class="o">transparency · efficiency · simplification</span></div><div><span class="p">$ uptime --career</span></div><div><span class="o">20+ years · {{ resume.experience | length }} roles · 0 downtime</span></div></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat rv" style="--d:0ms"><b>20<em>+</em></b><span>years shipping</span></div>
+      <div class="stat rv" style="--d:60ms"><b>{{ resume.experience | length | pad2 }}</b><span>roles held</span></div>
+      {% set totalSkills = resume.coreSkills | length %}{% for g in resume.skillGroups %}{% set totalSkills = totalSkills + g.items | length %}{% endfor %}<div class="stat rv" style="--d:120ms"><b>{{ totalSkills }}</b><span>skills in stack</span></div>
+      <div class="stat rv" style="--d:180ms"><b>{{ projects.items | length | pad2 }}</b><span>featured builds</span></div>
+    </div>
+  </header>
+
+  <section id="projects" aria-labelledby="proj-h">
+    <div class="wrap">
+      <p class="eyebrow rv">projects</p>
+      <h2 class="sec-title rv" id="proj-h" style="--d:60ms">Featured builds</h2>
+      <p class="sec-sub rv" style="--d:120ms">Shipped, working, and inspectable. Source available unless noted.</p>
+      <div class="grid3">
+        {% for project in projects.items %}
+        <article class="card rv" style="--d:{{ loop.index0 * 80 }}ms">
+          <span class="idx">{{ loop.index | pad2 }}</span>
+          <h3>{{ project.title }}</h3>
+          <p>{{ project.description }}</p>
+          <div class="links">{% for link in project.links %}<a href="{{ link.url }}"{% if link.external %} target="_blank" rel="noopener"{% endif %}>{{ link.label }}</a>{% endfor %}</div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section id="guides" aria-labelledby="guides-h">
+    <div class="wrap">
+      <p class="eyebrow rv">guides</p>
+      <h2 class="sec-title rv" id="guides-h" style="--d:60ms">Guides</h2>
+      <p class="sec-sub rv" style="--d:120ms">Field notes from building in the open.</p>
+      <div class="grid3">
+        {% for guide in guides.items %}
+        <article class="card rv" style="--d:{{ loop.index0 * 80 }}ms">
+          <span class="idx">{{ loop.index | pad2 }}</span>
+          <h3><a href="{{ guide.url }}">{{ guide.title }}</a></h3>
+          <p>{{ guide.description }}</p>
+          <div class="links"><a href="{{ guide.url }}">Read the guide</a></div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="contact-panel rv">
+        <p class="eyebrow">contact</p>
+        <h2 id="contact-h">Say hello.</h2>
+        <p>{{ profile.location }} · remote-friendly. Fastest via any channel below.</p>
+        <div class="linkrows">
+          {% for s in profile.socials %}
+          <a class="lrow" href="{{ s.url }}" target="_blank" rel="noopener"><span><span class="n">{{ s.label }}</span><br><span class="u">{% if s.id == "linkedin" %}/in/bensonfung{% elif s.id == "github" %}{{ s.handle }}{% elif s.id == "stackoverflow" %}user 45793{% elif s.id == "hackernews" %}id=bfung{% elif s.id == "blog" %}blogspot{% elif s.id == "twitter" %}{{ s.handle }}{% endif %}</span></span><span class="arr" aria-hidden="true">↗</span></a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>© 2026 {{ site.name }} · <span class="ver">{% if tmMainSite %}tech-modern layout{% else %}v4.0 tech-modern{% endif %}</span></p>
+    <nav class="foot-links" aria-label="Footer">
+      {% if tmMainSite %}<a href="/projects/">Projects</a>
+      <a href="/guides/">Guides</a>
+      {% endif %}<a href="/vibe-redesign/">← All layouts</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.remove('no-js');
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* nav blur on scroll */
+  var nav = document.getElementById('nav');
+  var tick = false;
+  function onScroll(){ tick = false; nav.classList.toggle('scrolled', window.scrollY > 24); }
+  window.addEventListener('scroll', function(){
+    if(!tick){ tick = true; requestAnimationFrame(onScroll); }
+  }, {passive:true});
+  onScroll();
+
+  /* reveal on scroll */
+  var els = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12, rootMargin:'0px 0px -36px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* typed terminal */
+  var body = document.getElementById('termBody');
+  var lines = [
+    ['p','$ whoami'],
+    ['o','benson-fung — systems & people team builder'],
+    ['p','$ cat focus.txt'],
+    ['o','transparency · efficiency · simplification'],
+    ['p','$ uptime --career'],
+    ['o','20+ years · {{ resume.experience | length }} roles · 0 downtime']
+  ];
+  function renderStatic(){
+    body.innerHTML = lines.map(function(l){
+      return '<div><span class="'+l[0]+'">'+l[1].split('').map(function(ch){
+        return ch === '<' ? '&lt;' : ch === '>' ? '&gt;' : ch === '&' ? '&amp;' : ch;
+      }).join('')+'</span></div>';
+    }).join('');
+  }
+  if(reduce || !('IntersectionObserver' in window)){ renderStatic(); return; }
+  var li = 0, ci = 0, html = '', started = false;
+  function typeLine(){
+    if(li >= lines.length){
+      body.innerHTML = html + '<div><span class="caret"></span></div>';
+      return;
+    }
+    var cls = lines[li][0], txt = lines[li][1];
+    if(ci === 0){ html += '<div><span class="'+cls+'">'; }
+    if(ci < txt.length){
+      var ch = txt[ci];
+      html += ch === '<' ? '&lt;' : ch === '>' ? '&gt;' : ch === '&' ? '&amp;' : ch;
+      ci++;
+      body.innerHTML = html + '</span><span class="caret"></span></div>';
+      setTimeout(typeLine, cls === 'p' ? 42 : 16);
+    } else {
+      html += '</span></div>'; li++; ci = 0;
+      body.innerHTML = html;
+      setTimeout(typeLine, 260);
+    }
+  }
+  var tio = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting && !started){ started = true; body.innerHTML = ''; typeLine(); tio.disconnect(); }
+    });
+  }, {threshold:.4});
+  tio.observe(body);
+})();
+</script>

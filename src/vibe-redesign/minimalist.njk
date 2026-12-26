@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-layout="minimalist">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,14 +15,18 @@
 <meta name="twitter:title" content="Benson Fung — Minimalist | VibeRedesign">
 <meta name="twitter:description" content="Radical restraint: one narrow column, near-black on white, typography carrying everything.">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<!-- Vibe theme: records this vibe so the header picker switches to it. See src/assets/js/vibe.js. -->
-<script src="{{ '/assets/js/vibe.js' | cacheBust }}"></script>
+<!-- Color palette: independent of this layout; sets data-palette before paint. See src/assets/js/palette.js. -->
+<script src="{{ '/assets/js/palette.js' | cacheBust }}"></script>
 <style>
 :root{
-  --paper:#FDFDFB;
-  --ink:#141414;
-  --muted:#6B6B6B;
-  --hairline:#E7E4DA;
+  /* Layout: minimalist. Colors come from the chosen palette (palettes.css);
+     hex values are the native minimalist palette, used with no JS. */
+  --paper:var(--palette-bg,#FDFDFB);
+  --ink:var(--palette-text,#141414);
+  --muted:var(--palette-muted,#6B6B6B);
+  --hairline:var(--palette-border,#E7E4DA);
+  --accent:var(--palette-accent,#141414);
+  --on-accent:var(--palette-on-accent,#FDFDFB);
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -37,15 +41,15 @@ body{
   animation:rise .5s ease-out;
 }
 @keyframes rise{from{opacity:0}to{opacity:1}}
-::selection{background:var(--ink);color:var(--paper)}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:1px}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:1px}
 a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--muted)}
 
 /* skip link */
 .skip{
   position:absolute;left:-9999px;top:0;z-index:10;
-  background:var(--ink);color:var(--paper);text-decoration:none;
+  background:var(--accent);color:var(--on-accent);text-decoration:none;
   padding:.6rem 1rem;font-size:.85rem;
 }
 .skip:focus{left:0}
@@ -55,9 +59,10 @@ a:hover{color:var(--muted)}
 
 /* quiet navigation */
 .topnav{
-  display:flex;justify-content:space-between;align-items:baseline;
-  padding:2.25rem 0;font-size:.85rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+  gap:.75rem 1rem;padding:2.25rem 0;font-size:.85rem;
 }
+.topnav-end{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;margin-left:auto;justify-content:flex-end}
 .topnav .brand{font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:-0.01em}
 .topnav .brand:hover{color:var(--muted)}
 .topnav nav a{color:var(--muted);text-decoration:none}
@@ -118,6 +123,7 @@ footer.site .sep{margin:0 .5rem;color:var(--hairline)}
   section.block{margin:4rem 0}
 }
 </style>
+<link rel="stylesheet" href="{{ '/assets/css/palettes.css' | cacheBust }}">
   <!-- Datadog RUM -->
   <script src="/assets/js/rum-init.js?v=1.0.0" defer></script>
 </head>
@@ -127,7 +133,10 @@ footer.site .sep{margin:0 .5rem;color:var(--hairline)}
 <div class="col">
   <header class="topnav">
     <a class="brand" href="/vibe-redesign/minimalist/">{{ site.name }}</a>
-    <nav aria-label="Primary"><a href="/vibe-redesign/minimalist/resume/">Resume &rarr;</a></nav>
+    <div class="topnav-end">
+      <nav aria-label="Primary"><a href="/vibe-redesign/minimalist/resume/">Resume &rarr;</a></nav>
+      {% include "palette-picker.njk" %}
+    </div>
   </header>
 
   <main id="main">
@@ -169,7 +178,7 @@ footer.site .sep{margin:0 .5rem;color:var(--hairline)}
   </main>
 
   <footer class="site">
-    <p>&copy; 2026 {{ site.name }}<span class="sep">&middot;</span><a href="/vibe-redesign/minimalist/resume/">Resume</a><span class="sep">&middot;</span><a href="/vibe-redesign/">&larr; All vibes</a></p>
+    <p>&copy; 2026 {{ site.name }}<span class="sep">&middot;</span><a href="/vibe-redesign/minimalist/resume/">Resume</a><span class="sep">&middot;</span><a href="/vibe-redesign/">&larr; All layouts</a></p>
   </footer>
 </div>
 

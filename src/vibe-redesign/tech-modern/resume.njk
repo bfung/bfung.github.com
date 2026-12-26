@@ -1,38 +1,44 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-layout="tech-modern">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Résumé — Tech Modern | VibeRedesign</title>
-<meta name="description" content="Benson Fung's résumé in the 2026 dev-tool aesthetic: changelog-style roles, mono metadata, luminous cyan accents.">
+<title>Résumé — Tech Modern layout | VibeRedesign</title>
+<meta name="description" content="Benson Fung's résumé in the Tech Modern layout: changelog-style roles and mono metadata. The nav picker swaps the color palette without changing the layout.">
 <link rel="canonical" href="https://bfung.github.io/vibe-redesign/tech-modern/resume/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Benson Fung">
-<meta property="og:title" content="Résumé — Tech Modern | VibeRedesign">
+<meta property="og:title" content="Résumé — Tech Modern layout | VibeRedesign">
 <meta property="og:description" content="Changelog-style résumé: dark substrate, mono metadata, luminous cyan accents.">
 <meta property="og:url" content="https://bfung.github.io/vibe-redesign/tech-modern/resume/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Résumé — Tech Modern | VibeRedesign">
+<meta name="twitter:title" content="Résumé — Tech Modern layout | VibeRedesign">
 <meta name="twitter:description" content="Changelog-style résumé: dark substrate, mono metadata, luminous cyan.">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<!-- Vibe theme: records this vibe so the header picker switches to it. See src/assets/js/vibe.js. -->
-<script src="{{ '/assets/js/vibe.js' | cacheBust }}"></script>
+<meta name="color-scheme" content="light dark">
+<!-- Color palette: loaded synchronously in <head>, before the stylesheets,
+     so palette.js sets data-palette before first paint. Palette = colors
+     only, independent of this layout. -->
+<script src="{{ '/assets/js/palette.js' | cacheBust }}"></script>
 <style>
 :root{
-  --bg:#05070A;
-  --bg2:#0A0E13;
-  --panel:#0C1218;
-  --glass:linear-gradient(180deg, rgba(148,163,184,.075), rgba(148,163,184,.022));
-  --solid:linear-gradient(180deg, rgba(17,25,35,.94), rgba(9,14,20,.94));
-  --border:rgba(148,163,184,.14);
-  --border-soft:rgba(148,163,184,.08);
-  --text:#E8EEF4;
-  --muted:#8B98AB;
-  --faint:#5B6B7E;
-  --accent:#22D3EE;
-  --accent-dim:rgba(34,211,238,.12);
-  --accent-glow:rgba(34,211,238,.32);
-  --amber:#FBBF24;
+  /* Local layout tokens mapped to the shared color palette (palettes.css);
+     native Tech Modern hex values are the no-JS/no-palette fallback. */
+  --bg:var(--palette-bg,#05070A);
+  --bg2:var(--palette-bg-2,#0A0E13);
+  --panel:var(--palette-surface,#0C1218);
+  --glass:linear-gradient(180deg, color-mix(in srgb, var(--palette-muted,#94A3B8) 7.5%, transparent), color-mix(in srgb, var(--palette-muted,#94A3B8) 2.2%, transparent));
+  --solid:linear-gradient(180deg, color-mix(in srgb, var(--palette-surface,#111923) 94%, transparent), color-mix(in srgb, var(--palette-bg-2,#090E14) 94%, transparent));
+  --border:var(--palette-border,rgba(148,163,184,.14));
+  --border-soft:color-mix(in srgb, var(--palette-border,#94A3B8) 55%, transparent);
+  --text:var(--palette-text,#E8EEF4);
+  --muted:var(--palette-muted,#8B98AB);
+  --faint:var(--palette-faint,#5B6B7E);
+  --accent:var(--palette-accent,#22D3EE);
+  --accent-dim:var(--palette-accent-soft,rgba(34,211,238,.12));
+  --accent-glow:var(--palette-accent-glow,rgba(34,211,238,.32));
+  --amber:var(--palette-accent-2,#FBBF24);
+  --on-accent:var(--palette-on-accent,#03181C);
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   --ease:cubic-bezier(.22,1,.36,1);
@@ -42,26 +48,26 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:1.0625rem;line-height:1.65;
   -webkit-font-smoothing:antialiased;overflow-x:hidden}
-::selection{background:var(--accent);color:#03181c}
+::selection{background:var(--accent);color:var(--on-accent)}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 h1,h2,h3{line-height:1.12;letter-spacing:-.03em;font-weight:800}
 .bg-dots{position:fixed;inset:0;z-index:0;pointer-events:none;transform:translateZ(0);
-  background-image:radial-gradient(rgba(148,163,184,.14) 1px, transparent 1.4px);
+  background-image:radial-gradient(color-mix(in srgb, var(--muted) 14%, transparent) 1px, transparent 1.4px);
   background-size:28px 28px;
   -webkit-mask-image:radial-gradient(ellipse 90% 62% at 50% -4%, #000 25%, transparent 78%);
   mask-image:radial-gradient(ellipse 90% 62% at 50% -4%, #000 25%, transparent 78%)}
 .orb{position:fixed;z-index:0;pointer-events:none;border-radius:50%;
   width:560px;height:380px;left:50%;top:-160px;transform:translateX(-50%) translateZ(0);
-  background:radial-gradient(closest-side, rgba(34,211,238,.14), transparent 70%)}
+  background:radial-gradient(closest-side, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%)}
 .wrap{max-width:960px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
-.skip{position:fixed;top:-64px;left:16px;z-index:200;background:var(--accent);color:#03181c;
+.skip{position:fixed;top:-64px;left:16px;z-index:200;background:var(--accent);color:var(--on-accent);
   font-family:var(--mono);font-size:.8rem;font-weight:700;padding:.7rem 1.1rem;border-radius:8px;
   text-decoration:none;transition:top .2s}
 .skip:focus{top:12px}
 
 .nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
-.nav.scrolled{background:rgba(5,7,10,.92);border-bottom-color:var(--border-soft)}
+.nav.scrolled{background:color-mix(in srgb, var(--bg) 92%, transparent);border-bottom-color:var(--border-soft)}
 .nav-in{max-width:960px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{font-family:var(--mono);font-size:.95rem;font-weight:700;color:var(--text);text-decoration:none}
 .brand b{color:var(--accent)}
@@ -69,7 +75,9 @@ h1,h2,h3{line-height:1.12;letter-spacing:-.03em;font-weight:800}
 .nav-links a{font-size:.86rem;color:var(--muted);text-decoration:none;transition:color .18s}
 .nav-links a:hover{color:var(--text)}
 .nav-links a.hl{color:var(--accent);font-weight:600}
-@media(max-width:640px){.nav-links{gap:16px}.nav-links a{font-size:.78rem}}
+.bf-palette-picker{flex:none}
+@media(max-width:640px){.nav-in{padding:0 16px;gap:10px}.nav-links{gap:14px}.nav-links a{font-size:.76rem}.brand{font-size:.88rem}}
+@media(max-width:480px){.nav-links .nav-optional{display:none}}
 
 .js .rv{opacity:0;transform:translateY(14px);transition:opacity .28s var(--ease),transform .28s var(--ease);transition-delay:var(--d,0ms)}
 .js .rv.in{opacity:1;transform:none}
@@ -79,12 +87,12 @@ h1,h2,h3{line-height:1.12;letter-spacing:-.03em;font-weight:800}
 .rhead{padding:132px 0 40px}
 .status{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
   color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:.5rem 1rem;margin:22px 0 26px;
-  background:rgba(12,18,24,.6)}
+  background:color-mix(in srgb, var(--panel) 60%, transparent)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;position:relative}
 .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:ping 2.2s var(--ease) infinite}
 @keyframes ping{0%{transform:scale(1);opacity:.55}60%,100%{transform:scale(2.8);opacity:0}}
 .rhead h1{font-size:clamp(2.6rem,7vw,4.5rem);margin-bottom:10px;
-  background:linear-gradient(180deg,#fff 25%,#9FB0C3 95%);
+  background:linear-gradient(180deg,var(--text) 25%,var(--muted) 95%);
   -webkit-background-clip:text;background-clip:text;color:transparent}
 @supports not ((-webkit-background-clip:text) or (background-clip:text)){.rhead h1{color:var(--text)}}
 .role{font-family:var(--mono);font-size:.9rem;color:var(--accent);letter-spacing:.05em;margin-bottom:16px}
@@ -92,7 +100,7 @@ h1,h2,h3{line-height:1.12;letter-spacing:-.03em;font-weight:800}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{font-family:var(--mono);font-size:.74rem;color:var(--muted);text-decoration:none;
   border:1px solid var(--border);border-radius:999px;padding:.5rem 1rem;transition:border-color .2s,color .2s,transform .2s var(--ease)}
-.chip:hover{border-color:rgba(34,211,238,.5);color:var(--accent);transform:translateY(-1px)}
+.chip:hover{border-color:color-mix(in srgb, var(--accent) 50%, transparent);color:var(--accent);transform:translateY(-1px)}
 
 section{padding:64px 0;position:relative;scroll-margin-top:64px;content-visibility:auto;contain-intrinsic-size:auto 1100px}
 .eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;color:var(--accent);margin-bottom:26px}
@@ -102,10 +110,10 @@ section{padding:64px 0;position:relative;scroll-margin-top:64px;content-visibili
   grid-template-columns:190px 1fr;gap:8px 28px;transition:background .2s;
   content-visibility:auto;contain-intrinsic-size:auto 300px}
 .job:last-of-type{border-bottom:1px solid var(--border-soft)}
-.job:hover{background:rgba(148,163,184,.03)}
+.job:hover{background:color-mix(in srgb, var(--muted) 3%, transparent)}
 .job .when{font-family:var(--mono);font-size:.74rem;color:var(--faint);letter-spacing:.04em;padding-top:.3rem}
 .job .when .now{display:inline-block;margin-top:8px;font-size:.64rem;letter-spacing:.12em;color:var(--amber);
-  border:1px solid rgba(251,191,36,.35);border-radius:6px;padding:.2rem .55rem}
+  border:1px solid color-mix(in srgb, var(--amber) 35%, transparent);border-radius:6px;padding:.2rem .55rem}
 .job h3{font-size:1.28rem;margin-bottom:2px}
 .job h3 a{color:var(--text);text-decoration:none}
 .job h3 a:hover{color:var(--accent)}
@@ -113,19 +121,19 @@ section{padding:64px 0;position:relative;scroll-margin-top:64px;content-visibili
 .job .co a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--faint)}
 .job .co a:hover{color:var(--accent);border-bottom-color:var(--accent)}
 .job ul{list-style:none;margin-bottom:1rem;max-width:72ch}
-.job ul li{position:relative;padding-left:1.2rem;margin-bottom:.45rem;font-size:.95rem;color:#C3CDD9}
+.job ul li{position:relative;padding-left:1.2rem;margin-bottom:.45rem;font-size:.95rem;color:color-mix(in srgb, var(--text) 85%, var(--muted))}
 .job ul li::before{content:"–";position:absolute;left:0;color:var(--accent)}
 .job ul a{color:var(--text);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tags span{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;color:var(--muted);
-  background:var(--accent-dim);border:1px solid rgba(34,211,238,.22);border-radius:6px;padding:.28rem .65rem}
+  background:var(--accent-dim);border:1px solid color-mix(in srgb, var(--accent) 22%, transparent);border-radius:6px;padding:.28rem .65rem}
 @media(max-width:700px){.job{grid-template-columns:1fr;gap:4px}.job .when{padding-top:0}.job .when .now{margin:4px 0 0 8px}}
 
 .sec-title{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:30px}
 .stack{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .panel{background:var(--glass),var(--solid);border:1px solid var(--border-soft);border-radius:var(--r);padding:1.5rem;
   transition:border-color .2s,transform .2s var(--ease)}
-.panel:hover{border-color:rgba(34,211,238,.35);transform:translateY(-2px)}
+.panel:hover{border-color:color-mix(in srgb, var(--accent) 35%, transparent);transform:translateY(-2px)}
 .panel h3{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
   color:var(--accent);margin-bottom:1rem}
 .panel p{font-size:.88rem;color:var(--muted);line-height:1.9}
@@ -144,7 +152,7 @@ footer{border-top:1px solid var(--border-soft);padding:2.2rem 0 2.6rem;margin-to
 .foot nav{display:flex;gap:20px}
 .foot a{color:var(--muted);font-size:.82rem;text-decoration:none}
 .foot a:hover{color:var(--accent)}
-.ver{font-family:var(--mono);font-size:.68rem;color:var(--amber);border:1px solid rgba(251,191,36,.3);
+.ver{font-family:var(--mono);font-size:.68rem;color:var(--amber);border:1px solid color-mix(in srgb, var(--amber) 30%, transparent);
   border-radius:6px;padding:.25rem .6rem;letter-spacing:.08em}
 
 @media (prefers-reduced-motion: reduce){
@@ -153,6 +161,9 @@ footer{border-top:1px solid var(--border-soft);padding:2.2rem 0 2.6rem;margin-to
   .js .rv{opacity:1;transform:none}
 }
 </style>
+<!-- Palette tokens + picker styles: after the inline layout styles so the
+     token remaps win. -->
+<link rel="stylesheet" href="{{ '/assets/css/palettes.css' | cacheBust }}">
   <!-- Datadog RUM -->
   <script src="/assets/js/rum-init.js?v=1.0.0" defer></script>
 </head>
@@ -165,10 +176,11 @@ footer{border-top:1px solid var(--border-soft);padding:2.2rem 0 2.6rem;margin-to
   <div class="nav-in">
     <a class="brand" href="/vibe-redesign/tech-modern/">bfung<b>_</b></a>
     <ul class="nav-links">
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#stack">Stack</a></li>
+      <li class="nav-optional"><a href="#experience">Experience</a></li>
+      <li class="nav-optional"><a href="#stack">Stack</a></li>
       <li><a class="hl" href="/vibe-redesign/tech-modern/">← Home</a></li>
     </ul>
+    {% include "palette-picker.njk" %}
   </div>
 </nav>
 
@@ -217,6 +229,7 @@ footer{border-top:1px solid var(--border-soft);padding:2.2rem 0 2.6rem;margin-to
         <div class="panel rv" style="--d:{{ (loop.index % 3) * 60 }}ms"><h3>{% if loop.index == 1 %}languages{% elif loop.index == 2 %}infra{% elif loop.index == 3 %}data-platforms{% elif loop.index == 4 %}aws{% elif loop.index == 5 %}cicd-observability{% endif %}</h3><p>{{ group.items | join(", ") }}</p></div>
         {% endfor %}
       </div>
+    </div>
   </section>
 
   <section aria-labelledby="edu-h">
@@ -235,7 +248,7 @@ footer{border-top:1px solid var(--border-soft);padding:2.2rem 0 2.6rem;margin-to
     <p>© 2026 {{ site.name }} · <span class="ver">v4.0 tech-modern</span></p>
     <nav aria-label="Footer">
       <a href="/vibe-redesign/tech-modern/">← Home</a>
-      <a href="/vibe-redesign/">All vibes</a>
+      <a href="/vibe-redesign/">All layouts</a>
     </nav>
   </div>
 </footer>
