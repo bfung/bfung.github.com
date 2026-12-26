@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-layout="swiss">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,17 +15,28 @@
 <meta name="twitter:title" content="Benson Fung — Swiss International | VibeRedesign">
 <meta name="twitter:description" content="Grid, type, one red. A Swiss International Typographic Style portfolio.">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<!-- Vibe theme: records this vibe so the header picker switches to it. See src/assets/js/vibe.js. -->
-<script src="/assets/js/vibe.js?v=dbb759b1"></script>
+<!-- Color palette: independent of this layout; sets data-palette before paint. See src/assets/js/palette.js. -->
+<script src="/assets/js/palette.js?v=0b2c9b9e"></script>
 <style>
 /* ============ TOKENS ============ */
 :root{
-  --paper:#FFFFFF;
-  --ink:#000000;
-  --red:#E30613;
-  --gray:#767676;
-  --hairline:#E2E2E2;
-  --band:#0A0A0A;
+  /* Layout: swiss (grid, Helvetica-tight type, one poster accent, inverted
+     contact band). Colors come from the chosen palette (palettes.css); hex
+     fallbacks are the native swiss palette, used with no JS. The poster red
+     is the palette accent; the band is the text color with background-color
+     text, so it inverts cleanly in dark palettes. */
+  --paper:var(--palette-bg,#FFFFFF);
+  --ink:var(--palette-text,#000000);
+  --accent:var(--palette-accent,#E30613);
+  --on-accent:var(--palette-on-accent,#FFFFFF);
+  --gray:var(--palette-muted,#767676);
+  --hairline:var(--palette-border,#E2E2E2);
+  --band:var(--palette-text,#0A0A0A);
+  --on-band:var(--palette-bg,#FFFFFF);
+  --band-line:color-mix(in srgb,var(--palette-bg,#FFFFFF) 18%,var(--palette-text,#0A0A0A));
+  --band-muted:color-mix(in srgb,var(--palette-bg,#FFFFFF) 65%,var(--palette-text,#0A0A0A));
+  --accent-on-band:color-mix(in srgb,var(--palette-accent,#E30613) 55%,var(--palette-bg,#FFFFFF));
+  --ink-soft:color-mix(in srgb,var(--palette-text,#000000) 80%,var(--palette-bg,#FFFFFF));
   --sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
   --maxw:1200px;
   --gut:24px;
@@ -41,10 +52,10 @@ body{
   line-height:1.6;
   -webkit-font-smoothing:antialiased;
 }
-::selection{background:var(--red);color:#fff}
+::selection{background:var(--accent);color:var(--on-accent)}
 a{color:var(--ink)}
 h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-0.02em}
-:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* ============ GRID ============ */
 .wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
@@ -56,7 +67,7 @@ h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-0.02em}
 .meta strong{color:var(--ink);font-weight:700}
 .skip{
   position:fixed;top:-64px;left:16px;z-index:999;
-  background:var(--ink);color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--ink);color:var(--paper);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
   padding:.8rem 1.2rem;text-decoration:none;transition:top .18s ease;
 }
 .skip:focus{top:12px}
@@ -66,19 +77,20 @@ h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-0.02em}
   position:fixed;top:0;left:0;right:0;z-index:100;height:var(--bar);
   background:var(--paper);border-bottom:1px solid var(--ink);
 }
-.topbar-inner{height:var(--bar);display:flex;align-items:center;justify-content:space-between}
+.topbar-inner{height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:28px}
+.topbar-end{display:flex;align-items:center;gap:28px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);
   font-weight:700;font-size:1.05rem;letter-spacing:-0.01em;text-transform:lowercase}
-.brand-mark{width:12px;height:12px;background:var(--red);flex:none}
+.brand-mark{width:12px;height:12px;background:var(--accent);flex:none}
 .nav-list{display:flex;gap:28px;list-style:none}
 .nav-list a{
   font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
   text-decoration:none;color:var(--ink);padding:6px 0;position:relative;
 }
 .nav-list a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;
-  background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+  background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
 .nav-list a:hover::after{transform:scaleX(1)}
-.nav-list a.active{color:var(--red)}
+.nav-list a.active{color:var(--accent)}
 
 /* ============ REVEAL (progressive enhancement) ============ */
 .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}
@@ -92,11 +104,11 @@ h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-0.02em}
   font-size:clamp(4.25rem,14.5vw,12.5rem);
   text-transform:lowercase;letter-spacing:-0.035em;line-height:.88;
 }
-.hero-red{grid-column:11/13;align-self:end;aspect-ratio:1/1;background:var(--red);margin-bottom:.6vw}
+.hero-red{grid-column:11/13;align-self:end;aspect-ratio:1/1;background:var(--accent);margin-bottom:.6vw}
 .hero-title{grid-column:1/8;margin-top:40px;font-size:clamp(1.35rem,2.6vw,1.9rem);letter-spacing:-0.01em;text-transform:lowercase}
 .hero-tag{grid-column:1/9;margin-top:28px;font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:700;letter-spacing:-0.02em;line-height:1.15}
 .hero-sub{grid-column:1/9;margin-top:14px;display:flex;align-items:center;gap:12px}
-.hero-sub .sq{width:10px;height:10px;background:var(--red);flex:none}
+.hero-sub .sq{width:10px;height:10px;background:var(--accent);flex:none}
 .hero-sub span:last-child{font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
 .hero-cta{grid-column:1/-1;margin-top:44px;display:flex;gap:32px;flex-wrap:wrap}
 .textlink{
@@ -104,53 +116,54 @@ h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-0.02em}
   text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:6px;
   transition:color .2s ease,border-color .2s ease;
 }
-.textlink:hover{color:var(--red);border-color:var(--red)}
-.textlink .arr{color:var(--red)}
+.textlink:hover{color:var(--accent);border-color:var(--accent)}
+.textlink .arr{color:var(--accent)}
 
 /* ============ SECTIONS ============ */
 .section{padding:96px 0;scroll-margin-top:var(--bar)}
 .sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut);align-items:end;
   padding-bottom:24px;border-bottom:1px solid var(--ink);margin-bottom:8px}
-.sec-num{grid-column:1/2;color:var(--red);font-size:clamp(2.5rem,5vw,4rem);font-weight:700;letter-spacing:-0.02em;line-height:1}
+.sec-num{grid-column:1/2;color:var(--accent);font-size:clamp(2.5rem,5vw,4rem);font-weight:700;letter-spacing:-0.02em;line-height:1}
 .sec-title{grid-column:2/13;font-size:clamp(2.5rem,6vw,4.5rem);text-transform:lowercase}
 
 /* ============ PROJECTS ============ */
 .proj{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut);
   padding:40px 0;border-bottom:1px solid var(--hairline);align-items:start}
-.proj-marker{grid-column:1/2;width:14px;height:14px;background:var(--red);margin-top:8px}
+.proj-marker{grid-column:1/2;width:14px;height:14px;background:var(--accent);margin-top:8px}
 .proj-title{grid-column:2/6;font-size:clamp(1.5rem,2.8vw,2.1rem)}
-.proj-desc{grid-column:6/11;color:#333;max-width:52ch}
+.proj-desc{grid-column:6/11;color:var(--ink-soft);max-width:52ch}
 .proj-links{grid-column:11/13;display:flex;flex-direction:column;gap:10px;align-items:flex-end;text-align:right}
 .proj-links a{
   font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
   text-decoration:none;white-space:nowrap;
 }
-.proj-links a:hover{color:var(--red)}
-.proj-links a .arr{color:var(--red)}
+.proj-links a:hover{color:var(--accent)}
+.proj-links a .arr{color:var(--accent)}
 
 /* ============ CONTACT BAND ============ */
-.band{background:var(--band);color:#fff;padding:96px 0 0;scroll-margin-top:var(--bar)}
-.band .sec-head{border-bottom-color:#fff}
-.band .sec-title{color:#fff}
+.band{background:var(--band);color:var(--on-band);padding:96px 0 0;scroll-margin-top:var(--bar)}
+.band .sec-head{border-bottom-color:var(--on-band)}
+.band .sec-title{color:var(--on-band)}
+.band .sec-num{color:var(--accent-on-band)}
 .contact-list{list-style:none}
-.contact-list li{border-bottom:1px solid #2a2a2a}
-.contact-list li:first-child{border-top:1px solid #2a2a2a}
+.contact-list li{border-bottom:1px solid var(--band-line)}
+.contact-list li:first-child{border-top:1px solid var(--band-line)}
 .contact-list a{
   display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut);align-items:baseline;
-  padding:26px 0;text-decoration:none;color:#fff;
+  padding:26px 0;text-decoration:none;color:var(--on-band);
 }
 .c-name{grid-column:1/8;font-size:clamp(1.9rem,5vw,3.4rem);font-weight:700;letter-spacing:-0.02em;
   text-transform:lowercase;line-height:1;transition:color .2s ease}
-.c-url{grid-column:8/13;text-align:right;font-size:.72rem;letter-spacing:.14em;color:var(--gray);text-transform:lowercase}
-.contact-list a:hover .c-name{color:var(--red)}
+.c-url{grid-column:8/13;text-align:right;font-size:.72rem;letter-spacing:.14em;color:var(--band-muted);text-transform:lowercase}
+.contact-list a:hover .c-name{color:var(--accent-on-band)}
 .colophon{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut);
-  padding:40px 0;margin-top:64px;border-top:1px solid #2a2a2a;align-items:center}
-.colophon p{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gray)}
+  padding:40px 0;margin-top:64px;border-top:1px solid var(--band-line);align-items:center}
+.colophon p{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--band-muted)}
 .colophon .c1{grid-column:1/6}
 .colophon .c2{grid-column:6/10;text-align:center}
 .colophon .c3{grid-column:10/13;text-align:right}
-.colophon a{color:#fff;text-decoration:none}
-.colophon a:hover{color:var(--red)}
+.colophon a{color:var(--on-band);text-decoration:none}
+.colophon a:hover{color:var(--accent-on-band)}
 
 /* ============ RESPONSIVE ============ */
 @media(max-width:900px){
@@ -162,6 +175,13 @@ h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-0.02em}
   .colophon .c1,.colophon .c2,.colophon .c3{grid-column:1/13;text-align:left;margin-top:8px}
 }
 @media(max-width:760px){
+  .topbar{height:auto}
+  .topbar-inner{height:auto;min-height:var(--bar);flex-wrap:wrap;padding-top:10px;padding-bottom:10px;row-gap:8px}
+  .topbar-end{flex-basis:100%;justify-content:space-between;gap:12px;min-width:0}
+  .topbar-end nav{min-width:0;overflow-x:auto;scrollbar-width:none}
+  .topbar-end nav::-webkit-scrollbar{display:none}
+  .bf-palette-picker{flex:none}
+  .section,.band{scroll-margin-top:112px}
   .hero-name{grid-column:1/-1}
   .hero-red{grid-column:1/4;margin-top:28px;margin-bottom:0}
   .hero-title{grid-column:1/-1}
@@ -179,6 +199,7 @@ h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-0.02em}
   .js .reveal{opacity:1;transform:none}
 }
 </style>
+<link rel="stylesheet" href="/assets/css/palettes.css?v=a6c72658">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
   <!-- Datadog RUM -->
   <script src="/assets/js/rum-init.js?v=1.0.0" defer></script>
@@ -191,14 +212,51 @@ h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-0.02em}
     <a class="brand" href="/vibe-redesign/swiss/" aria-label="Benson Fung — Swiss home">
       <span class="brand-mark" aria-hidden="true"></span>Benson Fung
     </a>
-    <nav aria-label="Sections">
-      <ul class="nav-list">
-        <li><a href="#projects" data-sec="projects">projects</a></li>
-        <li><a href="#guides" data-sec="guides">guides</a></li>
-        <li><a href="#contact" data-sec="contact">contact</a></li>
-        <li><a href="/vibe-redesign/swiss/resume/">resume <span class="arr" style="color:var(--red)">→</span></a></li>
-      </ul>
-    </nav>
+    <div class="topbar-end">
+      <nav aria-label="Sections">
+        <ul class="nav-list">
+          <li><a href="#projects" data-sec="projects">projects</a></li>
+          <li><a href="#guides" data-sec="guides">guides</a></li>
+          <li><a href="#contact" data-sec="contact">contact</a></li>
+          <li><a href="/vibe-redesign/swiss/resume/">resume <span class="arr" style="color:var(--accent)">→</span></a></li>
+        </ul>
+      </nav>
+      
+<div class="bf-palette-picker">
+  <button class="bf-palette-cycle" type="button" data-palette-cycle aria-label="Color palette: Tech Modern — tap for next color palette, hold or use the arrow for all color palettes">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 22C6.49 22 2 17.51 2 12S6.49 2 12 2s10 4.04 10 9c0 3-2.5 5-5 5H12.5c-1.5 0-2.5 1-2.5 2.5 0 1.5 1 2 2 2.5.5.25 1 .5 1 1 0 .5-.5 1-1 1z"></path>
+      <circle cx="7.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"></circle>
+      <circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"></circle>
+      <circle cx="16.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"></circle>
+    </svg>
+    <span class="bf-palette-dot" aria-hidden="true"></span>
+    <span class="bf-palette-sr-only sr-only" data-palette-cycle-name>Tech Modern</span>
+  </button>
+  <button class="bf-palette-menu-btn" type="button" data-palette-menu-btn aria-haspopup="menu" aria-expanded="false" aria-label="Choose color palette">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 9l6 6 6-6"></path>
+    </svg>
+  </button>
+  <button class="bf-palette-variant" type="button" data-palette-variant aria-label="Toggle light/dark variant of the Classic Indigo palette" title="Toggle light/dark variant">
+    <svg class="bf-palette-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+    <svg class="bf-palette-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+  </button>
+  <ul class="bf-palette-menu" role="menu" aria-label="Color palette" data-palette-menu hidden>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="true" data-palette-option="tech-modern"><span class="bf-palette-swatch" style="--bf-swatch-bg: #05070a; --bf-swatch-accent: #22d3ee;" aria-hidden="true"></span>Tech Modern</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="classic-indigo"><span class="bf-palette-swatch" style="--bf-swatch-bg: #ffffff; --bf-swatch-accent: #4f46e5;" aria-hidden="true"></span>Classic Indigo</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="art-deco"><span class="bf-palette-swatch" style="--bf-swatch-bg: #0e1512; --bf-swatch-accent: #d4af37;" aria-hidden="true"></span>Art Deco</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="conservative"><span class="bf-palette-swatch" style="--bf-swatch-bg: #faf8f4; --bf-swatch-accent: #6b1f2a;" aria-hidden="true"></span>Conservative</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="experimental"><span class="bf-palette-swatch" style="--bf-swatch-bg: #101013; --bf-swatch-accent: #c8ff1e;" aria-hidden="true"></span>Experimental</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="mid-century"><span class="bf-palette-swatch" style="--bf-swatch-bg: #f5eedf; --bf-swatch-accent: #c65a1e;" aria-hidden="true"></span>Mid-Century</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="minimalist"><span class="bf-palette-swatch" style="--bf-swatch-bg: #fdfdfb; --bf-swatch-accent: #141414;" aria-hidden="true"></span>Minimalist</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="neubrutalist"><span class="bf-palette-swatch" style="--bf-swatch-bg: #fffdf5; --bf-swatch-accent: #111111;" aria-hidden="true"></span>Neubrutalist</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="swiss"><span class="bf-palette-swatch" style="--bf-swatch-bg: #ffffff; --bf-swatch-accent: #e30613;" aria-hidden="true"></span>Swiss</button></li>
+  </ul>
+  <span class="bf-palette-sr-only sr-only" data-palette-announce aria-live="polite"></span>
+</div>
+
+    </div>
   </div>
 </header>
 
@@ -262,7 +320,7 @@ h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-0.02em}
       <article class="proj reveal">
         <span class="proj-marker" aria-hidden="true"></span>
         <h3 class="proj-title">VibeRedesign</h3>
-        <p class="proj-desc">Eight design variants of my home and resume pages — from letterpress serif to neubrutalism — each self-contained with zero third-party requests.</p>
+        <p class="proj-desc">Nine layout variants of my home and resume pages — from letterpress serif to neubrutalism — with layout and color palette as independent axes: a palette picker in every header recolors any layout, and no third-party requests were added.</p>
         <div class="proj-links">
           <a href="/vibe-redesign/">View designs</a>
           

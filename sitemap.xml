@@ -101,6 +101,16 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://bfung.github.io/vibe-redesign/classic-indigo/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://bfung.github.io/vibe-redesign/classic-indigo/resume/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://bfung.github.io/vibe-redesign/minimalist/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

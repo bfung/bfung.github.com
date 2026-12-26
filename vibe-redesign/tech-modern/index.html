@@ -1,38 +1,45 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-layout="tech-modern">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Benson Fung — Tech Modern | VibeRedesign</title>
-<meta name="description" content="Benson Fung's portfolio in the 2026 dev-tool aesthetic: dark substrate, luminous cyan accents, glass panels, mono micro-labels.">
+<title>Benson Fung — Tech Modern layout | VibeRedesign</title>
+<meta name="description" content="Benson Fung's portfolio in the Tech Modern layout — the 2026 dev-tool aesthetic, now also the home page layout. The nav picker swaps the color palette without changing the layout.">
 <link rel="canonical" href="https://bfung.github.io/vibe-redesign/tech-modern/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Benson Fung">
-<meta property="og:title" content="Benson Fung — Tech Modern | VibeRedesign">
-<meta property="og:description" content="The 2026 dev-tool aesthetic: dark substrate, luminous cyan, glass panels, mono micro-labels.">
+<meta property="og:title" content="Benson Fung — Tech Modern layout | VibeRedesign">
+<meta property="og:description" content="The Tech Modern layout: dark substrate, luminous cyan, glass panels, mono micro-labels — recolorable via the palette picker.">
 <meta property="og:url" content="https://bfung.github.io/vibe-redesign/tech-modern/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Benson Fung — Tech Modern | VibeRedesign">
-<meta name="twitter:description" content="The 2026 dev-tool aesthetic: dark substrate, luminous cyan, glass panels.">
+<meta name="twitter:title" content="Benson Fung — Tech Modern layout | VibeRedesign">
+<meta name="twitter:description" content="The Tech Modern layout: dark substrate, luminous cyan, glass panels.">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<!-- Vibe theme: records this vibe so the header picker switches to it. See src/assets/js/vibe.js. -->
-<script src="/assets/js/vibe.js?v=dbb759b1"></script>
+<meta name="color-scheme" content="light dark">
+<!-- Color palette: loaded synchronously in <head>, before the stylesheets,
+     so palette.js sets data-palette before first paint. Palette = colors
+     only, independent of this layout. -->
+<script src="/assets/js/palette.js?v=0b2c9b9e"></script>
+
 <style>
 :root{
-  --bg:#05070A;
-  --bg2:#0A0E13;
-  --panel:#0C1218;
-  --glass:linear-gradient(180deg, rgba(148,163,184,.075), rgba(148,163,184,.022));
-  --solid:linear-gradient(180deg, rgba(17,25,35,.94), rgba(9,14,20,.94));
-  --border:rgba(148,163,184,.14);
-  --border-soft:rgba(148,163,184,.08);
-  --text:#E8EEF4;
-  --muted:#8B98AB;
-  --faint:#5B6B7E;
-  --accent:#22D3EE;
-  --accent-dim:rgba(34,211,238,.12);
-  --accent-glow:rgba(34,211,238,.32);
-  --amber:#FBBF24;
+  /* Local layout tokens mapped to the shared color palette (palettes.css);
+     native Tech Modern hex values are the no-JS/no-palette fallback. */
+  --bg:var(--palette-bg,#05070A);
+  --bg2:var(--palette-bg-2,#0A0E13);
+  --panel:var(--palette-surface,#0C1218);
+  --glass:linear-gradient(180deg, color-mix(in srgb, var(--palette-muted,#94A3B8) 7.5%, transparent), color-mix(in srgb, var(--palette-muted,#94A3B8) 2.2%, transparent));
+  --solid:linear-gradient(180deg, color-mix(in srgb, var(--palette-surface,#111923) 94%, transparent), color-mix(in srgb, var(--palette-bg-2,#090E14) 94%, transparent));
+  --border:var(--palette-border,rgba(148,163,184,.14));
+  --border-soft:color-mix(in srgb, var(--palette-border,#94A3B8) 55%, transparent);
+  --text:var(--palette-text,#E8EEF4);
+  --muted:var(--palette-muted,#8B98AB);
+  --faint:var(--palette-faint,#5B6B7E);
+  --accent:var(--palette-accent,#22D3EE);
+  --accent-dim:var(--palette-accent-soft,rgba(34,211,238,.12));
+  --accent-glow:var(--palette-accent-glow,rgba(34,211,238,.32));
+  --amber:var(--palette-accent-2,#FBBF24);
+  --on-accent:var(--palette-on-accent,#03181C);
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   --ease:cubic-bezier(.22,1,.36,1);
@@ -45,31 +52,31 @@ body{
   font-family:var(--sans);font-size:1.0625rem;line-height:1.65;
   -webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
-::selection{background:var(--accent);color:#03181c}
+::selection{background:var(--accent);color:var(--on-accent)}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 h1,h2,h3{line-height:1.08;letter-spacing:-.03em;font-weight:800}
 
 /* backdrop layers */
 .bg-dots{position:fixed;inset:0;z-index:0;pointer-events:none;transform:translateZ(0);
-  background-image:radial-gradient(rgba(148,163,184,.14) 1px, transparent 1.4px);
+  background-image:radial-gradient(color-mix(in srgb, var(--muted) 14%, transparent) 1px, transparent 1.4px);
   background-size:28px 28px;
   -webkit-mask-image:radial-gradient(ellipse 90% 62% at 50% -4%, #000 25%, transparent 78%);
   mask-image:radial-gradient(ellipse 90% 62% at 50% -4%, #000 25%, transparent 78%);}
 .orb{position:fixed;z-index:0;pointer-events:none;border-radius:50%}
 .orb-a{width:560px;height:380px;left:50%;top:-160px;transform:translateX(-50%) translateZ(0);
-  background:radial-gradient(closest-side, rgba(34,211,238,.16), transparent 70%)}
-.orb-b{width:420px;height:420px;right:-140px;top:38%;transform:translateZ(0);background:radial-gradient(closest-side, rgba(34,211,238,.07), transparent 70%)}
+  background:radial-gradient(closest-side, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%)}
+.orb-b{width:420px;height:420px;right:-140px;top:38%;transform:translateZ(0);background:radial-gradient(closest-side, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%)}
 
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
-.skip{position:fixed;top:-64px;left:16px;z-index:200;background:var(--accent);color:#03181c;
+.skip{position:fixed;top:-64px;left:16px;z-index:200;background:var(--accent);color:var(--on-accent);
   font-family:var(--mono);font-size:.8rem;font-weight:700;padding:.7rem 1.1rem;border-radius:8px;
   text-decoration:none;transition:top .2s}
 .skip:focus{top:12px}
 
 /* nav */
 .nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
-.nav.scrolled{background:rgba(5,7,10,.92);border-bottom-color:var(--border-soft)}
+.nav.scrolled{background:color-mix(in srgb, var(--bg) 92%, transparent);border-bottom-color:var(--border-soft)}
 .nav-in{max-width:1080px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{font-family:var(--mono);font-size:.95rem;font-weight:700;color:var(--text);text-decoration:none;letter-spacing:-.01em}
 .brand b{color:var(--accent);font-weight:700}
@@ -77,7 +84,9 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.03em;font-weight:800}
 .nav-links a{font-size:.86rem;color:var(--muted);text-decoration:none;transition:color .18s}
 .nav-links a:hover{color:var(--text)}
 .nav-links a.hl{color:var(--accent);font-weight:600}
-@media(max-width:640px){.nav-links{gap:16px}.nav-links a{font-size:.78rem}}
+.bf-palette-picker{flex:none}
+@media(max-width:640px){.nav-in{padding:0 16px;gap:10px}.nav-links{gap:14px}.nav-links a{font-size:.76rem}.brand{font-size:.88rem}}
+@media(max-width:480px){.nav-links .nav-optional{display:none}}
 
 /* reveal */
 .js .rv{opacity:0;transform:translateY(14px);transition:opacity .28s var(--ease),transform .28s var(--ease);transition-delay:var(--d,0ms)}
@@ -92,7 +101,7 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.03em;font-weight:800}
 .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:ping 2.2s var(--ease) infinite}
 @keyframes ping{0%{transform:scale(1);opacity:.55}60%,100%{transform:scale(2.8);opacity:0}}
 .hero h1{font-size:clamp(3rem,8.5vw,5.75rem);margin-bottom:18px;
-  background:linear-gradient(180deg,#fff 25%,#9FB0C3 95%);
+  background:linear-gradient(180deg,var(--text) 25%,var(--muted) 95%);
   -webkit-background-clip:text;background-clip:text;color:transparent}
 @supports not ((-webkit-background-clip:text) or (background-clip:text)){.hero h1{color:var(--text)}}
 .tagline{font-size:clamp(1.15rem,2.4vw,1.45rem);color:var(--text);font-weight:600;margin-bottom:6px}
@@ -102,9 +111,9 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.03em;font-weight:800}
 .btn{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;font-weight:600;text-decoration:none;
   border-radius:999px;padding:.85rem 1.7rem;transition:transform .18s var(--ease),box-shadow .18s,background .18s,border-color .18s}
 .btn:active{transform:scale(.98)}
-.btn-primary{background:#fff;color:#05070A}
-.btn-primary:hover{box-shadow:0 0 28px rgba(34,211,238,.35);transform:translateY(-1px)}
-.btn-ghost{border:1px solid var(--border);color:var(--text);background:rgba(12,18,24,.5)}
+.btn-primary{background:var(--text);color:var(--bg)}
+.btn-primary:hover{box-shadow:0 0 28px color-mix(in srgb, var(--accent) 35%, transparent);transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--border);color:var(--text);background:color-mix(in srgb, var(--panel) 50%, transparent)}
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
 
 /* terminal card */
@@ -112,7 +121,7 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.03em;font-weight:800}
   border:1px solid var(--border);border-radius:var(--r);overflow:hidden;
   box-shadow:0 24px 70px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(0,0,0,.4), 0 0 44px -18px var(--accent-glow)}
 .term-bar{display:flex;align-items:center;gap:7px;padding:.7rem 1rem;border-bottom:1px solid var(--border-soft)}
-.term-bar i{width:11px;height:11px;border-radius:50%;background:#2A3440}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:var(--border)}
 .term-bar i:nth-child(1){background:#FF5F57}.term-bar i:nth-child(2){background:#FEBC2E}.term-bar i:nth-child(3){background:#28C840}
 .term-bar span{margin-left:8px;font-family:var(--mono);font-size:.7rem;color:var(--faint);letter-spacing:.06em}
 .term-body{padding:1.2rem 1.3rem 1.4rem;font-family:var(--mono);font-size:.86rem;line-height:1.9;min-height:172px}
@@ -145,7 +154,7 @@ section{padding:88px 0;position:relative;scroll-margin-top:64px;content-visibili
   transition:transform .22s var(--ease),border-color .22s,box-shadow .22s}
 .card::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .25s;pointer-events:none;
   background:radial-gradient(420px 200px at 50% -60px, var(--accent-glow), transparent 70%)}
-.card:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.4);box-shadow:0 18px 50px -20px rgba(0,0,0,.7)}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb, var(--accent) 40%, transparent);box-shadow:0 18px 50px -20px rgba(0,0,0,.7)}
 .card:hover::before{opacity:1}
 .card .idx{font-family:var(--mono);font-size:.7rem;color:var(--faint);letter-spacing:.14em}
 .card h3{font-size:1.3rem;letter-spacing:-.02em}
@@ -167,7 +176,7 @@ section{padding:88px 0;position:relative;scroll-margin-top:64px;content-visibili
 .lrow{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;
   border:1px solid var(--border-soft);border-radius:10px;padding:.95rem 1.15rem;color:var(--text);
   transition:border-color .2s,background .2s,transform .2s var(--ease)}
-.lrow:hover{border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.05);transform:translateY(-2px)}
+.lrow:hover{border-color:color-mix(in srgb, var(--accent) 45%, transparent);background:color-mix(in srgb, var(--accent) 5%, transparent);transform:translateY(-2px)}
 .lrow .n{font-weight:600;font-size:.95rem}
 .lrow .u{font-family:var(--mono);font-size:.7rem;color:var(--faint)}
 .lrow .arr{color:var(--accent);font-family:var(--mono)}
@@ -178,7 +187,8 @@ footer{border-top:1px solid var(--border-soft);padding:2.2rem 0 2.6rem;margin-to
 .foot p{font-family:var(--mono);font-size:.72rem;color:var(--faint);letter-spacing:.06em}
 .foot a{color:var(--muted);font-size:.82rem;text-decoration:none}
 .foot a:hover{color:var(--accent)}
-.ver{font-family:var(--mono);font-size:.68rem;color:var(--amber);border:1px solid rgba(251,191,36,.3);
+.foot-links{display:flex;gap:20px;flex-wrap:wrap}
+.ver{font-family:var(--mono);font-size:.68rem;color:var(--amber);border:1px solid color-mix(in srgb, var(--amber) 30%, transparent);
   border-radius:6px;padding:.25rem .6rem;letter-spacing:.08em}
 
 @media (prefers-reduced-motion: reduce){
@@ -188,10 +198,18 @@ footer{border-top:1px solid var(--border-soft);padding:2.2rem 0 2.6rem;margin-to
   .caret{display:none}
 }
 </style>
+
+<!-- Palette tokens + picker styles: after the inline layout styles so the
+     token remaps win. -->
+<link rel="stylesheet" href="/assets/css/palettes.css?v=a6c72658">
   <!-- Datadog RUM -->
   <script src="/assets/js/rum-init.js?v=1.0.0" defer></script>
 </head>
 <body>
+
+
+
+
 <a class="skip" href="#main">Skip to content</a>
 <div class="bg-dots" aria-hidden="true"></div>
 <div class="orb orb-a" aria-hidden="true"></div>
@@ -201,11 +219,46 @@ footer{border-top:1px solid var(--border-soft);padding:2.2rem 0 2.6rem;margin-to
   <div class="nav-in">
     <a class="brand" href="/vibe-redesign/tech-modern/">bfung<b>_</b></a>
     <ul class="nav-links">
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#guides">Guides</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li class="nav-optional"><a href="#projects">Projects</a></li>
+      <li class="nav-optional"><a href="#guides">Guides</a></li>
+      <li class="nav-optional"><a href="#contact">Contact</a></li>
       <li><a class="hl" href="/vibe-redesign/tech-modern/resume/">Résumé →</a></li>
     </ul>
+    
+<div class="bf-palette-picker">
+  <button class="bf-palette-cycle" type="button" data-palette-cycle aria-label="Color palette: Tech Modern — tap for next color palette, hold or use the arrow for all color palettes">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 22C6.49 22 2 17.51 2 12S6.49 2 12 2s10 4.04 10 9c0 3-2.5 5-5 5H12.5c-1.5 0-2.5 1-2.5 2.5 0 1.5 1 2 2 2.5.5.25 1 .5 1 1 0 .5-.5 1-1 1z"></path>
+      <circle cx="7.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"></circle>
+      <circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"></circle>
+      <circle cx="16.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"></circle>
+    </svg>
+    <span class="bf-palette-dot" aria-hidden="true"></span>
+    <span class="bf-palette-sr-only sr-only" data-palette-cycle-name>Tech Modern</span>
+  </button>
+  <button class="bf-palette-menu-btn" type="button" data-palette-menu-btn aria-haspopup="menu" aria-expanded="false" aria-label="Choose color palette">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 9l6 6 6-6"></path>
+    </svg>
+  </button>
+  <button class="bf-palette-variant" type="button" data-palette-variant aria-label="Toggle light/dark variant of the Classic Indigo palette" title="Toggle light/dark variant">
+    <svg class="bf-palette-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+    <svg class="bf-palette-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+  </button>
+  <ul class="bf-palette-menu" role="menu" aria-label="Color palette" data-palette-menu hidden>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="true" data-palette-option="tech-modern"><span class="bf-palette-swatch" style="--bf-swatch-bg: #05070a; --bf-swatch-accent: #22d3ee;" aria-hidden="true"></span>Tech Modern</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="classic-indigo"><span class="bf-palette-swatch" style="--bf-swatch-bg: #ffffff; --bf-swatch-accent: #4f46e5;" aria-hidden="true"></span>Classic Indigo</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="art-deco"><span class="bf-palette-swatch" style="--bf-swatch-bg: #0e1512; --bf-swatch-accent: #d4af37;" aria-hidden="true"></span>Art Deco</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="conservative"><span class="bf-palette-swatch" style="--bf-swatch-bg: #faf8f4; --bf-swatch-accent: #6b1f2a;" aria-hidden="true"></span>Conservative</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="experimental"><span class="bf-palette-swatch" style="--bf-swatch-bg: #101013; --bf-swatch-accent: #c8ff1e;" aria-hidden="true"></span>Experimental</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="mid-century"><span class="bf-palette-swatch" style="--bf-swatch-bg: #f5eedf; --bf-swatch-accent: #c65a1e;" aria-hidden="true"></span>Mid-Century</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="minimalist"><span class="bf-palette-swatch" style="--bf-swatch-bg: #fdfdfb; --bf-swatch-accent: #141414;" aria-hidden="true"></span>Minimalist</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="neubrutalist"><span class="bf-palette-swatch" style="--bf-swatch-bg: #fffdf5; --bf-swatch-accent: #111111;" aria-hidden="true"></span>Neubrutalist</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="swiss"><span class="bf-palette-swatch" style="--bf-swatch-bg: #ffffff; --bf-swatch-accent: #e30613;" aria-hidden="true"></span>Swiss</button></li>
+  </ul>
+  <span class="bf-palette-sr-only sr-only" data-palette-announce aria-live="polite"></span>
+</div>
+
   </div>
 </nav>
 
@@ -264,7 +317,7 @@ footer{border-top:1px solid var(--border-soft);padding:2.2rem 0 2.6rem;margin-to
         <article class="card rv" style="--d:240ms">
           <span class="idx">04</span>
           <h3>VibeRedesign</h3>
-          <p>Eight design variants of my home and resume pages — from letterpress serif to neubrutalism — each self-contained with zero third-party requests.</p>
+          <p>Nine layout variants of my home and resume pages — from letterpress serif to neubrutalism — with layout and color palette as independent axes: a palette picker in every header recolors any layout, and no third-party requests were added.</p>
           <div class="links"><a href="/vibe-redesign/">View designs</a></div>
         </article>
         
@@ -290,6 +343,7 @@ footer{border-top:1px solid var(--border-soft);padding:2.2rem 0 2.6rem;margin-to
         </article>
         
       </div>
+    </div>
   </section>
 
   <section id="guides" aria-labelledby="guides-h">
@@ -339,7 +393,9 @@ footer{border-top:1px solid var(--border-soft);padding:2.2rem 0 2.6rem;margin-to
 <footer>
   <div class="wrap foot">
     <p>© 2026 Benson Fung · <span class="ver">v4.0 tech-modern</span></p>
-    <a href="/vibe-redesign/">← All vibes</a>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/vibe-redesign/">← All layouts</a>
+    </nav>
   </div>
 </footer>
 
@@ -415,5 +471,6 @@ footer{border-top:1px solid var(--border-soft);padding:2.2rem 0 2.6rem;margin-to
   tio.observe(body);
 })();
 </script>
+
 </body>
 </html>

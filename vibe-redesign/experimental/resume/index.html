@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-layout="experimental">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,16 +15,17 @@
 <meta name="twitter:title" content="Work Files — PROOF OF CHAOS | VibeRedesign">
 <meta name="twitter:description" content="A résumé like a punk zine stapled to a terminal: the work files.">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<!-- Vibe theme: records this vibe so the header picker switches to it. See src/assets/js/vibe.js. -->
-<script src="/assets/js/vibe.js?v=dbb759b1"></script>
+<!-- Color palette: independent of layout; sets data-palette before paint. See src/assets/js/palette.js. -->
+<script src="/assets/js/palette.js?v=0b2c9b9e"></script>
 <style>
 /* ============ TOKENS ============ */
 :root{
-  --void:#101013;
-  --bone:#F2EFE3;
-  --lime:#C8FF1E;
-  --red:#FF3131;
-  --violet:#6E56CF;
+  --void:var(--palette-bg,#101013);
+  --bone:var(--palette-text,#F2EFE3);
+  --lime:var(--palette-accent,#C8FF1E);
+  --red:color-mix(in srgb, var(--palette-accent-2,#FF3131) 78%, var(--palette-text,#F2EFE3));
+  --red-inv:color-mix(in srgb, var(--palette-accent-2,#FF3131) 60%, var(--palette-bg,#101013));
+  --violet:color-mix(in srgb, var(--palette-accent-2,#6E56CF) 58%, var(--palette-text,#F2EFE3));
   --display:Impact,"Arial Black","Franklin Gothic Heavy","Helvetica Neue",sans-serif;
   --mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
@@ -41,16 +42,19 @@ body{
   line-height:1.55;
   -webkit-font-smoothing:antialiased;
 }
-::selection{background:var(--lime);color:#000}
+::selection{background:var(--lime);color:var(--palette-on-accent,#000)}
 a{color:var(--lime)}
 :focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase}
 .skip{
   position:fixed;top:-60px;left:12px;z-index:999;
-  background:var(--lime);color:#000;font-family:var(--mono);font-weight:700;
+  background:var(--lime);color:var(--palette-on-accent,#000);font-family:var(--mono);font-weight:700;
   padding:.7rem 1.1rem;text-decoration:none;transition:top .2s;
 }
 .skip:focus{top:12px}
+
+/* palette picker: fixed top-right, clear of the bottom nav */
+.palette-bar{position:fixed;top:12px;right:12px;z-index:450}
 
 /* ============ BOOT ============ */
 .boot{
@@ -71,7 +75,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase}
   border:2px solid var(--bone);font-family:var(--mono);font-weight:700;font-size:.8rem;
   letter-spacing:.12em;padding:.6rem 1.2rem;cursor:pointer;
 }
-#booskip:hover{background:var(--bone);color:#000}
+#booskip:hover{background:var(--bone);color:var(--void)}
 
 /* ============ CURSOR ============ */
 .cdot,.cring{display:none}
@@ -92,7 +96,7 @@ body.has-cursor .cdot,body.has-cursor .cring{display:flex}
 }
 .cring .clabel{display:none}
 .cring.tagged{background:var(--lime);mix-blend-mode:normal}
-.cring.tagged .clabel{display:block;color:#000}
+.cring.tagged .clabel{display:block;color:var(--palette-on-accent,#000)}
 #boba{position:fixed;inset:0;z-index:550;pointer-events:none}
 
 /* ============ HEADER ============ */
@@ -100,14 +104,14 @@ body.has-cursor .cdot,body.has-cursor .cring{display:flex}
 .hero-kicker{font-size:.78rem;letter-spacing:.28em;color:var(--violet);margin-bottom:2vh}
 .rhead h1{font-size:clamp(3.5rem,14vw,12rem);line-height:.85}
 .rhead h1 .alt{color:transparent;-webkit-text-stroke:2px var(--bone)}
-@supports not (-webkit-text-stroke:1px black){.rhead h1 .alt{color:var(--bone)}}
+@supports not (-webkit-text-stroke:1px currentColor){.rhead h1 .alt{color:var(--bone)}}
 .rsub{margin-top:2.5vh;font-size:.8rem;letter-spacing:.18em;opacity:.75}
 .backline{margin-top:3vh}
 .backline a{
   display:inline-block;border:2px solid var(--lime);color:var(--lime);
   font-weight:700;font-size:.8rem;letter-spacing:.14em;text-decoration:none;padding:.7rem 1.3rem;
 }
-.backline a:hover{background:var(--lime);color:#000}
+.backline a:hover{background:var(--lime);color:var(--palette-on-accent,#000)}
 
 /* ============ BOTTOM NAV ============ */
 .bottomnav{
@@ -121,9 +125,9 @@ body.has-cursor .cdot,body.has-cursor .cring{display:flex}
   color:var(--bone);text-decoration:none;padding:1rem 1.6rem;flex:none;
   transition:background .18s,color .18s;
 }
-.bottomnav a:hover,.bottomnav a.active{background:var(--lime);color:#000}
-.bottomnav a.home{background:var(--violet);color:#fff}
-.bottomnav a.home:hover{background:var(--lime);color:#000}
+.bottomnav a:hover,.bottomnav a.active{background:var(--lime);color:var(--palette-on-accent,#000)}
+.bottomnav a.home{background:color-mix(in srgb, var(--violet) 68%, var(--void));color:var(--bone)}
+.bottomnav a.home:hover{background:var(--lime);color:var(--palette-on-accent,#000)}
 @media(max-width:640px){.bottomnav a{font-size:.78rem;padding:.9rem .8rem}}
 
 /* ============ SECTIONS ============ */
@@ -131,7 +135,7 @@ section{padding:10vh 5vw;position:relative}
 .sec-tag{font-size:.75rem;letter-spacing:.3em;color:var(--violet);margin-bottom:2vh}
 .sec-title{font-size:clamp(3rem,11vw,10rem);line-height:.9;margin-bottom:4vh}
 .sec-title .alt{color:transparent;-webkit-text-stroke:2px var(--bone)}
-@supports not (-webkit-text-stroke:1px black){.sec-title .alt{color:var(--bone)}}
+@supports not (-webkit-text-stroke:1px currentColor){.sec-title .alt{color:var(--bone)}}
 .sec-title .lime{color:var(--lime)}
 .wipe{clip-path:inset(0 0 100% 0);transition:clip-path .8s cubic-bezier(.22,1,.36,1)}
 .wipe.in{clip-path:inset(0 0 0% 0)}
@@ -145,18 +149,18 @@ section{padding:10vh 5vw;position:relative}
   padding:2.2rem 1rem;cursor:pointer;font-family:inherit;
   transition:background .15s;
 }
-.job-head:hover{background:var(--red)}
-.job-head:hover .jtitle,.job-head:hover .jidx{color:#000}
-.job-head:hover .jstamp{background:#000;color:var(--red)}
+.job-head:hover{background:var(--red-inv)}
+.job-head:hover .jtitle,.job-head:hover .jidx{color:var(--bone)}
+.job-head:hover .jstamp{background:var(--bone);color:var(--red-inv)}
 .jidx{
   font-family:var(--display);font-size:clamp(3rem,10vw,7rem);line-height:1;
   color:transparent;-webkit-text-stroke:2px var(--violet);
 }
-@supports not (-webkit-text-stroke:1px black){.jidx{color:var(--violet)}}
+@supports not (-webkit-text-stroke:1px currentColor){.jidx{color:var(--violet)}}
 .jtitle{font-family:var(--display);font-size:clamp(1.7rem,5.5vw,4.2rem);line-height:.95}
 .jmeta{display:flex;flex-direction:column;align-items:flex-end;gap:.7rem}
 .jstamp{
-  background:var(--lime);color:#000;font-weight:700;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--lime);color:var(--palette-on-accent,#000);font-weight:700;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
   padding:.45rem .9rem;transform:rotate(2deg);white-space:nowrap;
 }
 .jperiod{font-size:.75rem;letter-spacing:.14em;opacity:.8;text-transform:uppercase}
@@ -181,22 +185,22 @@ section{padding:10vh 5vw;position:relative}
 .wall{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
 @media(max-width:1000px){.wall{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.wall{grid-template-columns:1fr}}
-.zone{border:2px solid var(--bone);padding:0;position:relative;background:rgba(242,239,227,.02)}
+.zone{border:2px solid var(--bone);padding:0;position:relative;background:color-mix(in srgb, var(--bone) 2%, transparent)}
 .zone-head{
   width:100%;background:transparent;border:none;border-bottom:2px solid var(--bone);
   color:var(--bone);font-family:var(--mono);font-weight:700;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;
   padding:1rem 1.2rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
 }
-.zone-head:hover{background:var(--bone);color:#000}
+.zone-head:hover{background:var(--bone);color:var(--void)}
 .zone-head .shuf{font-size:.62rem;letter-spacing:.14em;color:var(--violet)}
-.zone-head:hover .shuf{color:var(--red)}
+.zone-head:hover .shuf{color:var(--red-inv)}
 .tags{display:flex;flex-wrap:wrap;gap:.55rem;padding:1.2rem;transition:opacity .25s}
 .tags.fading{opacity:0}
 .tag{
   font-size:.8rem;border:1px solid var(--bone);padding:.4rem .85rem;
   transition:transform .15s,background .15s,color .15s;user-select:none;
 }
-.tag:hover{background:#000;color:var(--lime);border-color:var(--lime);transform:scale(1.15)}
+.tag:hover{background:var(--void);color:var(--lime);border-color:var(--lime);transform:scale(1.15)}
 .counter{margin-top:4vh;font-size:.8rem;letter-spacing:.18em;color:var(--bone);opacity:.8}
 .counter b{color:var(--lime)}
 
@@ -205,9 +209,9 @@ section{padding:10vh 5vw;position:relative}
   font-family:var(--display);font-size:clamp(2.2rem,8vw,7rem);line-height:.95;
   color:transparent;-webkit-text-stroke:2px var(--bone);max-width:20ch;text-transform:uppercase;
 }
-@supports not (-webkit-text-stroke:1px black){.edu-big{color:var(--bone)}}
+@supports not (-webkit-text-stroke:1px currentColor){.edu-big{color:var(--bone)}}
 .edu-stamp{
-  display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:.85rem;
+  display:inline-block;background:var(--red-inv);color:var(--bone);font-weight:700;font-size:.85rem;
   letter-spacing:.1em;padding:.6rem 1.1rem;transform:rotate(-4deg);margin-top:3vh;
 }
 
@@ -227,6 +231,7 @@ footer a{color:var(--lime)}
 }
 </style>
 <noscript><style>.boot{display:none!important}</style></noscript>
+<link rel="stylesheet" href="/assets/css/palettes.css?v=a6c72658">
   <!-- Datadog RUM -->
   <script src="/assets/js/rum-init.js?v=1.0.0" defer></script>
 </head>
@@ -241,6 +246,41 @@ footer a{color:var(--lime)}
 <div class="cdot" id="cdot" aria-hidden="true"></div>
 <div class="cring" id="cring" aria-hidden="true"><span class="clabel" id="clabel"></span></div>
 <canvas id="boba" aria-hidden="true"></canvas>
+<div class="palette-bar">
+<div class="bf-palette-picker">
+  <button class="bf-palette-cycle" type="button" data-palette-cycle aria-label="Color palette: Tech Modern — tap for next color palette, hold or use the arrow for all color palettes">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 22C6.49 22 2 17.51 2 12S6.49 2 12 2s10 4.04 10 9c0 3-2.5 5-5 5H12.5c-1.5 0-2.5 1-2.5 2.5 0 1.5 1 2 2 2.5.5.25 1 .5 1 1 0 .5-.5 1-1 1z"></path>
+      <circle cx="7.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"></circle>
+      <circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"></circle>
+      <circle cx="16.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"></circle>
+    </svg>
+    <span class="bf-palette-dot" aria-hidden="true"></span>
+    <span class="bf-palette-sr-only sr-only" data-palette-cycle-name>Tech Modern</span>
+  </button>
+  <button class="bf-palette-menu-btn" type="button" data-palette-menu-btn aria-haspopup="menu" aria-expanded="false" aria-label="Choose color palette">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 9l6 6 6-6"></path>
+    </svg>
+  </button>
+  <button class="bf-palette-variant" type="button" data-palette-variant aria-label="Toggle light/dark variant of the Classic Indigo palette" title="Toggle light/dark variant">
+    <svg class="bf-palette-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+    <svg class="bf-palette-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+  </button>
+  <ul class="bf-palette-menu" role="menu" aria-label="Color palette" data-palette-menu hidden>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="true" data-palette-option="tech-modern"><span class="bf-palette-swatch" style="--bf-swatch-bg: #05070a; --bf-swatch-accent: #22d3ee;" aria-hidden="true"></span>Tech Modern</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="classic-indigo"><span class="bf-palette-swatch" style="--bf-swatch-bg: #ffffff; --bf-swatch-accent: #4f46e5;" aria-hidden="true"></span>Classic Indigo</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="art-deco"><span class="bf-palette-swatch" style="--bf-swatch-bg: #0e1512; --bf-swatch-accent: #d4af37;" aria-hidden="true"></span>Art Deco</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="conservative"><span class="bf-palette-swatch" style="--bf-swatch-bg: #faf8f4; --bf-swatch-accent: #6b1f2a;" aria-hidden="true"></span>Conservative</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="experimental"><span class="bf-palette-swatch" style="--bf-swatch-bg: #101013; --bf-swatch-accent: #c8ff1e;" aria-hidden="true"></span>Experimental</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="mid-century"><span class="bf-palette-swatch" style="--bf-swatch-bg: #f5eedf; --bf-swatch-accent: #c65a1e;" aria-hidden="true"></span>Mid-Century</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="minimalist"><span class="bf-palette-swatch" style="--bf-swatch-bg: #fdfdfb; --bf-swatch-accent: #141414;" aria-hidden="true"></span>Minimalist</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="neubrutalist"><span class="bf-palette-swatch" style="--bf-swatch-bg: #fffdf5; --bf-swatch-accent: #111111;" aria-hidden="true"></span>Neubrutalist</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="swiss"><span class="bf-palette-swatch" style="--bf-swatch-bg: #ffffff; --bf-swatch-accent: #e30613;" aria-hidden="true"></span>Swiss</button></li>
+  </ul>
+  <span class="bf-palette-sr-only sr-only" data-palette-announce aria-live="polite"></span>
+</div>
+</div>
 
 <header class="rhead">
   <p class="hero-kicker">VIBEDESIGN // FILE 02B OF 03 // WORK FILES</p>
@@ -550,7 +590,9 @@ footer a{color:var(--lime)}
     var ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth; canvas.height = window.innerHeight;
     var pearls = [];
-    var colors = ['#C8FF1E', '#F2EFE3', '#C8FF1E', '#FF3131'];
+    var cs = getComputedStyle(document.documentElement);
+    var tok = function(name, fb){ var v = cs.getPropertyValue(name).trim(); return v || fb; };
+    var colors = [tok('--palette-accent','#C8FF1E'), tok('--palette-text','#F2EFE3'), tok('--palette-accent','#C8FF1E'), tok('--palette-accent-2','#FF3131')];
     for (var i = 0; i < 14; i++) {
       pearls.push({
         x: Math.random() * canvas.width,

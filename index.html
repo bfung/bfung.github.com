@@ -1,396 +1,503 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    
-    
-    
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    
-    <!-- SEO Meta Tags -->
-    <title>Benson Fung | Software Systems &amp; People Team Builder</title>
-    <meta name="description" content="Personal website of Benson Fung, a product-focused generalist software systems and engineering leader.">
-    <link rel="canonical" href="https://bfung.github.io/">
-    
-    <!-- Favicon -->
-    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Benson Fung">
-    <meta property="og:title" content="Benson Fung | Software Systems &amp; People Team Builder">
-    <meta property="og:description" content="Personal website of Benson Fung, a product-focused generalist software systems and engineering leader.">
-    <meta property="og:url" content="https://bfung.github.io/">
-    <meta property="og:image" content="https://www.gravatar.com/avatar/f4057026c971b50fb44fb0b190adccef?s=400">
-    
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Benson Fung | Software Systems &amp; People Team Builder">
-    <meta name="twitter:description" content="Personal website of Benson Fung, a product-focused generalist software systems and engineering leader.">
-    <meta name="twitter:image" content="https://www.gravatar.com/avatar/f4057026c971b50fb44fb0b190adccef?s=400">
-    
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Benson Fung",
-      "url": "https://bfung.github.io/",
-      "image": "https://www.gravatar.com/avatar/f4057026c971b50fb44fb0b190adccef?s=400",
-      "jobTitle": "Software Systems & People Team Builder",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Irvine",
-        "addressRegion": "CA"
-      },
-      "sameAs": [
-        "https://github.com/bfung",
-        "https://www.linkedin.com/in/bensonfung",
-        "https://stackoverflow.com/users/45793/benson",
-        "https://news.ycombinator.com/user?id=bfung",
-        "https://twitter.com/fungbenson"
-      ]
-    }
-    </script>
+<html lang="en" class="no-js" data-layout="tech-modern">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Benson Fung | Software Systems &amp; People Team Builder</title>
+<meta name="description" content="Personal website of Benson Fung, a product-focused generalist software systems and engineering leader.">
+<link rel="canonical" href="https://bfung.github.io/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Benson Fung">
+<meta property="og:title" content="Benson Fung | Software Systems &amp; People Team Builder">
+<meta property="og:description" content="Personal website of Benson Fung, a product-focused generalist software systems and engineering leader.">
+<meta property="og:url" content="https://bfung.github.io/">
+<meta property="og:image" content="https://www.gravatar.com/avatar/f4057026c971b50fb44fb0b190adccef?s=400">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Benson Fung | Software Systems &amp; People Team Builder">
+<meta name="twitter:description" content="Personal website of Benson Fung, a product-focused generalist software systems and engineering leader.">
+<meta name="twitter:image" content="https://www.gravatar.com/avatar/f4057026c971b50fb44fb0b190adccef?s=400">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Benson Fung",
+  "url": "https://bfung.github.io/",
+  "image": "https://www.gravatar.com/avatar/f4057026c971b50fb44fb0b190adccef?s=400",
+  "jobTitle": "Software Systems & People Team Builder",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Irvine",
+    "addressRegion": "CA"
+  },
+  "sameAs": [
+    "https://github.com/bfung",
+    "https://www.linkedin.com/in/bensonfung",
+    "https://stackoverflow.com/users/45793/benson",
+    "https://news.ycombinator.com/user?id=bfung",
+    "https://twitter.com/fungbenson"
+  ]
+}
+</script>
+<meta name="color-scheme" content="light dark">
+<!-- Color palette: loaded synchronously in <head>, before the stylesheets,
+     so palette.js sets data-palette before first paint. Palette = colors
+     only, independent of this layout. -->
+<script src="/assets/js/palette.js?v=0b2c9b9e"></script>
+
+<style>
+:root{
+  /* Local layout tokens mapped to the shared color palette (palettes.css);
+     native Tech Modern hex values are the no-JS/no-palette fallback. */
+  --bg:var(--palette-bg,#05070A);
+  --bg2:var(--palette-bg-2,#0A0E13);
+  --panel:var(--palette-surface,#0C1218);
+  --glass:linear-gradient(180deg, color-mix(in srgb, var(--palette-muted,#94A3B8) 7.5%, transparent), color-mix(in srgb, var(--palette-muted,#94A3B8) 2.2%, transparent));
+  --solid:linear-gradient(180deg, color-mix(in srgb, var(--palette-surface,#111923) 94%, transparent), color-mix(in srgb, var(--palette-bg-2,#090E14) 94%, transparent));
+  --border:var(--palette-border,rgba(148,163,184,.14));
+  --border-soft:color-mix(in srgb, var(--palette-border,#94A3B8) 55%, transparent);
+  --text:var(--palette-text,#E8EEF4);
+  --muted:var(--palette-muted,#8B98AB);
+  --faint:var(--palette-faint,#5B6B7E);
+  --accent:var(--palette-accent,#22D3EE);
+  --accent-dim:var(--palette-accent-soft,rgba(34,211,238,.12));
+  --accent-glow:var(--palette-accent-glow,rgba(34,211,238,.32));
+  --amber:var(--palette-accent-2,#FBBF24);
+  --on-accent:var(--palette-on-accent,#03181C);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --r:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:var(--sans);font-size:1.0625rem;line-height:1.65;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+::selection{background:var(--accent);color:var(--on-accent)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{line-height:1.08;letter-spacing:-.03em;font-weight:800}
+
+/* backdrop layers */
+.bg-dots{position:fixed;inset:0;z-index:0;pointer-events:none;transform:translateZ(0);
+  background-image:radial-gradient(color-mix(in srgb, var(--muted) 14%, transparent) 1px, transparent 1.4px);
+  background-size:28px 28px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 62% at 50% -4%, #000 25%, transparent 78%);
+  mask-image:radial-gradient(ellipse 90% 62% at 50% -4%, #000 25%, transparent 78%);}
+.orb{position:fixed;z-index:0;pointer-events:none;border-radius:50%}
+.orb-a{width:560px;height:380px;left:50%;top:-160px;transform:translateX(-50%) translateZ(0);
+  background:radial-gradient(closest-side, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%)}
+.orb-b{width:420px;height:420px;right:-140px;top:38%;transform:translateZ(0);background:radial-gradient(closest-side, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%)}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.skip{position:fixed;top:-64px;left:16px;z-index:200;background:var(--accent);color:var(--on-accent);
+  font-family:var(--mono);font-size:.8rem;font-weight:700;padding:.7rem 1.1rem;border-radius:8px;
+  text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+.nav.scrolled{background:color-mix(in srgb, var(--bg) 92%, transparent);border-bottom-color:var(--border-soft)}
+.nav-in{max-width:1080px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-family:var(--mono);font-size:.95rem;font-weight:700;color:var(--text);text-decoration:none;letter-spacing:-.01em}
+.brand b{color:var(--accent);font-weight:700}
+.nav-links{display:flex;gap:26px;list-style:none;align-items:center}
+.nav-links a{font-size:.86rem;color:var(--muted);text-decoration:none;transition:color .18s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a.hl{color:var(--accent);font-weight:600}
+.bf-palette-picker{flex:none}
+@media(max-width:640px){.nav-in{padding:0 16px;gap:10px}.nav-links{gap:14px}.nav-links a{font-size:.76rem}.brand{font-size:.88rem}}
+@media(max-width:480px){.nav-links .nav-optional{display:none}}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .28s var(--ease),transform .28s var(--ease);transition-delay:var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+
+/* hero */
+.hero{padding:148px 0 72px;text-align:center;position:relative}
+.status{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:.5rem 1rem;margin-bottom:28px;
+  background:var(--glass),var(--solid)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;position:relative}
+.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:ping 2.2s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.55}60%,100%{transform:scale(2.8);opacity:0}}
+.hero h1{font-size:clamp(3rem,8.5vw,5.75rem);margin-bottom:18px;
+  background:linear-gradient(180deg,var(--text) 25%,var(--muted) 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){.hero h1{color:var(--text)}}
+.tagline{font-size:clamp(1.15rem,2.4vw,1.45rem);color:var(--text);font-weight:600;margin-bottom:6px}
+.tagline .boba{color:var(--accent)}
+.subline{font-family:var(--mono);font-size:.85rem;color:var(--muted);letter-spacing:.06em;margin-bottom:30px}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:56px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;font-weight:600;text-decoration:none;
+  border-radius:999px;padding:.85rem 1.7rem;transition:transform .18s var(--ease),box-shadow .18s,background .18s,border-color .18s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--text);color:var(--bg)}
+.btn-primary:hover{box-shadow:0 0 28px color-mix(in srgb, var(--accent) 35%, transparent);transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--border);color:var(--text);background:color-mix(in srgb, var(--panel) 50%, transparent)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+
+/* terminal card */
+.term{max-width:640px;margin:0 auto;text-align:left;background:var(--glass),var(--solid);
+  border:1px solid var(--border);border-radius:var(--r);overflow:hidden;
+  box-shadow:0 24px 70px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(0,0,0,.4), 0 0 44px -18px var(--accent-glow)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:.7rem 1rem;border-bottom:1px solid var(--border-soft)}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:var(--border)}
+.term-bar i:nth-child(1){background:#FF5F57}.term-bar i:nth-child(2){background:#FEBC2E}.term-bar i:nth-child(3){background:#28C840}
+.term-bar span{margin-left:8px;font-family:var(--mono);font-size:.7rem;color:var(--faint);letter-spacing:.06em}
+.term-body{padding:1.2rem 1.3rem 1.4rem;font-family:var(--mono);font-size:.86rem;line-height:1.9;min-height:172px}
+.term-body .p{color:var(--accent)}
+.term-body .o{color:var(--text)}
+.term-body .m{color:var(--muted)}
+.caret{display:inline-block;width:9px;height:1.15em;background:var(--accent);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:860px;margin:64px auto 0}
+.stat{background:var(--glass);border:1px solid var(--border-soft);border-radius:12px;padding:1.2rem .8rem;transition:border-color .2s,transform .2s var(--ease)}
+.stat:hover{border-color:var(--border);transform:translateY(-2px)}
+.stat b{display:block;font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
+.stat b em{font-style:normal;color:var(--accent)}
+.stat span{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* sections */
+section{padding:88px 0;position:relative;scroll-margin-top:64px;content-visibility:auto;contain-intrinsic-size:auto 900px}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;color:var(--accent);margin-bottom:14px}
+.eyebrow::before{content:"~/";color:var(--faint)}
+.sec-title{font-size:clamp(1.9rem,4vw,2.9rem);margin-bottom:12px}
+.sec-sub{color:var(--muted);max-width:60ch;margin-bottom:44px}
+
+/* project cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--glass),var(--solid);border:1px solid var(--border-soft);border-radius:var(--r);padding:1.7rem;
+  display:flex;flex-direction:column;gap:.7rem;position:relative;overflow:hidden;
+  transition:transform .22s var(--ease),border-color .22s,box-shadow .22s}
+.card::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .25s;pointer-events:none;
+  background:radial-gradient(420px 200px at 50% -60px, var(--accent-glow), transparent 70%)}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb, var(--accent) 40%, transparent);box-shadow:0 18px 50px -20px rgba(0,0,0,.7)}
+.card:hover::before{opacity:1}
+.card .idx{font-family:var(--mono);font-size:.7rem;color:var(--faint);letter-spacing:.14em}
+.card h3{font-size:1.3rem;letter-spacing:-.02em}
+.card p{font-size:.94rem;color:var(--muted);flex:1}
+.card .links{display:flex;gap:16px;margin-top:.4rem}
+.card .links a{font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;color:var(--accent);text-decoration:none}
+.card .links a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}}
+
+/* contact */
+.contact-panel{background:var(--glass),var(--solid);border:1px solid var(--border);border-radius:20px;padding:clamp(2rem,5vw,3.5rem);
+  position:relative;overflow:hidden}
+.contact-panel::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(560px 240px at 50% -80px, var(--accent-glow), transparent 70%)}
+.contact-panel h2{font-size:clamp(1.8rem,4vw,2.7rem);margin-bottom:10px;position:relative}
+.contact-panel>p{color:var(--muted);margin-bottom:32px;position:relative}
+.linkrows{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+@media(max-width:640px){.linkrows{grid-template-columns:1fr}}
+.lrow{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;
+  border:1px solid var(--border-soft);border-radius:10px;padding:.95rem 1.15rem;color:var(--text);
+  transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.lrow:hover{border-color:color-mix(in srgb, var(--accent) 45%, transparent);background:color-mix(in srgb, var(--accent) 5%, transparent);transform:translateY(-2px)}
+.lrow .n{font-weight:600;font-size:.95rem}
+.lrow .u{font-family:var(--mono);font-size:.7rem;color:var(--faint)}
+.lrow .arr{color:var(--accent);font-family:var(--mono)}
+
+/* footer */
+footer{border-top:1px solid var(--border-soft);padding:2.2rem 0 2.6rem;margin-top:40px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.foot p{font-family:var(--mono);font-size:.72rem;color:var(--faint);letter-spacing:.06em}
+.foot a{color:var(--muted);font-size:.82rem;text-decoration:none}
+.foot a:hover{color:var(--accent)}
+.foot-links{display:flex;gap:20px;flex-wrap:wrap}
+.ver{font-family:var(--mono);font-size:.68rem;color:var(--amber);border:1px solid color-mix(in srgb, var(--amber) 30%, transparent);
+  border-radius:6px;padding:.25rem .6rem;letter-spacing:.08em}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  .caret{display:none}
+}
+</style>
+
+<!-- Palette tokens + picker styles: after the inline layout styles so the
+     token remaps win. -->
+<link rel="stylesheet" href="/assets/css/palettes.css?v=a6c72658">
+<!-- Datadog RUM: page views, resources, and user interactions -->
+<script src="/assets/js/rum-init.js?v=cbc54720" defer></script>
+</head>
+<body>
 
 
-    <!-- Declare supported color schemes for browser rendering and FOUC prevention -->
-    <meta name="color-scheme" content="light dark">
+
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg-dots" aria-hidden="true"></div>
+<div class="orb orb-a" aria-hidden="true"></div>
+<div class="orb orb-b" aria-hidden="true"></div>
+
+<nav class="nav" id="nav" aria-label="Primary">
+  <div class="nav-in">
+    <a class="brand" href="/">bfung<b>_</b></a>
+    <ul class="nav-links">
+      <li class="nav-optional"><a href="#projects">Projects</a></li>
+      <li class="nav-optional"><a href="#guides">Guides</a></li>
+      <li class="nav-optional"><a href="#contact">Contact</a></li>
+      <li><a class="hl" href="/resume/">Résumé →</a></li>
+    </ul>
     
-    <!-- Inline script to apply saved theme preference immediately -->
-    <script>
-      {
-        document.documentElement.classList.add("js");
-        const savedTheme = localStorage.getItem("color-scheme");
-        if (savedTheme) {
-          document.querySelector('meta[name="color-scheme"]').content = savedTheme;
-          document.documentElement.setAttribute('data-theme', savedTheme);
-        }
-      }
-    </script>
-    
-    <!-- Vibe theme: loaded synchronously, before the stylesheets,
-         so vibe.js can set data-vibe before the first paint. See
-         src/assets/js/vibe.js for how the theme is remembered. -->
-    <script src="/assets/js/vibe.js?v=dbb759b1"></script>
+<div class="bf-palette-picker">
+  <button class="bf-palette-cycle" type="button" data-palette-cycle aria-label="Color palette: Tech Modern — tap for next color palette, hold or use the arrow for all color palettes">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 22C6.49 22 2 17.51 2 12S6.49 2 12 2s10 4.04 10 9c0 3-2.5 5-5 5H12.5c-1.5 0-2.5 1-2.5 2.5 0 1.5 1 2 2 2.5.5.25 1 .5 1 1 0 .5-.5 1-1 1z"></path>
+      <circle cx="7.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"></circle>
+      <circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"></circle>
+      <circle cx="16.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"></circle>
+    </svg>
+    <span class="bf-palette-dot" aria-hidden="true"></span>
+    <span class="bf-palette-sr-only sr-only" data-palette-cycle-name>Tech Modern</span>
+  </button>
+  <button class="bf-palette-menu-btn" type="button" data-palette-menu-btn aria-haspopup="menu" aria-expanded="false" aria-label="Choose color palette">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 9l6 6 6-6"></path>
+    </svg>
+  </button>
+  <button class="bf-palette-variant" type="button" data-palette-variant aria-label="Toggle light/dark variant of the Classic Indigo palette" title="Toggle light/dark variant">
+    <svg class="bf-palette-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+    <svg class="bf-palette-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+  </button>
+  <ul class="bf-palette-menu" role="menu" aria-label="Color palette" data-palette-menu hidden>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="true" data-palette-option="tech-modern"><span class="bf-palette-swatch" style="--bf-swatch-bg: #05070a; --bf-swatch-accent: #22d3ee;" aria-hidden="true"></span>Tech Modern</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="classic-indigo"><span class="bf-palette-swatch" style="--bf-swatch-bg: #ffffff; --bf-swatch-accent: #4f46e5;" aria-hidden="true"></span>Classic Indigo</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="art-deco"><span class="bf-palette-swatch" style="--bf-swatch-bg: #0e1512; --bf-swatch-accent: #d4af37;" aria-hidden="true"></span>Art Deco</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="conservative"><span class="bf-palette-swatch" style="--bf-swatch-bg: #faf8f4; --bf-swatch-accent: #6b1f2a;" aria-hidden="true"></span>Conservative</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="experimental"><span class="bf-palette-swatch" style="--bf-swatch-bg: #101013; --bf-swatch-accent: #c8ff1e;" aria-hidden="true"></span>Experimental</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="mid-century"><span class="bf-palette-swatch" style="--bf-swatch-bg: #f5eedf; --bf-swatch-accent: #c65a1e;" aria-hidden="true"></span>Mid-Century</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="minimalist"><span class="bf-palette-swatch" style="--bf-swatch-bg: #fdfdfb; --bf-swatch-accent: #141414;" aria-hidden="true"></span>Minimalist</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="neubrutalist"><span class="bf-palette-swatch" style="--bf-swatch-bg: #fffdf5; --bf-swatch-accent: #111111;" aria-hidden="true"></span>Neubrutalist</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="swiss"><span class="bf-palette-swatch" style="--bf-swatch-bg: #ffffff; --bf-swatch-accent: #e30613;" aria-hidden="true"></span>Swiss</button></li>
+  </ul>
+  <span class="bf-palette-sr-only sr-only" data-palette-announce aria-live="polite"></span>
+</div>
 
-    <!-- Premium Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  </div>
+</nav>
 
-    <!-- Stylesheet -->
-    <link rel="stylesheet" href="/assets/css/style.css?v=3dc511c3">
+<main id="main">
+  <header class="hero wrap">
+    <p class="status rv"><span class="dot" aria-hidden="true"></span>systems operational</p>
+    <h1 class="rv" style="--d:60ms">Benson Fung</h1>
+    <p class="tagline rv" style="--d:120ms">build better, be better, <span class="boba">boba.</span></p>
+    <p class="subline rv" style="--d:170ms">family, friends, food, fun.</p>
+    <div class="ctas rv" style="--d:220ms">
+      <a class="btn btn-primary" href="/resume/">View résumé</a>
+      <a class="btn btn-ghost" href="https://github.com/bfung" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
 
-    <!-- Vibe theme tokens: unlayered, so they override style.css's
-         layered theme tokens whenever data-vibe is set. No effect
-         when no vibe is active. -->
-    <link rel="stylesheet" href="/assets/css/vibes.css?v=a418d1c7">
+    <div class="term rv" style="--d:280ms" role="img" aria-label="Terminal card showing a short profile of Benson Fung">
+      <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>bfung — zsh</span></div>
+      <div class="term-body" id="termBody" aria-hidden="true"><div><span class="p">$ whoami</span></div><div><span class="o">benson-fung — systems &amp; people team builder</span></div><div><span class="p">$ cat focus.txt</span></div><div><span class="o">transparency · efficiency · simplification</span></div><div><span class="p">$ uptime --career</span></div><div><span class="o">20+ years · 7 roles · 0 downtime</span></div></div>
+    </div>
 
-    <!-- Datadog RUM: page views, resources, and user interactions -->
-    <script src="/assets/js/rum-init.js?v=cbc54720" defer></script>
-  </head>
-  <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-    <header class="site-header">
-      <div class="header-container">
-        <a href="/" class="brand" id="brand-logo">Benson Fung</a>
-        <nav class="site-nav" aria-label="Main Navigation">
-          <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
-            <svg class="icon-open" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 7h16M4 12h16M4 17h16"></path>
-            </svg>
-            <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 6l12 12M18 6L6 18"></path>
-            </svg>
-          </button>
-          <ul class="nav-links" id="nav-menu">
-            <li><a href="/" class="active" aria-current="page">Home</a></li>
-            <li><a href="/resume/" >Resume</a></li>
-            <li><a href="/projects/" >Projects</a></li>
-            <li><a href="/guides/" >Guides</a></li>
-          </ul>
-        </nav>
-        <div class="header-actions">
-          <!-- Site-wide theme picker (hybrid): the main button cycles
-               Default -> Art Deco -> ... -> Tech Modern -> Default on
-               each tap; the chevron (or a long press on the main button)
-               opens the full list to jump straight to any theme. The
-               menu order matches ORDER in vibe.js. main.js wires it. -->
-          <div class="vibe-picker" id="vibe-picker">
-            <button id="vibe-cycle" class="vibe-cycle-btn" type="button" aria-label="Theme: Default — tap for next theme">
-              <svg class="vibe-palette-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 22C6.49 22 2 17.51 2 12S6.49 2 12 2s10 4.04 10 9c0 3-2.5 5-5 5H12.5c-1.5 0-2.5 1-2.5 2.5 0 1.5 1 2 2 2.5.5.25 1 .5 1 1 0 .5-.5 1-1 1z"></path>
-                <circle cx="7.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"></circle>
-                <circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"></circle>
-                <circle cx="16.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"></circle>
-              </svg>
-              <span class="vibe-dot" aria-hidden="true"></span>
-              <span class="sr-only" data-vibe-cycle-name>Default</span>
-            </button>
-            <button id="vibe-menu-btn" class="vibe-menu-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="vibe-menu" aria-label="Choose theme">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 9l6 6 6-6"></path>
-              </svg>
-            </button>
-            <ul id="vibe-menu" class="vibe-menu" role="menu" aria-label="Site theme" hidden>
-              <li role="none"><button type="button" role="menuitemradio" aria-checked="true" data-vibe=""><span class="vibe-swatch" style="--swatch-bg: #ffffff; --swatch-accent: #4f46e5;" aria-hidden="true"></span>Default</button></li>
-              <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-vibe="art-deco"><span class="vibe-swatch" style="--swatch-bg: #0e1512; --swatch-accent: #d4af37;" aria-hidden="true"></span>Art Deco</button></li>
-              <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-vibe="conservative"><span class="vibe-swatch" style="--swatch-bg: #faf8f4; --swatch-accent: #6b1f2a;" aria-hidden="true"></span>Conservative</button></li>
-              <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-vibe="experimental"><span class="vibe-swatch" style="--swatch-bg: #101013; --swatch-accent: #c8ff1e;" aria-hidden="true"></span>Experimental</button></li>
-              <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-vibe="mid-century"><span class="vibe-swatch" style="--swatch-bg: #f5eedf; --swatch-accent: #c65a1e;" aria-hidden="true"></span>Mid-Century</button></li>
-              <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-vibe="minimalist"><span class="vibe-swatch" style="--swatch-bg: #fdfdfb; --swatch-accent: #141414;" aria-hidden="true"></span>Minimalist</button></li>
-              <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-vibe="neubrutalist"><span class="vibe-swatch" style="--swatch-bg: #fffdf5; --swatch-accent: #111111;" aria-hidden="true"></span>Neubrutalist</button></li>
-              <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-vibe="swiss"><span class="vibe-swatch" style="--swatch-bg: #ffffff; --swatch-accent: #e30613;" aria-hidden="true"></span>Swiss</button></li>
-              <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-vibe="tech-modern"><span class="vibe-swatch" style="--swatch-bg: #05070a; --swatch-accent: #22d3ee;" aria-hidden="true"></span>Tech Modern</button></li>
-            </ul>
-            <span id="vibe-announce" class="sr-only" aria-live="polite"></span>
-          </div>
-          <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light mode" title="Toggle theme">
-            <!-- SVG for Sun Icon (visible in Dark Mode) -->
-            <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-            </svg>
-            <!-- SVG for Moon Icon (visible in Light Mode) -->
-            <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-            </svg>
-          </button>
+    <div class="stats">
+      <div class="stat rv" style="--d:0ms"><b>20<em>+</em></b><span>years shipping</span></div>
+      <div class="stat rv" style="--d:60ms"><b>07</b><span>roles held</span></div>
+      <div class="stat rv" style="--d:120ms"><b>32</b><span>skills in stack</span></div>
+      <div class="stat rv" style="--d:180ms"><b>07</b><span>featured builds</span></div>
+    </div>
+  </header>
+
+  <section id="projects" aria-labelledby="proj-h">
+    <div class="wrap">
+      <p class="eyebrow rv">projects</p>
+      <h2 class="sec-title rv" id="proj-h" style="--d:60ms">Featured builds</h2>
+      <p class="sec-sub rv" style="--d:120ms">Shipped, working, and inspectable. Source available unless noted.</p>
+      <div class="grid3">
+        
+        <article class="card rv" style="--d:0ms">
+          <span class="idx">01</span>
+          <h3>Fed Dot Plots in 3D</h3>
+          <p>Every FOMC dot plot since 2012 as an interactive 3D scatter — 60 SEP vintages, 4,715 dots — with the median path through the cloud and the longer-run neutral rate in its own panel.</p>
+          <div class="links"><a href="/fed-dot-plots/">Explore</a></div>
+        </article>
+        
+        <article class="card rv" style="--d:80ms">
+          <span class="idx">02</span>
+          <h3>CVE Records by Quarter</h3>
+          <p>Published CVE Records by quarter, 1999 to present, from CVE.org — a bar chart you can collapse into annual totals, with the full quarterly table underneath.</p>
+          <div class="links"><a href="/cve-by-quarter/">Explore</a></div>
+        </article>
+        
+        <article class="card rv" style="--d:160ms">
+          <span class="idx">03</span>
+          <h3>FamilyTreeMe</h3>
+          <p>An explorable family tree — three generations, one family at a time. Relatives appear by kinship titles only, with pan/zoom and light/dark themes.</p>
+          <div class="links"><a href="/familytreeme/">Explore</a></div>
+        </article>
+        
+        <article class="card rv" style="--d:240ms">
+          <span class="idx">04</span>
+          <h3>VibeRedesign</h3>
+          <p>Nine layout variants of my home and resume pages — from letterpress serif to neubrutalism — with layout and color palette as independent axes: a palette picker in every header recolors any layout, and no third-party requests were added.</p>
+          <div class="links"><a href="/vibe-redesign/">View designs</a></div>
+        </article>
+        
+        <article class="card rv" style="--d:320ms">
+          <span class="idx">05</span>
+          <h3>Luggage Pack</h3>
+          <p>A web app that arranges packing cubes inside a suitcase, shows unused space, and suggests cube sizes that fit the remaining gaps.</p>
+          <div class="links"><a href="https://luggage-packing-optimizer.ai.studio" target="_blank" rel="noopener">Live Site</a><a href="https://github.com/bfung/luggage-pack" target="_blank" rel="noopener">Code</a></div>
+        </article>
+        
+        <article class="card rv" style="--d:400ms">
+          <span class="idx">06</span>
+          <h3>uMatrix Rule Generalizer</h3>
+          <p>A developer tool to easily generalize rules for the uMatrix browser extension, helping filter host lists and domains.</p>
+          <div class="links"><a href="https://bfung.github.io/uMatrixRuleGeneralizer/" target="_blank" rel="noopener">Live Site</a><a href="https://github.com/bfung/uMatrixRuleGeneralizer" target="_blank" rel="noopener">Code</a></div>
+        </article>
+        
+        <article class="card rv" style="--d:480ms">
+          <span class="idx">07</span>
+          <h3>HNanalytics</h3>
+          <p>A custom dashboard analyzing Hacker News submission performance, user voting behaviors, and text statistics.</p>
+          <div class="links"><a href="https://github.com/bfung/HNAnalytics" target="_blank" rel="noopener">View Code →</a></div>
+        </article>
+        
+      </div>
+    </div>
+  </section>
+
+  <section id="guides" aria-labelledby="guides-h">
+    <div class="wrap">
+      <p class="eyebrow rv">guides</p>
+      <h2 class="sec-title rv" id="guides-h" style="--d:60ms">Guides</h2>
+      <p class="sec-sub rv" style="--d:120ms">Field notes from building in the open.</p>
+      <div class="grid3">
+        
+        <article class="card rv" style="--d:0ms">
+          <span class="idx">01</span>
+          <h3><a href="/guides/personal-website-muse-github-pages/">Publish and maintain a personal website using Muse from Meta and GitHub Pages for free</a></h3>
+          <p>There&#39;s a lot of AI talk, but not many examples. I was vacationing without a laptop and updated my website more in 4 days than in the last 4 years — using only my phone.</p>
+          <div class="links"><a href="/guides/personal-website-muse-github-pages/">Read the guide</a></div>
+        </article>
+        
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="contact-panel rv">
+        <p class="eyebrow">contact</p>
+        <h2 id="contact-h">Say hello.</h2>
+        <p>Irvine, CA · remote-friendly. Fastest via any channel below.</p>
+        <div class="linkrows">
+          
+          <a class="lrow" href="https://www.linkedin.com/in/bensonfung" target="_blank" rel="noopener"><span><span class="n">LinkedIn</span><br><span class="u">/in/bensonfung</span></span><span class="arr" aria-hidden="true">↗</span></a>
+          
+          <a class="lrow" href="https://github.com/bfung" target="_blank" rel="noopener"><span><span class="n">GitHub</span><br><span class="u">@bfung</span></span><span class="arr" aria-hidden="true">↗</span></a>
+          
+          <a class="lrow" href="https://stackoverflow.com/users/45793/benson" target="_blank" rel="noopener"><span><span class="n">StackOverflow</span><br><span class="u">user 45793</span></span><span class="arr" aria-hidden="true">↗</span></a>
+          
+          <a class="lrow" href="https://news.ycombinator.com/user?id=bfung" target="_blank" rel="noopener"><span><span class="n">Hacker News</span><br><span class="u">id=bfung</span></span><span class="arr" aria-hidden="true">↗</span></a>
+          
+          <a class="lrow" href="https://benson-guides.blogspot.com/" target="_blank" rel="noopener"><span><span class="n">Blog</span><br><span class="u">blogspot</span></span><span class="arr" aria-hidden="true">↗</span></a>
+          
+          <a class="lrow" href="https://twitter.com/fungbenson" target="_blank" rel="noopener"><span><span class="n">Twitter</span><br><span class="u">@fungbenson</span></span><span class="arr" aria-hidden="true">↗</span></a>
+          
         </div>
       </div>
-    </header>
+    </div>
+  </section>
+</main>
 
-    <main id="main-content" class="content-wrapper">
-      
-<section class="hero-section">
-  <div class="avatar-container">
-    <img src="https://www.gravatar.com/avatar/f4057026c971b50fb44fb0b190adccef?s=192" alt="Benson Fung Profile Picture" class="avatar" width="96" height="96" loading="eager">
+<footer>
+  <div class="wrap foot">
+    <p>© 2026 Benson Fung · <span class="ver">tech-modern layout</span></p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/projects/">Projects</a>
+      <a href="/guides/">Guides</a>
+      <a href="/vibe-redesign/">← All layouts</a>
+    </nav>
   </div>
-  <h1>Benson Fung</h1>
-  <p class="hero-tagline">
-    build better, be better, boba.
-  </p>
-  <p class="hero-sub">
-    family, friends, food, fun.
-  </p>
-  <div class="hero-buttons">
-    <a href="/resume/" class="btn btn-primary">
-      Read Resume
-    </a>
-    <a href="https://github.com/bfung" target="_blank" rel="noopener" class="btn btn-secondary">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px; vertical-align: middle;">
-        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-      </svg>
-      GitHub Profile
-    </a>
-  </div>
-</section>
+</footer>
 
-<section class="projects-section">
-  <h2>Projects</h2>
-  <div class="projects-grid">
-    
-    
-      <article class="project-card" data-tags="web app,data viz,data" data-date="2026-11" data-title="fed dot plots in 3d">
-  <h3 class="project-title">Fed Dot Plots in 3D</h3>
-  <div class="project-tags" aria-label="Tags">
-    <span class="tag-pill">web app</span><span class="tag-pill">data viz</span><span class="tag-pill">data</span>
-  </div>
-  <p class="project-desc">Every FOMC dot plot since 2012 as an interactive 3D scatter — 60 SEP vintages, 4,715 dots — with the median path through the cloud and the longer-run neutral rate in its own panel.</p>
-  <div class="project-links">
-    
-      
-      <a href="/fed-dot-plots/">Explore</a>
-      
-    
-  </div>
-</article>
+<script>
+(function(){
+  document.documentElement.classList.remove('no-js');
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    
-    
-    
-      <article class="project-card" data-tags="web app,data viz,data" data-date="2026-11" data-title="cve records by quarter">
-  <h3 class="project-title">CVE Records by Quarter</h3>
-  <div class="project-tags" aria-label="Tags">
-    <span class="tag-pill">web app</span><span class="tag-pill">data viz</span><span class="tag-pill">data</span>
-  </div>
-  <p class="project-desc">Published CVE Records by quarter, 1999 to present, from CVE.org — a bar chart you can collapse into annual totals, with the full quarterly table underneath.</p>
-  <div class="project-links">
-    
-      
-      <a href="/cve-by-quarter/">Explore</a>
-      
-    
-  </div>
-</article>
+  /* nav blur on scroll */
+  var nav = document.getElementById('nav');
+  var tick = false;
+  function onScroll(){ tick = false; nav.classList.toggle('scrolled', window.scrollY > 24); }
+  window.addEventListener('scroll', function(){
+    if(!tick){ tick = true; requestAnimationFrame(onScroll); }
+  }, {passive:true});
+  onScroll();
 
-    
-    
-    
-      <article class="project-card" data-tags="web app,data viz" data-date="2026-10" data-title="familytreeme">
-  <h3 class="project-title">FamilyTreeMe</h3>
-  <div class="project-tags" aria-label="Tags">
-    <span class="tag-pill">web app</span><span class="tag-pill">data viz</span>
-  </div>
-  <p class="project-desc">An explorable family tree — three generations, one family at a time. Relatives appear by kinship titles only, with pan/zoom and light/dark themes.</p>
-  <div class="project-links">
-    
-      
-      <a href="/familytreeme/">Explore</a>
-      
-    
-  </div>
-</article>
+  /* reveal on scroll */
+  var els = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12, rootMargin:'0px 0px -36px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
 
-    
-    
-    
-      <article class="project-card" data-tags="design" data-date="2026-10" data-title="viberedesign">
-  <h3 class="project-title">VibeRedesign</h3>
-  <div class="project-tags" aria-label="Tags">
-    <span class="tag-pill">design</span>
-  </div>
-  <p class="project-desc">Eight design variants of my home and resume pages — from letterpress serif to neubrutalism — each self-contained with zero third-party requests.</p>
-  <div class="project-links">
-    
-      
-      <a href="/vibe-redesign/">View designs</a>
-      
-    
-  </div>
-</article>
+  /* typed terminal */
+  var body = document.getElementById('termBody');
+  var lines = [
+    ['p','$ whoami'],
+    ['o','benson-fung — systems & people team builder'],
+    ['p','$ cat focus.txt'],
+    ['o','transparency · efficiency · simplification'],
+    ['p','$ uptime --career'],
+    ['o','20+ years · 7 roles · 0 downtime']
+  ];
+  function renderStatic(){
+    body.innerHTML = lines.map(function(l){
+      return '<div><span class="'+l[0]+'">'+l[1].split('').map(function(ch){
+        return ch === '<' ? '&lt;' : ch === '>' ? '&gt;' : ch === '&' ? '&amp;' : ch;
+      }).join('')+'</span></div>';
+    }).join('');
+  }
+  if(reduce || !('IntersectionObserver' in window)){ renderStatic(); return; }
+  var li = 0, ci = 0, html = '', started = false;
+  function typeLine(){
+    if(li >= lines.length){
+      body.innerHTML = html + '<div><span class="caret"></span></div>';
+      return;
+    }
+    var cls = lines[li][0], txt = lines[li][1];
+    if(ci === 0){ html += '<div><span class="'+cls+'">'; }
+    if(ci < txt.length){
+      var ch = txt[ci];
+      html += ch === '<' ? '&lt;' : ch === '>' ? '&gt;' : ch === '&' ? '&amp;' : ch;
+      ci++;
+      body.innerHTML = html + '</span><span class="caret"></span></div>';
+      setTimeout(typeLine, cls === 'p' ? 42 : 16);
+    } else {
+      html += '</span></div>'; li++; ci = 0;
+      body.innerHTML = html;
+      setTimeout(typeLine, 260);
+    }
+  }
+  var tio = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting && !started){ started = true; body.innerHTML = ''; typeLine(); tio.disconnect(); }
+    });
+  }, {threshold:.4});
+  tio.observe(body);
+})();
+</script>
 
-    
-    
-    
-      <article class="project-card" data-tags="web app" data-date="2026-09" data-title="luggage pack">
-  <h3 class="project-title">Luggage Pack</h3>
-  <div class="project-tags" aria-label="Tags">
-    <span class="tag-pill">web app</span>
-  </div>
-  <p class="project-desc">A web app that arranges packing cubes inside a suitcase, shows unused space, and suggests cube sizes that fit the remaining gaps.</p>
-  <div class="project-links">
-    
-      
-      <a href="https://luggage-packing-optimizer.ai.studio" target="_blank" rel="noopener">Live Site</a>
-      
-    
-      
-      <a href="https://github.com/bfung/luggage-pack" target="_blank" rel="noopener">Code</a>
-      
-    
-  </div>
-</article>
-
-    
-    
-    
-      <article class="project-card" data-tags="tool" data-date="2017-01" data-title="umatrix rule generalizer">
-  <h3 class="project-title">uMatrix Rule Generalizer</h3>
-  <div class="project-tags" aria-label="Tags">
-    <span class="tag-pill">tool</span>
-  </div>
-  <p class="project-desc">A developer tool to easily generalize rules for the uMatrix browser extension, helping filter host lists and domains.</p>
-  <div class="project-links">
-    
-      
-      <a href="https://bfung.github.io/uMatrixRuleGeneralizer/" target="_blank" rel="noopener">Live Site</a>
-      
-    
-      
-      <a href="https://github.com/bfung/uMatrixRuleGeneralizer" target="_blank" rel="noopener">Code</a>
-      
-    
-  </div>
-</article>
-
-    
-    
-    
-    
-  </div>
-  <p class="projects-more"><a href="/projects/">View all projects &rarr;</a></p>
-</section>
-
-<section class="guides-section">
-  <h2>Guides</h2>
-  <div class="guides-grid">
-    
-    
-      <article class="guide-card">
-  <h3 class="guide-title"><a href="/guides/personal-website-muse-github-pages/">Publish and maintain a personal website using Muse from Meta and GitHub Pages for free</a></h3>
-  <p class="guide-date">2026-10-26</p>
-  <div class="project-tags" aria-label="Tags">
-    <span class="tag-pill">ai</span><span class="tag-pill">github</span>
-  </div>
-  <p class="project-desc">There&#39;s a lot of AI talk, but not many examples. I was vacationing without a laptop and updated my website more in 4 days than in the last 4 years — using only my phone.</p>
-  <div class="project-links">
-    <a href="/guides/personal-website-muse-github-pages/">Read the guide</a>
-  </div>
-</article>
-
-    
-    
-  </div>
-  <p class="projects-more"><a href="/guides/">View all guides &rarr;</a></p>
-</section>
-
-<section class="social-section" style="margin-top: var(--space-xxl);">
-  <h2>Connect & Links</h2>
-  <p style="color: var(--color-text-muted); font-size: 0.95rem;">You can find me across these developer and community platforms:</p>
-  <div class="social-grid">
-    
-    <a href="https://www.linkedin.com/in/bensonfung" target="_blank" rel="noopener" class="social-card">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-        <rect x="2" y="9" width="4" height="12"></rect>
-        <circle cx="4" cy="4" r="2"></circle>
-      </svg>
-      LinkedIn
-    </a>
-    
-    <a href="https://stackoverflow.com/users/45793/benson" target="_blank" rel="noopener" class="social-card">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M2.5 11.5h19M3.5 15.5h17M5.5 19.5h13M4.5 7.5L18.8 12M7.8 3.8l12.7 6.4"></path>
-      </svg>
-      StackOverflow
-    </a>
-    
-    <a href="https://news.ycombinator.com/user?id=bfung" target="_blank" rel="noopener" class="social-card">
-      <span style="font-weight: 800; font-family: monospace; font-size: 1.1rem; line-height: 1; border: 1.5px solid currentColor; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; border-radius: 2px;">Y</span>
-      Hacker News
-    </a>
-    
-    <a href="https://benson-guides.blogspot.com/" target="_blank" rel="noopener" class="social-card">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-      </svg>
-      Blog
-    </a>
-    
-    <a href="https://twitter.com/fungbenson" target="_blank" rel="noopener" class="social-card">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path>
-      </svg>
-      Twitter
-    </a>
-    
-  </div>
-</section>
-
-    </main>
-
-    <footer class="site-footer">
-      <div class="footer-container">
-        <p>&copy; 2026 Benson Fung. All rights reserved.</p>
-        <p class="footer-meta">Built with <a href="https://www.11ty.dev/" target="_blank" rel="noopener">Eleventy</a> &bull; Blazing fast, build-time static HTML.</p>
-      </div>
-    </footer>
-
-    <!-- Client-side JS -->
-    <script src="/assets/js/main.js?v=65a0747e" defer></script>
-  </body>
+</body>
 </html>

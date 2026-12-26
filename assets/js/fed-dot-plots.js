@@ -643,14 +643,14 @@
     }, 200);
   });
 
-  // Re-colour the plots when the site theme (or vibe) changes.
+  // Re-colour the plots when the color palette (or light/dark) changes.
   var themeTimer = null;
   var observer = new MutationObserver(function () {
     if (!data || !window.Plotly) return;
     clearTimeout(themeTimer);
     themeTimer = setTimeout(function () { render(); }, 150);
   });
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-vibe'] });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-palette'] });
 
   function waitForPlotly(tries, done) {
     if (window.Plotly) return done(true);
