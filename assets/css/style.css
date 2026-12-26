@@ -1142,7 +1142,17 @@
     letter-spacing: 0.3px;
   }
 
-  html[data-theme="dark"] .tech-pill {
+  /* Dark-background component tweaks (this rule and the .ft-* ones
+     below), scoped to the palettes that are actually dark: the fixed
+     dark palettes plus Classic Indigo's dark variant. data-theme alone
+     only names Classic Indigo's variant and is set from the OS/saved
+     scheme on every palette, so an unscoped [data-theme="dark"] rule
+     would wrongly fire on light palettes. Keep this list in step with
+     the color-scheme: dark blocks in palettes.css. */
+  html[data-palette="tech-modern"] .tech-pill,
+  html[data-palette="art-deco"] .tech-pill,
+  html[data-palette="experimental"] .tech-pill,
+  html[data-palette="classic-indigo"][data-theme="dark"] .tech-pill {
     background-color: oklch(from var(--color-accent) calc(l - 0.5) c h / 0.2);
   }
 
@@ -1200,7 +1210,10 @@
     background-color: oklch(from var(--color-accent) calc(l + 0.35) c h / 0.08);
   }
 
-  html[data-theme="dark"] .ft-reset:hover {
+  html[data-palette="tech-modern"] .ft-reset:hover,
+  html[data-palette="art-deco"] .ft-reset:hover,
+  html[data-palette="experimental"] .ft-reset:hover,
+  html[data-palette="classic-indigo"][data-theme="dark"] .ft-reset:hover {
     background-color: oklch(from var(--color-accent) calc(l - 0.45) c h / 0.15);
   }
 
@@ -1255,7 +1268,10 @@
     transition: fill 0.3s ease, stroke 0.3s ease;
   }
 
-  html[data-theme="dark"] .ft-card {
+  html[data-palette="tech-modern"] .ft-card,
+  html[data-palette="art-deco"] .ft-card,
+  html[data-palette="experimental"] .ft-card,
+  html[data-palette="classic-indigo"][data-theme="dark"] .ft-card {
     filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.45));
   }
 
@@ -1352,7 +1368,10 @@
     fill: oklch(from var(--color-accent) calc(l + 0.32) c h / 0.16);
   }
 
-  html[data-theme="dark"] .ft-pill rect {
+  html[data-palette="tech-modern"] .ft-pill rect,
+  html[data-palette="art-deco"] .ft-pill rect,
+  html[data-palette="experimental"] .ft-pill rect,
+  html[data-palette="classic-indigo"][data-theme="dark"] .ft-pill rect {
     fill: oklch(from var(--color-accent) calc(l - 0.45) c h / 0.28);
   }
 
@@ -1546,7 +1565,7 @@
 
   h1, h2, h3, h4, h5, h6 {
     color: #000000 !important;
-    page-break-after: avoid;
+    break-after: avoid;
   }
 
   h1 {
@@ -1612,7 +1631,7 @@
   }
 
   .timeline-item {
-    page-break-inside: avoid;
+    break-inside: avoid;
   }
 
   .timeline-item::before {
@@ -1667,7 +1686,7 @@
   /* Skills display for print */
   .skills-block {
     margin-bottom: 10pt !important;
-    page-break-inside: avoid;
+    break-inside: avoid;
   }
 
   .skills-category {

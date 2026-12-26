@@ -35,9 +35,16 @@ document.addEventListener("DOMContentLoaded", () => {
       if (isMenuOpen() && !e.target.closest(".site-nav")) setMenuOpen(false);
     });
 
-    // Reset when resizing up to the desktop layout
-    window.matchMedia("(min-width: 640px)").addEventListener("change", (e) => {
+    // Reset when resizing up to the desktop layout. Safari < 14 has
+    // only the deprecated addListener on MediaQueryList.
+    const desktopQuery = window.matchMedia("(min-width: 640px)");
+    const onDesktopChange = (e) => {
       if (e.matches) setMenuOpen(false);
-    });
+    };
+    if (desktopQuery.addEventListener) {
+      desktopQuery.addEventListener("change", onDesktopChange);
+    } else if (desktopQuery.addListener) {
+      desktopQuery.addListener(onDesktopChange);
+    }
   }
 });

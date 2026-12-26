@@ -15,8 +15,10 @@
 <meta name="twitter:title" content="Resume — Professional | VibeRedesign">
 <meta name="twitter:description" content="A conservative, professional reading of Benson Fung's resume.">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#05070a">
 <!-- Color palette: independent of layout; sets data-palette before paint. See src/assets/js/palette.js. -->
-<script src="/assets/js/palette.js?v=0b2c9b9e"></script>
+<script src="/assets/js/palette.js?v=e8307d55"></script>
 <style>
 /* ============ TOKENS ============ */
 :root{
@@ -52,6 +54,15 @@ body{
 ::selection{background:var(--oxblood);color:var(--palette-on-accent,#fff)}
 a{color:var(--oxblood)}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.25}
+
+/* skip link (visually hidden until focused, as in the other layouts) */
+.skip{
+  position:fixed;top:-60px;left:16px;z-index:999;
+  background:var(--oxblood);color:var(--palette-on-accent,#fff);
+  font-family:var(--sans);font-size:.85rem;font-weight:600;
+  padding:.7rem 1.1rem;text-decoration:none;transition:top .2s;
+}
+.skip:focus{top:12px}
 
 /* ============ DOCUMENT COLUMN ============ */
 .doc{
@@ -190,11 +201,12 @@ section.block{max-width:var(--measure);margin:0 auto;padding:3rem 0;scroll-margi
 }
 </style>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-<link rel="stylesheet" href="/assets/css/palettes.css?v=a6c72658">
+<link rel="stylesheet" href="/assets/css/palettes.css?v=30842d5e">
   <!-- Datadog RUM -->
-  <script src="/assets/js/rum-init.js?v=1.0.0" defer></script>
+  <script src="/assets/js/rum-init.js?v=cbc54720" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar" id="topbar">
   <div class="topbar-inner">
@@ -246,6 +258,7 @@ section.block{max-width:var(--measure);margin:0 auto;padding:3rem 0;scroll-margi
 </header>
 
 <div class="doc">
+<main id="main">
 
   <a class="back-link" href="/vibe-redesign/conservative/">&larr; Back to Conservative Home</a>
 
@@ -389,6 +402,8 @@ section.block{max-width:var(--measure);margin:0 auto;padding:3rem 0;scroll-margi
       <strong>B.S. in Computer Science</strong> &mdash; University of Illinois Urbana-Champaign <span style="color:var(--muted)">(Aug 1999 &ndash; May 2003)</span> &mdash; Software Engineering Certification Program
     </div>
   </section>
+
+  </main>
 
   <footer class="colophon">
     <hr class="double-rule">

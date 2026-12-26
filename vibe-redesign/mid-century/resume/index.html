@@ -15,8 +15,10 @@
 <meta name="twitter:title" content="Resume — Mid-Century Modern | VibeRedesign">
 <meta name="twitter:description" content="Atomic-age optimism applied to a resume.">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#05070a">
 <!-- Color palette: independent of layout; sets data-palette before paint. See src/assets/js/palette.js. -->
-<script src="/assets/js/palette.js?v=0b2c9b9e"></script>
+<script src="/assets/js/palette.js?v=e8307d55"></script>
 <style>
 /* ============ TOKENS ============ */
 :root{
@@ -51,6 +53,15 @@ body{
 ::selection{background:var(--persimmon);color:var(--palette-on-accent,#FBF8F1)}
 a{color:var(--teal)}
 h1,h2,h3{font-family:var(--display);line-height:1.08;font-weight:700;letter-spacing:-0.01em}
+
+/* skip link (visually hidden until focused, as in the other layouts) */
+.skip{
+  position:fixed;top:-60px;left:16px;z-index:999;
+  background:var(--persimmon);color:var(--palette-on-accent,#FBF8F1);
+  font-family:var(--display);font-size:.85rem;font-weight:700;
+  padding:.7rem 1.1rem;text-decoration:none;transition:top .2s;
+}
+.skip:focus{top:12px}
 
 /* ============ UTILITIES ============ */
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
@@ -196,11 +207,12 @@ section.block h2{font-size:clamp(1.75rem,4vw,2.6rem);margin-bottom:.4rem}
   .js .rhead h1 .word{transform:none}
 }
 </style>
-<link rel="stylesheet" href="/assets/css/palettes.css?v=a6c72658">
+<link rel="stylesheet" href="/assets/css/palettes.css?v=30842d5e">
   <!-- Datadog RUM -->
-  <script src="/assets/js/rum-init.js?v=1.0.0" defer></script>
+  <script src="/assets/js/rum-init.js?v=cbc54720" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div id="progress" aria-hidden="true"></div>
 
 <nav class="site-nav" aria-label="Page">
@@ -249,11 +261,13 @@ section.block h2{font-size:clamp(1.75rem,4vw,2.6rem);margin-bottom:.4rem}
   </div>
 </nav>
 
+<main id="main">
+
 <header class="rhead">
   <div class="wrap">
     <p class="backline"><a href="/vibe-redesign/mid-century/">&larr; Back to Mid-Century Home</a></p>
     <p class="eyebrow"><span class="tick"></span>Resume &mdash; The Spec Sheet</p>
-    <h1 id="hero-name" aria-label="Benson Fung">Benson Fung</h1>
+    <h1 id="hero-name">Benson Fung</h1>
     <p class="role">Software Systems &amp; People Team Builder</p>
     <p class="summary">A product focused, generalist software systems and engineering leader. Interested in technology that improves lives through transparency, efficiency, and simplification.</p>
     <div class="pill-row">
@@ -434,6 +448,8 @@ section.block h2{font-size:clamp(1.75rem,4vw,2.6rem);margin-bottom:.4rem}
     </div>
   </div>
 </section>
+
+</main>
 
 <div class="wrap">
   <div class="colophon">

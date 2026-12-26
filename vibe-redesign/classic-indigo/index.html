@@ -12,9 +12,12 @@
     <title>Benson Fung — Classic Indigo layout | VibeRedesign</title>
     <meta name="description" content="The former default home page, preserved as the Classic Indigo layout — deep indigo accents, glass cards, and a light/dark variant. The header picker swaps the color palette without changing the layout.">
     <link rel="canonical" href="https://bfung.github.io/vibe-redesign/classic-indigo/">
+
     
     <!-- Favicon -->
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#05070a">
     
     <!-- Open Graph -->
     <meta property="og:type" content="website">
@@ -22,13 +25,13 @@
     <meta property="og:title" content="Benson Fung — Classic Indigo layout | VibeRedesign">
     <meta property="og:description" content="The former default home page, preserved as the Classic Indigo layout — deep indigo accents, glass cards, and a light/dark variant. The header picker swaps the color palette without changing the layout.">
     <meta property="og:url" content="https://bfung.github.io/vibe-redesign/classic-indigo/">
-    <meta property="og:image" content="https://www.gravatar.com/avatar/f4057026c971b50fb44fb0b190adccef?s=400">
+    <meta property="og:image" content="https://bfung.github.io/assets/img/avatar.jpg">
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Benson Fung — Classic Indigo layout | VibeRedesign">
     <meta name="twitter:description" content="The former default home page, preserved as the Classic Indigo layout — deep indigo accents, glass cards, and a light/dark variant. The header picker swaps the color palette without changing the layout.">
-    <meta name="twitter:image" content="https://www.gravatar.com/avatar/f4057026c971b50fb44fb0b190adccef?s=400">
+    <meta name="twitter:image" content="https://bfung.github.io/assets/img/avatar.jpg">
     
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -37,7 +40,7 @@
       "@type": "Person",
       "name": "Benson Fung",
       "url": "https://bfung.github.io/",
-      "image": "https://www.gravatar.com/avatar/f4057026c971b50fb44fb0b190adccef?s=400",
+      "image": "https://bfung.github.io/assets/img/avatar.jpg",
       "jobTitle": "Software Systems & People Team Builder",
       "address": {
         "@type": "PostalAddress",
@@ -66,20 +69,22 @@
          Classic Indigo light/dark variants) before the first paint.
          Layout is chosen by URL; palette is colors only and is
          remembered across pages. See src/assets/js/palette.js. -->
-    <script src="/assets/js/palette.js?v=0b2c9b9e"></script>
+    <script src="/assets/js/palette.js?v=e8307d55"></script>
 
-    <!-- Premium Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Self-hosted variable fonts (Inter + Outfit); see
+         src/assets/css/fonts.css. Preload the latin faces used by
+         nearly all text; latin-ext loads on demand via unicode-range. -->
+    <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/fonts.css?v=39a61e78">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="/assets/css/style.css?v=e757f0f2">
+    <link rel="stylesheet" href="/assets/css/style.css?v=7fa60aa4">
 
     <!-- Palette tokens: unlayered and after style.css, so the active
          color palette overrides style.css's layered color tokens.
          Colors only; this layout keeps its own type and shape. -->
-    <link rel="stylesheet" href="/assets/css/palettes.css?v=a6c72658">
+    <link rel="stylesheet" href="/assets/css/palettes.css?v=30842d5e">
 
     <!-- Datadog RUM: page views, resources, and user interactions -->
     <script src="/assets/js/rum-init.js?v=cbc54720" defer></script>
@@ -149,7 +154,7 @@
       
 <section class="hero-section">
   <div class="avatar-container">
-    <img src="https://www.gravatar.com/avatar/f4057026c971b50fb44fb0b190adccef?s=192" alt="Benson Fung Profile Picture" class="avatar" width="96" height="96" loading="eager">
+    <img src="/assets/img/avatar.jpg?v=0de29ef0" alt="Benson Fung Profile Picture" class="avatar" width="96" height="96" loading="eager">
   </div>
   <h1>Benson Fung</h1>
   <p class="hero-tagline">
@@ -178,7 +183,7 @@
     
       <article class="project-card" data-tags="web app,data viz,data" data-date="2026-11" data-title="fed dot plots in 3d">
   <h3 class="project-title">Fed Dot Plots in 3D</h3>
-  <div class="project-tags" aria-label="Tags">
+  <div class="project-tags" role="group" aria-label="Tags">
     <span class="tag-pill">web app</span><span class="tag-pill">data viz</span><span class="tag-pill">data</span>
   </div>
   <p class="project-desc">Every FOMC dot plot since 2012 as an interactive 3D scatter — 60 SEP vintages, 4,715 dots — with the median path through the cloud and the longer-run neutral rate in its own panel.</p>
@@ -196,7 +201,7 @@
     
       <article class="project-card" data-tags="web app,data viz,data" data-date="2026-11" data-title="cve records by quarter">
   <h3 class="project-title">CVE Records by Quarter</h3>
-  <div class="project-tags" aria-label="Tags">
+  <div class="project-tags" role="group" aria-label="Tags">
     <span class="tag-pill">web app</span><span class="tag-pill">data viz</span><span class="tag-pill">data</span>
   </div>
   <p class="project-desc">Published CVE Records by quarter, 1999 to present, from CVE.org — a bar chart you can collapse into annual totals, with the full quarterly table underneath.</p>
@@ -214,7 +219,7 @@
     
       <article class="project-card" data-tags="web app,data viz" data-date="2026-10" data-title="familytreeme">
   <h3 class="project-title">FamilyTreeMe</h3>
-  <div class="project-tags" aria-label="Tags">
+  <div class="project-tags" role="group" aria-label="Tags">
     <span class="tag-pill">web app</span><span class="tag-pill">data viz</span>
   </div>
   <p class="project-desc">An explorable family tree — three generations, one family at a time. Relatives appear by kinship titles only, with pan/zoom and light/dark themes.</p>
@@ -232,7 +237,7 @@
     
       <article class="project-card" data-tags="design" data-date="2026-10" data-title="viberedesign">
   <h3 class="project-title">VibeRedesign</h3>
-  <div class="project-tags" aria-label="Tags">
+  <div class="project-tags" role="group" aria-label="Tags">
     <span class="tag-pill">design</span>
   </div>
   <p class="project-desc">Nine layout variants of my home and resume pages — from letterpress serif to neubrutalism — with layout and color palette as independent axes: a palette picker in every header recolors any layout, and no third-party requests were added.</p>
@@ -250,7 +255,7 @@
     
       <article class="project-card" data-tags="web app" data-date="2026-09" data-title="luggage pack">
   <h3 class="project-title">Luggage Pack</h3>
-  <div class="project-tags" aria-label="Tags">
+  <div class="project-tags" role="group" aria-label="Tags">
     <span class="tag-pill">web app</span>
   </div>
   <p class="project-desc">A web app that arranges packing cubes inside a suitcase, shows unused space, and suggests cube sizes that fit the remaining gaps.</p>
@@ -272,7 +277,7 @@
     
       <article class="project-card" data-tags="tool" data-date="2017-01" data-title="umatrix rule generalizer">
   <h3 class="project-title">uMatrix Rule Generalizer</h3>
-  <div class="project-tags" aria-label="Tags">
+  <div class="project-tags" role="group" aria-label="Tags">
     <span class="tag-pill">tool</span>
   </div>
   <p class="project-desc">A developer tool to easily generalize rules for the uMatrix browser extension, helping filter host lists and domains.</p>
@@ -305,7 +310,7 @@
       <article class="guide-card">
   <h3 class="guide-title"><a href="/guides/personal-website-muse-github-pages/">Publish and maintain a personal website using Muse from Meta and GitHub Pages for free</a></h3>
   <p class="guide-date">2026-10-26</p>
-  <div class="project-tags" aria-label="Tags">
+  <div class="project-tags" role="group" aria-label="Tags">
     <span class="tag-pill">ai</span><span class="tag-pill">github</span>
   </div>
   <p class="project-desc">There&#39;s a lot of AI talk, but not many examples. I was vacationing without a laptop and updated my website more in 4 days than in the last 4 years — using only my phone.</p>
@@ -321,7 +326,7 @@
 </section>
 
 <section class="social-section" style="margin-top: var(--space-xxl);">
-  <h2>Connect & Links</h2>
+  <h2>Connect &amp; Links</h2>
   <p style="color: var(--color-text-muted); font-size: 0.95rem;">You can find me across these developer and community platforms:</p>
   <div class="social-grid">
     
@@ -374,6 +379,6 @@
     </footer>
 
     <!-- Client-side JS -->
-    <script src="/assets/js/main.js?v=111af12a" defer></script>
+    <script src="/assets/js/main.js?v=cc29e478" defer></script>
   </body>
 </html>

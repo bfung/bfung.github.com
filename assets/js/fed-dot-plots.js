@@ -29,6 +29,8 @@
   function needsLock() { return isNarrow() && window.matchMedia('(pointer: coarse)').matches; }
 
   var DAY = 24 * 60 * 60 * 1000;
+  // Day zero for the x axis: the first vintage in the data. The static
+  // value is only a pre-fetch fallback; deriveBounds() re-anchors it.
   var EPOCH = Date.UTC(2012, 0, 25); // first vintage, Jan 25 2012
   // The viewer's current year, so the highlight follows the calendar
   // rather than a hard-coded year that goes stale.
@@ -37,13 +39,26 @@
   var data = null;
   var plotted3d = false;
   var plottedLr = false;
+  var clickBound3d = false;
+  var clickBoundLr = false;
 
-  var vintageMin = '2012-01-25';
-  var vintageMax = '2026-12-09';
-  var yearMin = 2012;
-  var yearMax = 2029;
+  // Data bounds, derived from the JSON on load (deriveBounds). The
+  // literals are the static fallback matching the template's input
+  // defaults, used only until the fetch resolves — a new SEP vintage
+  // widens them with no code or template edit.
+  var bounds = {
+    vintageMin: '2012-01-25',
+    vintageMax: '2026-12-09',
+    yearMin: 2012,
+    yearMax: 2029
+  };
+  var vintageMin = bounds.vintageMin;
+  var vintageMax = bounds.vintageMax;
+  var yearMin = bounds.yearMin;
+  var yearMax = bounds.yearMax;
   var showMedian = true;
   var showLr = true;
+  var controlsTouched = false;
 
   function parseDate(s) {
     var p = s.split('-');
@@ -57,12 +72,69 @@
   }
 
   function fmtRate(r) {
+    if (r === null || r === undefined || isNaN(r)) return '—';
     // Rates sit on the 1/8-point grid; trim trailing zeros, keep the sign.
     var s = (Math.round(r * 1000) / 1000).toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
     return s + '%';
   }
 
+  // Darkness comes from the active palette, not data-theme: only
+  // Classic Indigo has light/dark variants, and the default Tech
+  // Modern palette is dark whatever the OS (and data-theme) says, so
+  // keying off data-theme put light-mode plot text on the dark card
+  // for light-OS visitors (and the inverse for Swiss + dark OS).
+  // Resolve --palette-bg through a probe element — a custom property's
+  // computed value is the raw token stream, but background-color
+  // serializes it (hex and oklch palettes alike) — then judge its
+  // lightness. Falls back to data-theme, then the OS preference, when
+  // the token is missing or unparseable.
+  var darkCache = { key: null, dark: null };
+  function paletteIsDark() {
+    var key = document.documentElement.getAttribute('data-palette') + '|' +
+      document.documentElement.getAttribute('data-theme');
+    if (darkCache.key === key) return darkCache.dark;
+    var dark = null;
+    try {
+      var probe = document.createElement('span');
+      probe.style.display = 'none';
+      probe.style.backgroundColor = 'var(--palette-bg)';
+      document.documentElement.appendChild(probe);
+      var bg = window.getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      dark = colorIsDark(bg);
+    } catch (e) { /* dark stays null: caller falls back to data-theme */ }
+    darkCache = { key: key, dark: dark };
+    return dark;
+  }
+
+  function colorIsDark(bg) {
+    if (!bg) return null;
+    var nums = bg.match(/-?\d*\.?\d+(?:e-?\d+)?%?/g);
+    if (!nums || nums.length < 3) return null;
+    var vals = nums.map(function (n) {
+      return n.charAt(n.length - 1) === '%' ? parseFloat(n) / 100 : parseFloat(n);
+    });
+    // A fully transparent background means the token did not resolve.
+    if (vals.length > 3 && vals[3] === 0) return null;
+    if (/^(oklch|lab)\(/.test(bg)) {
+      // Lightness is the first component (0–1, or % already scaled).
+      return vals[0] < 0.55;
+    }
+    if (/^hsl/.test(bg)) return vals[2] < 0.55;
+    if (/^rgb/.test(bg)) {
+      // Relative luminance (WCAG), channels 0–255 or scaled %.
+      var lin = vals.slice(0, 3).map(function (c, i) {
+        if (nums[i].charAt(nums[i].length - 1) !== '%') c = c / 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2] < 0.18;
+    }
+    return null;
+  }
+
   function isDark() {
+    var fromPalette = paletteIsDark();
+    if (fromPalette !== null) return fromPalette;
     var t = document.documentElement.getAttribute('data-theme');
     if (t) return t === 'dark';
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -90,6 +162,49 @@
     return vintage >= vintageMin && vintage <= vintageMax;
   }
 
+  function deriveBounds() {
+    // Vintage span from the vintages list, target-year span from the
+    // dot/median rows — so the filters, ticks and axis follow the
+    // data when a new SEP lands, with no hard-coded end year.
+    if (data.vintages && data.vintages.length) {
+      var vintages = data.vintages.map(function (v) { return v.vintage; }).sort();
+      bounds.vintageMin = vintages[0];
+      bounds.vintageMax = vintages[vintages.length - 1];
+      EPOCH = parseDate(bounds.vintageMin);
+    }
+    var years = [];
+    (data.dots || []).concat(data.medians || []).forEach(function (d) {
+      if (typeof d.target_year === 'number') years.push(d.target_year);
+    });
+    if (years.length) {
+      bounds.yearMin = Math.min.apply(null, years);
+      bounds.yearMax = Math.max.apply(null, years);
+    }
+  }
+
+  function firstVintageYear() { return +bounds.vintageMin.slice(0, 4); }
+  function lastVintageYear() { return +bounds.vintageMax.slice(0, 4); }
+
+  // Every-4-years tick years across the vintage span, always ending
+  // on the latest vintage year (2012, 2016, …, 2024, 2026 today).
+  function sparseVintageYears() {
+    var years = [];
+    for (var y = firstVintageYear(); y < lastVintageYear(); y += 4) years.push(y);
+    if (years[years.length - 1] !== lastVintageYear()) years.push(lastVintageYear());
+    return years;
+  }
+
+  function vintageYearTicks(years) {
+    // The first tick sits on the first vintage itself — Jan 1 of that
+    // year would fall before day zero, off the colour scale.
+    return {
+      vals: years.map(function (y) {
+        return y === firstVintageYear() ? 0 : (Date.UTC(y, 0, 1) - EPOCH) / DAY;
+      }),
+      text: years.map(String)
+    };
+  }
+
   function filteredDots() {
     return data.dots.filter(function (d) {
       return inVintageRange(d.vintage) && d.target_year >= yearMin && d.target_year <= yearMax;
@@ -97,9 +212,9 @@
   }
 
   function yearlyTicks() {
-    // x tick at Jan 1 of each year, labelled by year.
+    // x tick at Jan 1 of each vintage year, labelled by year.
     var vals = [], text = [];
-    for (var y = 2012; y <= 2026; y++) {
+    for (var y = firstVintageYear(); y <= lastVintageYear(); y++) {
       vals.push((Date.UTC(y, 0, 1) - EPOCH) / DAY);
       text.push(String(y));
     }
@@ -107,15 +222,8 @@
   }
 
   function colorbarTicks() {
-    // Colourbar ticks as years, not raw day counts. The 2012 tick sits on
-    // the first vintage (Jan 25, 2012) — Jan 1 would fall off the scale.
-    var years = [2012, 2016, 2020, 2024, 2026];
-    return {
-      vals: years.map(function (y) {
-        return y === 2012 ? 0 : (Date.UTC(y, 0, 1) - EPOCH) / DAY;
-      }),
-      text: years.map(String)
-    };
+    // Colourbar ticks as years, not raw day counts.
+    return vintageYearTicks(sparseVintageYears());
   }
 
   function buildDotsTrace(rows, medians) {
@@ -180,7 +288,7 @@
     };
   }
 
-  function buildMedianTraces(medians) {
+  function buildMedianTraces() {
     // One line per target year across vintages: a single trace sorted by
     // (vintage, year) would zig-zag through the cloud. All lines share one
     // legend entry via legendgroup.
@@ -226,23 +334,19 @@
   function narrowTicks() {
     // x ticks every 4 years on narrow screens; the yearly ticks crowd
     // and clip at 356px wide.
-    var years = [2012, 2016, 2020, 2024, 2026];
-    return {
-      vals: years.map(function (y) {
-        return y === 2012 ? 0 : (Date.UTC(y, 0, 1) - EPOCH) / DAY;
-      }),
-      text: years.map(String)
-    };
+    return vintageYearTicks(sparseVintageYears());
   }
 
   function yTicks() {
-    // Target-year ticks, with the current year always present and
-    // starred so it is easy to find — even on narrow screens, where the
-    // every-4-years ticks would otherwise skip it.
+    // Target-year ticks across the data's target-year span, with the
+    // current year always present and starred so it is easy to find —
+    // even on narrow screens, where the every-4-years ticks would
+    // otherwise skip it.
     var years = [];
     var step = isNarrow() ? 4 : 2;
-    for (var y = 2012; y <= 2028; y += step) years.push(y);
-    if (CURRENT_YEAR >= 2012 && CURRENT_YEAR <= 2029 && years.indexOf(CURRENT_YEAR) === -1) {
+    for (var y = bounds.yearMin; y <= bounds.yearMax; y += step) years.push(y);
+    if (CURRENT_YEAR >= bounds.yearMin && CURRENT_YEAR <= bounds.yearMax &&
+        years.indexOf(CURRENT_YEAR) === -1) {
       years.push(CURRENT_YEAR);
     }
     years.sort(function (a, b) { return a - b; });
@@ -261,9 +365,8 @@
     // vertical at a constant y. Appended last in render3d so the dots
     // stay curve 0 for tap-to-inspect; it carries no customdata, so
     // clicks on it are ignored.
-    if (CURRENT_YEAR < 2012 || CURRENT_YEAR > 2029 || !data.vintages.length) return null;
-    var lastVintage = data.vintages[data.vintages.length - 1].vintage;
-    var maxDays = (parseDate(lastVintage) - EPOCH) / DAY;
+    if (CURRENT_YEAR < bounds.yearMin || CURRENT_YEAR > bounds.yearMax) return null;
+    var maxDays = (parseDate(bounds.vintageMax) - EPOCH) / DAY;
     return {
       type: 'mesh3d',
       x: [0, maxDays, maxDays, 0],
@@ -303,7 +406,7 @@
         },
         yaxis: {
           title: 'Target year',
-          range: [2011.5, 2029.5],
+          range: [bounds.yearMin - 0.5, bounds.yearMax + 0.5],
           tickvals: yticks.vals, ticktext: yticks.text,
           gridcolor: t.grid, zerolinecolor: t.grid,
           tickfont: { size: narrow ? 12 : 11 }, titlefont: { size: narrow ? 13 : 12 }
@@ -327,7 +430,7 @@
     var medians = medianLookup();
     var rows = filteredDots();
     var traces = [buildDotsTrace(rows, medians)];
-    if (showMedian) traces = traces.concat(buildMedianTraces(medians));
+    if (showMedian) traces = traces.concat(buildMedianTraces());
     var plane = buildCurrentYearPlane(t);
     if (plane) traces.push(plane);
     var p = plotted3d
@@ -347,6 +450,12 @@
   function renderLr() {
     if (!showLr) {
       lrSection.style.display = 'none';
+      // purge() strips the plotly_click listener Plotly attached, so
+      // forget the plotted/bound state too — otherwise re-showing the
+      // panel takes the react() path on a purged div and the click
+      // handler is never rebound.
+      plottedLr = false;
+      clickBoundLr = false;
       return window.Plotly ? window.Plotly.purge(lrEl) : null;
     }
     lrSection.style.display = '';
@@ -455,44 +564,54 @@
   // Tap-to-inspect: hover does not exist on a phone, so a tap on a dot
   // (or a median point) writes its detail into the box below the chart
   // instead. plotly_click fires for gl3d scenes on touch in Plotly 2.25+.
-  var clickBound = false;
   function setDetail(html) { detailEl.innerHTML = '<p>' + html + '</p>'; }
   function setLrDetail(html) { lrDetailEl.innerHTML = '<p>' + html + '</p>'; }
+  // Bound per panel: Plotly.purge() on the Longer-run panel removes
+  // its listener, so that flag resets on purge (renderLr) and the
+  // handler rebinds after the next newPlot. The .on method itself
+  // only exists once Plotly has plotted into the div.
   function bindClicks() {
-    if (clickBound || !window.Plotly) return;
-    clickBound = true;
-    plotEl.on('plotly_click', function (ev) {
-      var pt = ev.points && ev.points[0];
-      if (!pt || !pt.customdata) return;
-      var cd = pt.customdata;
-      if (pt.curveNumber === 0) {
-        setDetail('<strong>SEP vintage ' + fmtDate(parseDate(cd[0])) +
-          ' · target year ' + cd[1] + '</strong><br>Rate: ' + fmtRate(cd[2]) +
-          ' · ' + cd[3] + (cd[3] === 1 ? ' participant' : ' participants') +
-          ' at this rate<br>Median: ' + fmtRate(cd[4]) +
-          (cd[5] === 'derived' ? ' (derived from dots — not a published Fed value)' : ' (published in Table 1)'));
-      } else {
-        setDetail('<strong>Median path · SEP vintage ' + fmtDate(parseDate(cd[0])) +
-          ' · target year ' + cd[1] + '</strong><br>Median: ' + fmtRate(cd[2]) +
-          (cd[3] === 'derived' ? ' — derived from dots, not a published Fed value' : ' — as published in Table 1'));
-      }
-    });
-    lrEl.on('plotly_click', function (ev) {
-      var pt = ev.points && ev.points[0];
-      if (!pt || !pt.customdata) return;
-      var cd = pt.customdata;
-      if (pt.curveNumber === 0) {
-        setLrDetail('<strong>SEP vintage ' + fmtDate(parseDate(cd[0])) +
-          '</strong><br>Longer-run rate: ' + fmtRate(cd[1]) +
-          ' · ' + cd[2] + (cd[2] === 1 ? ' participant' : ' participants') +
-          ' at this rate<br>Longer-run median: ' + fmtRate(cd[3]) +
-          (cd[4] === 'derived' ? ' (derived from dots)' : ' (published in Table 1)'));
-      } else {
-        setLrDetail('<strong>Longer-run median · SEP vintage ' + fmtDate(parseDate(cd[0])) +
-          '</strong><br>Median: ' + fmtRate(cd[1]) +
-          (cd[2] === 'derived' ? ' — derived from dots, not a published Fed value' : ' — as published in Table 1'));
-      }
-    });
+    if (!window.Plotly) return;
+    if (!clickBound3d && typeof plotEl.on === 'function') {
+      clickBound3d = true;
+      plotEl.on('plotly_click', function (ev) {
+        var pt = ev.points && ev.points[0];
+        if (!pt || !pt.customdata) return;
+        var cd = pt.customdata;
+        if (pt.curveNumber === 0) {
+          setDetail('<strong>SEP vintage ' + fmtDate(parseDate(cd[0])) +
+            ' · target year ' + cd[1] + '</strong><br>Rate: ' + fmtRate(cd[2]) +
+            ' · ' + cd[3] + (cd[3] === 1 ? ' participant' : ' participants') +
+            ' at this rate<br>Median: ' + fmtRate(cd[4]) +
+            (cd[4] === null || cd[4] === undefined ? '' :
+              cd[5] === 'derived' ? ' (derived from dots — not a published Fed value)' : ' (published in Table 1)'));
+        } else {
+          setDetail('<strong>Median path · SEP vintage ' + fmtDate(parseDate(cd[0])) +
+            ' · target year ' + cd[1] + '</strong><br>Median: ' + fmtRate(cd[2]) +
+            (cd[3] === 'derived' ? ' — derived from dots, not a published Fed value' : ' — as published in Table 1'));
+        }
+      });
+    }
+    if (!clickBoundLr && typeof lrEl.on === 'function') {
+      clickBoundLr = true;
+      lrEl.on('plotly_click', function (ev) {
+        var pt = ev.points && ev.points[0];
+        if (!pt || !pt.customdata) return;
+        var cd = pt.customdata;
+        if (pt.curveNumber === 0) {
+          setLrDetail('<strong>SEP vintage ' + fmtDate(parseDate(cd[0])) +
+            '</strong><br>Longer-run rate: ' + fmtRate(cd[1]) +
+            ' · ' + cd[2] + (cd[2] === 1 ? ' participant' : ' participants') +
+            ' at this rate<br>Longer-run median: ' + fmtRate(cd[3]) +
+            (cd[3] === null || cd[3] === undefined ? '' :
+              cd[4] === 'derived' ? ' (derived from dots)' : ' (published in Table 1)'));
+        } else {
+          setLrDetail('<strong>Longer-run median · SEP vintage ' + fmtDate(parseDate(cd[0])) +
+            '</strong><br>Median: ' + fmtRate(cd[1]) +
+            (cd[2] === 'derived' ? ' — derived from dots, not a published Fed value' : ' — as published in Table 1'));
+        }
+      });
+    }
   }
 
   // Tap-to-interact lock: on coarse-pointer phones the chart starts
@@ -551,8 +670,29 @@
     el.innerHTML = 'Updated ' + updated + ' · <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Next SEP ' + next + '</a>';
   }
 
+  function renderColorbarLegend() {
+    // The narrow-screen HTML colourbar legend mirrors colorbarTicks();
+    // rebuild its labels/positions from the derived vintage span so
+    // they cannot go stale (the template spans are the no-JS fallback).
+    var el = document.getElementById('fdp-colorbar-ticks');
+    if (!el) return;
+    var maxDays = (parseDate(bounds.vintageMax) - EPOCH) / DAY;
+    if (!maxDays) return;
+    el.innerHTML = '';
+    sparseVintageYears().forEach(function (y, i) {
+      var days = y === firstVintageYear() ? 0 : (Date.UTC(y, 0, 1) - EPOCH) / DAY;
+      var span = document.createElement('span');
+      span.style.left = Math.min(100, Math.max(0, days / maxDays * 100)) + '%';
+      if (i === 0) span.style.transform = 'translateX(0)';
+      span.textContent = String(y);
+      el.appendChild(span);
+    });
+  }
+
   function renderTable() {
-    var latest = data.vintages[data.vintages.length - 1].vintage;
+    var latest = bounds.vintageMax;
+    var heading = document.getElementById('fdp-table-heading');
+    if (heading) heading.textContent = 'Latest SEP — ' + fmtDate(parseDate(latest)) + ': medians';
     var rows = data.medians.filter(function (m) { return m.vintage === latest; })
       .slice().sort(function (a, b) { return a.target_year - b.target_year; });
     var lr = data.longer_run.medians.filter(function (m) { return m.vintage === latest; })[0];
@@ -593,14 +733,39 @@
   var lrToggle = document.getElementById('fdp-show-lr');
   var resetBtn = document.getElementById('fdp-reset');
 
+  function applyBoundsToControls() {
+    // Widen the inputs to the derived bounds (the template attributes
+    // are only the static/no-JS fallback). Unless the visitor already
+    // touched the controls before the fetch resolved, the selection
+    // follows the full data span; a touched selection is just clamped.
+    vMinInput.min = bounds.vintageMin; vMinInput.max = bounds.vintageMax;
+    vMaxInput.min = bounds.vintageMin; vMaxInput.max = bounds.vintageMax;
+    yMinInput.min = bounds.yearMin; yMinInput.max = bounds.yearMax;
+    yMaxInput.min = bounds.yearMin; yMaxInput.max = bounds.yearMax;
+    if (!controlsTouched) {
+      vintageMin = bounds.vintageMin; vintageMax = bounds.vintageMax;
+      yearMin = bounds.yearMin; yearMax = bounds.yearMax;
+    } else {
+      if (vintageMin < bounds.vintageMin) vintageMin = bounds.vintageMin;
+      if (vintageMax > bounds.vintageMax) vintageMax = bounds.vintageMax;
+      yearMin = Math.max(bounds.yearMin, Math.min(bounds.yearMax, yearMin));
+      yearMax = Math.max(bounds.yearMin, Math.min(bounds.yearMax, yearMax));
+    }
+    vMinInput.value = vintageMin; vMaxInput.value = vintageMax;
+    yMinInput.value = yearMin; yMaxInput.value = yearMax;
+  }
+
   function readControls() {
+    controlsTouched = true;
     if (vMinInput.value) vintageMin = vMinInput.value;
     if (vMaxInput.value) vintageMax = vMaxInput.value;
+    if (vintageMin < bounds.vintageMin) vintageMin = bounds.vintageMin;
+    if (vintageMax > bounds.vintageMax) vintageMax = bounds.vintageMax;
     if (vintageMin > vintageMax) { var t = vintageMin; vintageMin = vintageMax; vintageMax = t; }
     var a = parseInt(yMinInput.value, 10);
     var b = parseInt(yMaxInput.value, 10);
-    if (!isNaN(a)) yearMin = Math.max(2012, Math.min(2029, a));
-    if (!isNaN(b)) yearMax = Math.max(2012, Math.min(2029, b));
+    if (!isNaN(a)) yearMin = Math.max(bounds.yearMin, Math.min(bounds.yearMax, a));
+    if (!isNaN(b)) yearMax = Math.max(bounds.yearMin, Math.min(bounds.yearMax, b));
     if (yearMin > yearMax) { var u = yearMin; yearMin = yearMax; yearMax = u; }
     showMedian = medianToggle.checked;
     showLr = lrToggle.checked;
@@ -612,11 +777,12 @@
   medianToggle.addEventListener('change', readControls);
   lrToggle.addEventListener('change', readControls);
   resetBtn.addEventListener('click', function () {
-    vintageMin = '2012-01-25'; vintageMax = '2026-12-09';
-    yearMin = 2012; yearMax = 2029;
+    controlsTouched = true;
+    vintageMin = bounds.vintageMin; vintageMax = bounds.vintageMax;
+    yearMin = bounds.yearMin; yearMax = bounds.yearMax;
     showMedian = true; showLr = true;
     vMinInput.value = vintageMin; vMaxInput.value = vintageMax;
-    yMinInput.value = 2012; yMaxInput.value = 2029;
+    yMinInput.value = yearMin; yMaxInput.value = yearMax;
     medianToggle.checked = true; lrToggle.checked = true;
     render();
   });
@@ -644,12 +810,17 @@
   });
 
   // Re-colour the plots when the color palette (or light/dark) changes.
+  // palette.js fires bfung:palette-change after setting data-palette;
+  // the Classic Indigo light/dark variant only flips data-theme (no
+  // event), so watch both — the debounce coalesces the double signal.
   var themeTimer = null;
-  var observer = new MutationObserver(function () {
+  function scheduleThemeRender() {
     if (!data || !window.Plotly) return;
     clearTimeout(themeTimer);
     themeTimer = setTimeout(function () { render(); }, 150);
-  });
+  }
+  window.addEventListener('bfung:palette-change', scheduleThemeRender);
+  var observer = new MutationObserver(scheduleThemeRender);
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-palette'] });
 
   function waitForPlotly(tries, done) {
@@ -663,11 +834,14 @@
     return r.json();
   }).then(function (json) {
     data = json;
+    deriveBounds();
+    applyBoundsToControls();
     renderFreshness();
+    renderColorbarLegend();
     renderTable();
     waitForPlotly(25, function (ok) {
       if (!ok) {
-        fail('Plotly.js did not load (jsDelivr CDN). The chart needs it; the table above and the JSON download still work.');
+        fail('Plotly.js did not load. The chart needs it; the table above and the JSON download still work.');
         return;
       }
       render();

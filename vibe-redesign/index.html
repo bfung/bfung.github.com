@@ -12,9 +12,12 @@
     <title>VibeRedesign | Benson Fung</title>
     <meta name="description" content="One site, nine layouts — the same Home and Resume content in nine radically different layouts, each recolorable with an independent color-palette picker.">
     <link rel="canonical" href="https://bfung.github.io/vibe-redesign/">
+
     
     <!-- Favicon -->
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#05070a">
     
     <!-- Open Graph -->
     <meta property="og:type" content="website">
@@ -22,13 +25,13 @@
     <meta property="og:title" content="VibeRedesign | Benson Fung">
     <meta property="og:description" content="One site, nine layouts — the same Home and Resume content in nine radically different layouts, each recolorable with an independent color-palette picker.">
     <meta property="og:url" content="https://bfung.github.io/vibe-redesign/">
-    <meta property="og:image" content="https://www.gravatar.com/avatar/f4057026c971b50fb44fb0b190adccef?s=400">
+    <meta property="og:image" content="https://bfung.github.io/assets/img/avatar.jpg">
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="VibeRedesign | Benson Fung">
     <meta name="twitter:description" content="One site, nine layouts — the same Home and Resume content in nine radically different layouts, each recolorable with an independent color-palette picker.">
-    <meta name="twitter:image" content="https://www.gravatar.com/avatar/f4057026c971b50fb44fb0b190adccef?s=400">
+    <meta name="twitter:image" content="https://bfung.github.io/assets/img/avatar.jpg">
     
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -37,7 +40,7 @@
       "@type": "Person",
       "name": "Benson Fung",
       "url": "https://bfung.github.io/",
-      "image": "https://www.gravatar.com/avatar/f4057026c971b50fb44fb0b190adccef?s=400",
+      "image": "https://bfung.github.io/assets/img/avatar.jpg",
       "jobTitle": "Software Systems & People Team Builder",
       "address": {
         "@type": "PostalAddress",
@@ -66,20 +69,22 @@
          Classic Indigo light/dark variants) before the first paint.
          Layout is chosen by URL; palette is colors only and is
          remembered across pages. See src/assets/js/palette.js. -->
-    <script src="/assets/js/palette.js?v=0b2c9b9e"></script>
+    <script src="/assets/js/palette.js?v=e8307d55"></script>
 
-    <!-- Premium Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Self-hosted variable fonts (Inter + Outfit); see
+         src/assets/css/fonts.css. Preload the latin faces used by
+         nearly all text; latin-ext loads on demand via unicode-range. -->
+    <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/fonts.css?v=39a61e78">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="/assets/css/style.css?v=e757f0f2">
+    <link rel="stylesheet" href="/assets/css/style.css?v=7fa60aa4">
 
     <!-- Palette tokens: unlayered and after style.css, so the active
          color palette overrides style.css's layered color tokens.
          Colors only; this layout keeps its own type and shape. -->
-    <link rel="stylesheet" href="/assets/css/palettes.css?v=a6c72658">
+    <link rel="stylesheet" href="/assets/css/palettes.css?v=30842d5e">
 
     <!-- Datadog RUM: page views, resources, and user interactions -->
     <script src="/assets/js/rum-init.js?v=cbc54720" defer></script>
@@ -410,6 +415,6 @@
     </footer>
 
     <!-- Client-side JS -->
-    <script src="/assets/js/main.js?v=111af12a" defer></script>
+    <script src="/assets/js/main.js?v=cc29e478" defer></script>
   </body>
 </html>
