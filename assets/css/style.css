@@ -1545,8 +1545,8 @@
     }
   }
 
-  /* --- AI Financing Map: D3 graph + spreadsheet-style controls --- */
-  .afm-controls {
+  /* --- Data projects: shared controls, graph frame, detail, tables --- */
+  .dp-controls {
     display: grid;
     gap: var(--space-md);
     margin: var(--space-lg) 0;
@@ -1556,36 +1556,19 @@
     background: var(--color-card);
   }
 
-  .afm-controls fieldset {
-    border: 0;
-    padding: 0;
-    margin: 0;
-  }
-
-  .afm-controls legend {
-    font-weight: 700;
-    margin-bottom: 0.4rem;
-  }
-
-  .afm-checks {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1rem;
-  }
-
-  .afm-checks label, .afm-row label {
+  .dp-row label {
     font-size: 0.9rem;
     white-space: nowrap;
   }
 
-  .afm-row {
+  .dp-row {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-md);
     align-items: center;
   }
 
-  .afm-row input[type="search"], .afm-row input[type="number"], .afm-row select {
+  .dp-row input[type="number"] {
     font: inherit;
     padding: 0.35rem 0.6rem;
     border: 1.5px solid var(--color-border);
@@ -1594,7 +1577,7 @@
     color: var(--color-text);
   }
 
-  .afm-graph {
+  .dp-graph {
     position: relative;
     border: 1.5px solid var(--color-border);
     border-radius: 12px;
@@ -1602,43 +1585,20 @@
     background: var(--color-card);
   }
 
-  .afm-svg {
-    display: block;
-    width: 100%;
-    height: clamp(480px, 68vh, 720px);
-    cursor: grab;
-    user-select: none;
-  }
-
-  .afm-svg:active { cursor: grabbing; }
-
-  .afm-svg text {
-    font-family: 'Outfit', 'Inter', system-ui, sans-serif;
-  }
-
-  .afm-node { cursor: pointer; }
-  .afm-node circle { stroke: var(--color-card); stroke-width: 2px; }
-  .afm-node text { font-size: 12px; font-weight: 600; fill: var(--color-heading); pointer-events: none; }
-  .afm-node--dim { opacity: 0.25; }
-  .afm-node--selected circle { stroke: var(--color-accent); stroke-width: 3.5px; }
-  .afm-link { fill: none; stroke-linecap: round; }
-  .afm-link--dim { opacity: 0.08 !important; }
-  .afm-link--contingent { stroke-dasharray: 6 4; }
-
-  .afm-detail {
+  .dp-detail {
     margin: var(--space-md) 0 var(--space-xl);
     padding: var(--space-md);
     border: 1.5px solid var(--color-border);
     border-radius: 12px;
   }
 
-  .afm-table-wrap { overflow-x: auto; margin: var(--space-md) 0 var(--space-xl); }
-  .afm-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-  .afm-table th, .afm-table td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--color-border); vertical-align: top; }
-  .afm-table th { white-space: nowrap; }
+  .dp-table-wrap { overflow-x: auto; margin: var(--space-md) 0 var(--space-xl); }
+  .dp-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .dp-table th, .dp-table td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+  .dp-table th { white-space: nowrap; }
 
-  .afm-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.9rem; color: var(--color-text-muted); }
-  .afm-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: middle; margin-right: 0.3rem; }
+  .dp-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.9rem; color: var(--color-text-muted); }
+  .dp-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: middle; margin-right: 0.3rem; }
 
   /* --- CVE by Quarter: vanilla SVG bar chart --- */
   .cve-svg { display: block; width: 100%; height: auto; }
@@ -1680,77 +1640,13 @@
   .fdp-freshness { color: var(--color-text-muted); font-size: 0.9rem; margin-top: calc(-1 * var(--space-lg) + var(--space-sm)); margin-bottom: 0; }
   .fdp-filters { margin: 0 0 var(--space-md); }
   .fdp-filters summary { cursor: pointer; font-weight: 700; padding: 0.6rem 0.8rem; border: 1.5px solid var(--color-border); border-radius: 12px; background: var(--color-card); }
-  .fdp-filters .afm-controls { margin: var(--space-md) 0 0; }
+  .fdp-filters .dp-controls { margin: var(--space-md) 0 0; }
   #fdp h2 { margin-top: var(--space-md); }
-  #fdp .afm-table-wrap { margin-bottom: var(--space-md); }
+  #fdp .dp-table-wrap { margin-bottom: var(--space-md); }
   .fdp-sources { margin: 0 0 var(--space-md); padding-left: 1.2rem; color: var(--color-text-muted); font-size: 0.9rem; }
   .fdp-sources li { margin-bottom: 0.3rem; }
   /* Detail boxes stay hidden until a tap/hover fills them. */
   #fdp-detail:empty, #fdp-lr-detail:empty { display: none; }
-
-  /* --- TFT Rank Distribution: top-4 rate histogram, stacked by tier --- */
-  .tft-plot { display: block; width: 100%; height: clamp(420px, 60vh, 560px); }
-
-  /* Custom legend (replaces Plotly's built-in one): two columns of
-     five, reading Iron -> Platinum down the left, Emerald -> Challenger
-     down the right. DOM order is Iron -> Challenger; grid-auto-flow:
-     column with 5 rows puts the first five items in column 1 and the
-     rest in column 2. One row on narrow screens would cramp the names,
-     so the two columns hold down to small widths. */
-  .tft-legend {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(5, auto);
-    grid-auto-flow: column;
-    gap: 0.35rem 1.5rem;
-    max-width: 560px;
-    margin: 0.75rem auto 0;
-  }
-  .tft-legend-item {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-width: 0;
-    padding: 0.15rem 0.25rem;
-    border: 0;
-    border-radius: 0.35rem;
-    background: none;
-    font: inherit;
-    font-size: 0.9rem;
-    color: var(--color-text);
-    text-align: left;
-    cursor: pointer;
-  }
-  .tft-legend-item:hover { background: var(--color-card); }
-  .tft-legend-item:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-  .tft-legend-swatch { flex: none; width: 0.85rem; height: 0.85rem; border-radius: 0.2rem; }
-  .tft-legend-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .tft-legend-hidden { opacity: 0.45; }
-  .tft-legend:empty { display: none; }
-
-  /* Mobile tuning: tap-to-interact lock over the chart (coarse-pointer
-     phones only, added by tft-rank-distribution.js) + shorter heights. */
-  .tft-lock-overlay { position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(128, 128, 128, 0.12); }
-  .tft-lock-btn { min-height: 44px; padding: 0.7rem 1.1rem; font: inherit; font-weight: 700; border-radius: 999px; border: 1.5px solid var(--color-border); background: var(--color-card); color: var(--color-text); cursor: pointer; }
-  /* The re-lock chip sits below the chart, not overlaid on it: overlaid
-     top-right it would cover the legend. */
-  .tft-lock-chip { display: block; margin: 0.5rem 0 0 auto; padding: 0.4rem 0.7rem; font: inherit; font-size: 0.85rem; font-weight: 700; border-radius: 999px; border: 1.5px solid var(--color-border); background: var(--color-card); color: var(--color-text); cursor: pointer; }
-  @media (max-width: 700px) {
-    .tft-plot { height: clamp(380px, 56vh, 500px); }
-  }
-
-  /* Tight spacing: the hero already carries the page's top rhythm, so the
-     TFT page keeps its own gaps small and lets the chart lead. */
-  .tft-hero { padding-bottom: var(--space-md); }
-  .tft-summary { font-size: 0.95rem; color: var(--color-text-muted); margin-top: 0.5rem; }
-  .tft-details { margin: var(--space-md) 0; }
-  .tft-details summary { cursor: pointer; font-weight: 700; }
-  #tft .afm-table-wrap { margin-bottom: var(--space-md); }
-  .tft-footer { margin: 0 0 var(--space-md); color: var(--color-text-muted); font-size: 0.9rem; }
-  .tft-boilerplate { font-size: 0.85rem; color: var(--color-text-muted); }
-  /* Detail boxes stay hidden until a tap fills them. */
-  #tft-detail:empty { display: none; }
-
 
 @layer utilities {
   .sr-only {

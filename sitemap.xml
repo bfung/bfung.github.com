@@ -21,22 +21,12 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://bfung.github.io/ai-financing-map/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://bfung.github.io/cve-by-quarter/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://bfung.github.io/fed-dot-plots/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bfung.github.io/tft-rank-distribution/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
