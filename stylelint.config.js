@@ -1,7 +1,8 @@
 // Stylelint config: standard rules with the site's deliberate
-// conventions carved out. Inline <style> blocks in the built HTML
-// (the vibe layouts carry their CSS in-template) are linted via
-// postcss-html so they get the same checks as the .css files.
+// conventions carved out. Layout CSS lives in src/assets/css/layouts/
+// and is linted as source; the few remaining inline <style> blocks in
+// the built HTML (noscript fallbacks) are linted via postcss-html so
+// they get the same checks as the .css files.
 export default {
   extends: ["stylelint-config-standard"],
   rules: {

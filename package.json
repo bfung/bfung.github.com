@@ -9,7 +9,7 @@
     "build": "npm run bundle:rum && npx @11ty/eleventy && node scripts/build-sw.mjs",
     "dev": "npm run bundle:rum && npx @11ty/eleventy && node scripts/build-sw.mjs && npx @11ty/eleventy --serve",
     "lint:js": "eslint src/assets/js eleventy.config.js eslint.config.js stylelint.config.js scripts",
-    "lint:css": "stylelint \"src/assets/css/*.css\"",
+    "lint:css": "stylelint \"src/assets/css/**/*.css\"",
     "lint:html": "html-validate \"docs/**/*.html\"",
     "lint:inline": "eslint \"docs/**/*.html\" && stylelint \"docs/**/*.html\"",
     "lint": "npm run lint:js && npm run lint:css",

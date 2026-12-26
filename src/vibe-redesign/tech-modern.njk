@@ -5,7 +5,7 @@
 {%- set headLayout = "tech-modern" -%}
 {%- set headHtmlClass = "no-js" -%}
 {%- set headColorScheme = true -%}
-{%- set headExtra %}{% include "tech-modern-home-style.njk" -%}
+{%- set headExtra %}<link rel="stylesheet" href="{{ '/assets/css/layouts/tech-modern.css' | cacheBust }}">
 {% endset -%}
 {% include "head.njk" -%}
 <body>

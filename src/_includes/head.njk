@@ -22,9 +22,10 @@
      headColorScheme  optional: color-scheme meta
      headJsClass      optional: inline script adding .js to <html>
      headExtra        optional captured markup emitted after palette.js
-                      and before palettes.css — per-layout inline
-                      <style> lives here, so palette token remaps in
-                      palettes.css still win over layout styles
+                      and before palettes.css — the per-layout
+                      stylesheet <link> (src/assets/css/layouts/) lives
+                      here, so palette token remaps in palettes.css
+                      still win over layout styles
      headExtraAfterPalettes
                       optional captured markup after palettes.css
                       (Swiss poster style), before the RUM script

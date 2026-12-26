@@ -1,7 +1,6 @@
-{# Tech Modern home layout styles, shared by / and /vibe-redesign/tech-modern/.
+/* Tech Modern home layout styles, shared by / and /vibe-redesign/tech-modern/.
    Colors come from the shared palette tokens (palettes.css, loaded after
-   this include); layout traits (type, spacing, radii) live here. #}
-<style>
+   this file); layout traits (type, spacing, radii) live here. */
 :root{
   /* Local layout tokens mapped to the shared color palette (palettes.css);
      native Tech Modern hex values are the no-JS/no-palette fallback. */
@@ -177,4 +176,3 @@ footer{border-top:1px solid var(--border-soft);padding:2.2rem 0 2.6rem;margin-to
   .js .rv{opacity:1;transform:none}
   .caret{display:none}
 }
-</style>
