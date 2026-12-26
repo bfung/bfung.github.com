@@ -38,6 +38,12 @@
  *     nowhere as a token, teal is accent-2.
  *   - neubrutalist: --yellow #FFD23F cannot color small text on paper,
  *     so the accent is ink and yellow is accent-2 (fills/tags).
+ * --palette-muted and --palette-faint are used for real small text, so
+ * both meet WCAG AA (>= 4.5:1) against --palette-bg, --palette-bg-2,
+ * and --palette-surface in every palette; several faint values (and
+ * the mid-century/minimalist/swiss muted values, to keep faint visibly
+ * lighter than muted) were darkened/lightened from the native tokens
+ * to reach that. Re-check contrast before changing any of them.
  * Classic Indigo (the former default design) is the one palette with
  * light and dark variants, switched by data-theme; every other
  * palette is a fixed look. Its accent-2 is the teal-blue that is the
@@ -74,7 +80,7 @@ html[data-palette="tech-modern"] {
   --palette-surface: #0c1218;
   --palette-text: #e8eef4;
   --palette-muted: #8b98ab;
-  --palette-faint: #5b6b7e;
+  --palette-faint: #728090;
   --palette-accent: #22d3ee;
   --palette-accent-hover: #67e8f9;
   --palette-accent-2: #fbbf24; /* native --amber */
@@ -93,7 +99,7 @@ html[data-palette="classic-indigo"] {
   --palette-surface: oklch(100% 0 0);
   --palette-text: oklch(25% 0.02 240);
   --palette-muted: oklch(48% 0.02 240);
-  --palette-faint: oklch(62% 0.02 240);
+  --palette-faint: oklch(52% 0.02 240);
   --palette-accent: oklch(48% 0.16 260); /* deep indigo */
   --palette-accent-hover: oklch(40% 0.16 260);
   --palette-accent-2: oklch(55% 0.12 210); /* teal-blue, deepened for light bg */
@@ -108,7 +114,7 @@ html[data-palette="classic-indigo"][data-theme="dark"] {
   --palette-surface: oklch(19% 0.018 250);
   --palette-text: oklch(85% 0.01 250);
   --palette-muted: oklch(65% 0.015 250);
-  --palette-faint: oklch(52% 0.015 250);
+  --palette-faint: oklch(60% 0.015 250);
   --palette-accent: oklch(75% 0.12 210); /* bright teal-blue */
   --palette-accent-hover: oklch(82% 0.12 210);
   --palette-accent-2: oklch(72% 0.14 260); /* indigo, lightened for dark bg */
@@ -125,7 +131,7 @@ html[data-palette="art-deco"] {
   --palette-surface: #16241f;
   --palette-text: #f2efe6;
   --palette-muted: #b9b2a4;
-  --palette-faint: #8a6f2a; /* native --antique */
+  --palette-faint: #9e874e; /* native --antique, lightened for AA */
   --palette-accent: #d4af37;
   --palette-accent-hover: #e3c66a; /* native --gold-bright */
   --palette-accent-2: #0f3b3a; /* native --emerald */
@@ -142,7 +148,7 @@ html[data-palette="conservative"] {
   --palette-surface: #ffffff;
   --palette-text: #1a1a1a;
   --palette-muted: #5c5a56;
-  --palette-faint: #8a877f;
+  --palette-faint: #6c6963;
   --palette-accent: #6b1f2a;
   --palette-accent-hover: #4a141c;
   --palette-accent-2: #4a141c; /* native --oxblood-deep */
@@ -175,8 +181,8 @@ html[data-palette="mid-century"] {
   --palette-bg-2: #ede2cc;
   --palette-surface: #fbf8f1;
   --palette-text: #232323;
-  --palette-muted: #7a756c;
-  --palette-faint: #a39a8a;
+  --palette-muted: #5a5750;
+  --palette-faint: #686358;
   --palette-accent: #c65a1e; /* persimmon, darkened for legibility */
   --palette-accent-hover: #a34a18;
   --palette-accent-2: #2f6f6a; /* native --teal */
@@ -192,8 +198,8 @@ html[data-palette="minimalist"] {
   --palette-bg-2: #f3f1ea;
   --palette-surface: #ffffff;
   --palette-text: #141414;
-  --palette-muted: #6b6b6b;
-  --palette-faint: #9a9a94;
+  --palette-muted: #5f5f5f;
+  --palette-faint: #6c6c68;
   --palette-accent: #141414;
   --palette-accent-hover: #000000;
   --palette-accent-2: #6b6b6b; /* native --muted */
@@ -210,7 +216,7 @@ html[data-palette="neubrutalist"] {
   --palette-surface: #ffffff;
   --palette-text: #111111;
   --palette-muted: #555555;
-  --palette-faint: #8a8a8a;
+  --palette-faint: #6a6a6a;
   --palette-accent: #111111; /* ink; yellow cannot color small text */
   --palette-accent-hover: #000000;
   --palette-accent-2: #ffd23f; /* native --yellow */
@@ -226,8 +232,8 @@ html[data-palette="swiss"] {
   --palette-bg-2: #f4f4f4;
   --palette-surface: #ffffff;
   --palette-text: #000000;
-  --palette-muted: #767676;
-  --palette-faint: #a3a3a3;
+  --palette-muted: #616161;
+  --palette-faint: #6d6d6d;
   --palette-accent: #e30613;
   --palette-accent-hover: #b0050f;
   --palette-accent-2: #000000; /* native --ink */

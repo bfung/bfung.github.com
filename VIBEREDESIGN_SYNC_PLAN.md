@@ -1,5 +1,11 @@
 # VibeRedesign Content-Sync Plan
 
+> **Historical — superseded.** This plan was implemented in October 2026
+> and is kept for the record only; its repo rules and file inventory no
+> longer describe the site (layouts and color palettes have since been
+> split into independent axes, the site is an offline PWA, and `docs/`
+> is no longer committed). For current conventions, see `AGENTS.md`.
+
 Status: IMPLEMENTED 2026-10-22 — all 8 redesigns + main site render from src/_data/profile.json, resume.json, projects.json, guides.json. Plan produced 2026-10-22; sections 3+ were delivered in the planning report and executed as summarized in git history (767bbf1, 7516ccf, and the final sync commit).
 Goal (user's words): update content on all VibeRedesign pages to match the main site,
 source content from a single place so main-site changes reflect on all redesigns,

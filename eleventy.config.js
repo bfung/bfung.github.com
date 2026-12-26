@@ -62,23 +62,32 @@ export default function (eleventyConfig) {
     "src/manifest.webmanifest": "manifest.webmanifest",
   });
 
-  // Cache-busting: append a short content hash to local asset URLs so
-  // pushes are picked up immediately instead of serving stale cached copies.
+  // Build-time year for footer copyright lines (no client JS needed).
+  eleventyConfig.addGlobalData("buildYear", new Date().getFullYear());
+
   // Zero-pad a number to two digits (e.g. 5 -> "05") for design stats/numbering.
   eleventyConfig.addFilter("pad2", (n) => String(n).padStart(2, "0"));
 
+  // Cache-busting: append a short content hash to local asset URLs so
+  // pushes are picked up immediately instead of serving stale cached copies.
+  // A missing asset is a build error, not a silent unhashed URL: every
+  // cacheBust use names a real file (vendor URLs resolve through
+  // vendorSources above), so a read failure means a typo'd path that
+  // would otherwise ship as a broken link.
   eleventyConfig.addFilter("cacheBust", (url) => {
+    const path = String(url).split("?")[0];
+    const file = vendorSources[path] || join("src", path.replace(/^\//, ""));
+    let contents;
     try {
-      const path = String(url).split("?")[0];
-      const file = vendorSources[path] || join("src", path.replace(/^\//, ""));
-      const hash = createHash("md5")
-        .update(readFileSync(file))
-        .digest("hex")
-        .slice(0, 8);
-      return `${url}?v=${hash}`;
-    } catch {
-      return url;
+      contents = readFileSync(file);
+    } catch (err) {
+      throw new Error(
+        `cacheBust: cannot read asset "${url}" (looked for ${file}): ${err.message}`,
+        { cause: err },
+      );
     }
+    const hash = createHash("md5").update(contents).digest("hex").slice(0, 8);
+    return `${url}?v=${hash}`;
   });
 
   return {

@@ -55,6 +55,15 @@ img{max-width:100%}
 a{color:var(--teal)}
 h1,h2,h3{font-family:var(--display);line-height:1.08;font-weight:700;letter-spacing:-0.01em}
 
+/* skip link (visually hidden until focused, as in the other layouts) */
+.skip{
+  position:fixed;top:-60px;left:16px;z-index:999;
+  background:var(--persimmon);color:var(--palette-on-accent,#FBF8F1);
+  font-family:var(--display);font-size:.85rem;font-weight:700;
+  padding:.7rem 1.1rem;text-decoration:none;transition:top .2s;
+}
+.skip:focus{top:12px}
+
 /* ============ UTILITIES ============ */
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 .eyebrow{
@@ -276,6 +285,7 @@ section.block h2{font-size:clamp(1.75rem,4vw,2.6rem);margin-bottom:.4rem}
   <script src="{{ '/assets/js/rum-init.js' | cacheBust }}" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div id="progress" aria-hidden="true"></div>
 
 <nav class="site-nav" aria-label="Page">
@@ -291,6 +301,8 @@ section.block h2{font-size:clamp(1.75rem,4vw,2.6rem);margin-bottom:.4rem}
     {% include "palette-picker.njk" %}
   </div>
 </nav>
+
+<main id="main">
 
 <header class="hero">
   <div class="wrap hero-grid">
@@ -368,6 +380,8 @@ section.block h2{font-size:clamp(1.75rem,4vw,2.6rem);margin-bottom:.4rem}
   </div>
 </section>
 
+</main>
+
 <footer class="contact" id="contact">
   <div class="wrap">
     <p class="eyebrow" style="color:var(--palette-on-accent,#FBF8F1)"><span class="tick"></span>Say Hello &mdash; 03</p>
@@ -383,7 +397,7 @@ section.block h2{font-size:clamp(1.75rem,4vw,2.6rem);margin-bottom:.4rem}
       {% endfor %}
     </div>
     <div class="colophon">
-      <span>&copy; 2026 {{ site.name }} &mdash; Mid-Century Vibe</span>
+      <span>&copy; {{ buildYear }} {{ site.name }} &mdash; Mid-Century Vibe</span>
       <a href="/vibe-redesign/">&larr; Back to VibeRedesign</a>
     </div>
   </div>

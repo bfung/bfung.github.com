@@ -71,6 +71,9 @@
   var INITIAL = "tech-modern";
   var KEY = "bfung-palette";
   var LEGACY_KEY = "bfung-vibe";
+  // Fixed dark palettes (color-scheme: dark in palettes.css). Classic
+  // Indigo is dark only in its dark variant, so it is not listed here.
+  var DARK_PALETTES = ["tech-modern", "art-deco", "experimental"];
 
   function isValid(slug) {
     return !!slug && Object.prototype.hasOwnProperty.call(PALETTES, slug);
@@ -132,10 +135,30 @@
     }
   }
 
+  // The color-scheme meta is a single value, so it must name the
+  // active palette's darkness — not the Classic Indigo variant, which
+  // is meaningless under a fixed palette (a light palette with a dark
+  // OS scheme would otherwise tell the browser to render dark chrome
+  // and form controls on a light page). palettes.css sets the CSS
+  // color-scheme property per palette the same way; this keeps the
+  // meta (read before CSS) in agreement on pages that carry one.
+  function syncColorSchemeMeta() {
+    var meta = document.querySelector('meta[name="color-scheme"]');
+    if (!meta) return;
+    var slug = currentSlug();
+    meta.content =
+      slug === "classic-indigo"
+        ? document.documentElement.getAttribute("data-theme") === "dark"
+          ? "dark"
+          : "light"
+        : DARK_PALETTES.indexOf(slug) !== -1
+          ? "dark"
+          : "light";
+  }
+
   function applyTheme(theme, persist) {
     document.documentElement.setAttribute("data-theme", theme);
-    var meta = document.querySelector('meta[name="color-scheme"]');
-    if (meta) meta.content = theme;
+    syncColorSchemeMeta();
     if (persist) {
       try {
         window.localStorage.setItem("color-scheme", theme);
@@ -148,6 +171,7 @@
 
   function apply(slug, silent) {
     document.documentElement.setAttribute("data-palette", slug);
+    syncColorSchemeMeta();
     syncThemeToggle();
     if (!silent) {
       try {
@@ -206,10 +230,9 @@
         ? "dark"
         : "light";
   document.documentElement.setAttribute("data-theme", theme);
-  if (savedTheme === "light" || savedTheme === "dark") {
-    var meta = document.querySelector('meta[name="color-scheme"]');
-    if (meta) meta.content = savedTheme;
-  }
+  // apply() above ran before data-theme was set; sync the meta again
+  // now that both attributes are known.
+  syncColorSchemeMeta();
 
   // --- Picker wiring ---------------------------------------------------
   // Every .bf-palette-picker on the page is wired; they all stay in
@@ -298,6 +321,7 @@
     if (picker.cycleBtn) {
       var longPressTimer = null;
       var longPressFired = false;
+      var pressActive = false;
       picker.cycleBtn.addEventListener("click", function () {
         if (longPressFired) {
           longPressFired = false;
@@ -307,7 +331,15 @@
       });
       // Long press (500ms) opens the menu instead of cycling. The
       // click that follows a long press is suppressed via the flag.
-      picker.cycleBtn.addEventListener("pointerdown", function () {
+      // The flag must never outlive the press: if the pointer is
+      // released off the button (or the press is cancelled) no click
+      // follows to consume it, and a stale flag would swallow the
+      // next legitimate tap. So release/cancel are watched on window,
+      // and a short fallback timeout clears the flag after an
+      // on-button release in case the click never arrives.
+      picker.cycleBtn.addEventListener("pointerdown", function (e) {
+        if (e.button !== 0) return; // right/middle click: contextmenu path
+        pressActive = true;
         longPressFired = false;
         clearTimeout(longPressTimer);
         longPressTimer = setTimeout(function () {
@@ -315,14 +347,36 @@
           openMenu(picker, false);
         }, 500);
       });
-      ["pointerup", "pointerleave", "pointercancel"].forEach(function (evt) {
-        picker.cycleBtn.addEventListener(evt, function () {
+      picker.cycleBtn.addEventListener("pointerleave", function () {
+        clearTimeout(longPressTimer);
+      });
+      ["pointerup", "pointercancel"].forEach(function (evt) {
+        window.addEventListener(evt, function (e) {
+          if (!pressActive) return;
+          pressActive = false;
           clearTimeout(longPressTimer);
+          if (!longPressFired) return;
+          if (evt === "pointercancel" || e.target !== picker.cycleBtn) {
+            // No click will follow this press; do not leave the flag
+            // set for the next tap.
+            longPressFired = false;
+          } else {
+            // Released on the button: the click that follows consumes
+            // the flag; this only covers that click never arriving.
+            setTimeout(function () {
+              longPressFired = false;
+            }, 300);
+          }
         });
       });
       picker.cycleBtn.addEventListener("contextmenu", function (e) {
         e.preventDefault();
-        longPressFired = true;
+        clearTimeout(longPressTimer);
+        // A touch long-press can surface as contextmenu while the
+        // primary press is still held; suppress the click that
+        // follows its release. A mouse right-click has no press and
+        // no following click, so it must not set the flag.
+        if (pressActive) longPressFired = true;
         openMenu(picker, false);
       });
     }
@@ -407,10 +461,27 @@
   window.addEventListener("bfung:palette-change", function () {
     syncPickers(true);
   });
-  // Keep open tabs in step when the palette changes in another tab.
+  // Keep open tabs in step when the palette or the Classic Indigo
+  // variant changes in another tab. A removed key (newValue null)
+  // means the choice was cleared there, so fall back the same way a
+  // fresh load with no stored choice would: initial palette, and the
+  // OS scheme for the variant. e.key null is localStorage.clear().
   window.addEventListener("storage", function (e) {
-    if (e.key === KEY && isValid(e.newValue) && e.newValue !== currentSlug()) {
-      apply(e.newValue, false);
+    if (e.key === KEY || e.key === null) {
+      var slug = isValid(e.newValue) ? e.newValue : INITIAL;
+      if (slug !== currentSlug()) apply(slug, false);
+    }
+    if (e.key === "color-scheme" || e.key === null) {
+      var theme =
+        e.newValue === "light" || e.newValue === "dark"
+          ? e.newValue
+          : window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+      if (theme !== document.documentElement.getAttribute("data-theme")) {
+        applyTheme(theme, false);
+      }
     }
   });
 

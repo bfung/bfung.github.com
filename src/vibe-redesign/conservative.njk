@@ -55,6 +55,15 @@ body{
 a{color:var(--oxblood)}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.25}
 
+/* skip link (visually hidden until focused, as in the other layouts) */
+.skip{
+  position:fixed;top:-60px;left:16px;z-index:999;
+  background:var(--oxblood);color:var(--palette-on-accent,#fff);
+  font-family:var(--sans);font-size:.85rem;font-weight:600;
+  padding:.7rem 1.1rem;text-decoration:none;transition:top .2s;
+}
+.skip:focus{top:12px}
+
 /* ============ DOCUMENT COLUMN ============ */
 .doc{
   max-width:var(--doc);
@@ -222,6 +231,7 @@ section.block{max-width:var(--measure);margin:0 auto;padding:3.5rem 0;scroll-mar
   <script src="{{ '/assets/js/rum-init.js' | cacheBust }}" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar" id="topbar">
   <div class="topbar-inner">
@@ -242,6 +252,7 @@ section.block{max-width:var(--measure);margin:0 auto;padding:3.5rem 0;scroll-mar
 </header>
 
 <div class="doc">
+<main id="main">
 
   <div class="masthead">
     <span class="seal lg" aria-hidden="true">BF</span>
@@ -302,10 +313,12 @@ section.block{max-width:var(--measure);margin:0 auto;padding:3.5rem 0;scroll-mar
   </section>
 
 
+  </main>
+
   <footer class="colophon">
     <hr class="double-rule">
     <span class="seal" aria-hidden="true">BF</span>
-    <p>&copy; 2026 {{ site.name }}. All rights reserved.</p>
+    <p>&copy; {{ buildYear }} {{ site.name }}. All rights reserved.</p>
     <p><a href="/vibe-redesign/">&uarr; Back to VibeRedesign</a></p>
   </footer>
 
