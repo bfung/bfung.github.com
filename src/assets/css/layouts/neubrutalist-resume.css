@@ -11,7 +11,6 @@
   --surface:var(--palette-surface,#FFFFFF);
   --ink:var(--palette-text,#111111);
   --accent:var(--palette-accent,#111111);
-  --on-accent:var(--palette-on-accent,#FFFFFF);
   --pop-1:color-mix(in srgb,var(--palette-accent-2,#FFD23F) 55%,var(--palette-bg,#FFFDF5));
   --pop-2:color-mix(in srgb,var(--palette-accent,#111111) 40%,var(--palette-bg,#FFFDF5));
   --pop-3:color-mix(in srgb,var(--palette-accent-2,#FFD23F) 30%,var(--palette-bg,#FFFDF5));
@@ -208,5 +207,4 @@ section.block{padding:64px 0;scroll-margin-top:80px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
   .js .reveal{opacity:1;transform:none}
-  .marquee-inner{animation:none}
 }

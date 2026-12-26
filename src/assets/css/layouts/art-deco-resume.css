@@ -3,7 +3,6 @@
   --noir:var(--palette-bg,#0E1512);
   --panel:var(--palette-surface,#16241F);
   --gold:var(--palette-accent,#D4AF37);
-  --gold-bright:var(--palette-accent-hover,#E3C66A);
   --antique:color-mix(in srgb, var(--palette-accent,#D4AF37) 62%, var(--palette-bg,#0E1512));
   --champagne:var(--palette-text,#F2EFE6);
   --smoked:var(--palette-muted,#B9B2A4);

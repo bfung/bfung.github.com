@@ -47,10 +47,6 @@
     margin: 0;
   }
 
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
 }
 
 @layer theme {
@@ -122,13 +118,6 @@
       --shadow: light-dark(var(--shadow-light), var(--shadow-dark));
     }
 
-    html[data-theme="light"] {
-      color-scheme: light;
-    }
-
-    html[data-theme="dark"] {
-      color-scheme: dark;
-    }
   }
 
   /* Fallback definitions for older browsers */
@@ -148,7 +137,7 @@
     }
 
     @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
+      :root {
         --color-bg: var(--color-bg-dark);
         --color-card: var(--color-card-dark);
         --color-text: var(--color-text-dark);
@@ -163,19 +152,6 @@
       }
     }
 
-    html[data-theme="dark"] {
-      --color-bg: var(--color-bg-dark);
-      --color-card: var(--color-card-dark);
-      --color-text: var(--color-text-dark);
-      --color-text-muted: var(--color-text-muted-dark);
-      --color-heading: var(--color-heading-dark);
-      --color-accent: var(--color-accent-dark);
-      --color-accent-hover: var(--color-accent-hover-dark);
-      --color-border: var(--color-border-dark);
-      --color-glass: var(--color-glass-dark);
-      --color-glass-border: var(--color-glass-border-dark);
-      --shadow: var(--shadow-dark);
-    }
   }
 }
 
@@ -478,7 +454,6 @@
 
   .btn-primary:hover {
     background-color: var(--color-accent-hover);
-    color: var(--palette-on-accent, var(--color-bg));
     box-shadow: 0 6px 16px oklch(from var(--color-accent) l c h / 0.25);
   }
 
@@ -575,8 +550,7 @@
   }
 
   /* --- Projects page: filter + sort controls (JS-enhanced) --- */
-  .project-controls[hidden],
-  .results-count[hidden] {
+  .project-controls[hidden] {
     display: none;
   }
 
@@ -687,7 +661,6 @@
 
   .guide-title a {
     color: var(--color-heading);
-    text-decoration: none;
   }
 
   .guide-title a:hover {
@@ -1309,7 +1282,6 @@
 
   .ft-label--up {
     font-size: 15px;
-    font-weight: 600;
   }
 
   /* English relationship sublabel (relative to the focus person) */
@@ -1538,7 +1510,7 @@
 @media print {
   @page {
     size: letter;
-    margin: 0.6in 0.5in 0.6in 0.5in;
+    margin: 0.6in 0.5in;
   }
 
   body {

@@ -1,11 +1,10 @@
-/* Tech Modern home layout styles, shared by / and /vibe-redesign/tech-modern/.
+/* Tech Modern home layout styles, for /vibe-redesign/tech-modern/.
    Colors come from the shared palette tokens (palettes.css, loaded after
    this file); layout traits (type, spacing, radii) live here. */
 :root{
   /* Local layout tokens mapped to the shared color palette (palettes.css);
      native Tech Modern hex values are the no-JS/no-palette fallback. */
   --bg:var(--palette-bg,#05070A);
-  --bg2:var(--palette-bg-2,#0A0E13);
   --panel:var(--palette-surface,#0C1218);
   --glass:linear-gradient(180deg, color-mix(in srgb, var(--palette-muted,#94A3B8) 7.5%, transparent), color-mix(in srgb, var(--palette-muted,#94A3B8) 2.2%, transparent));
   --solid:linear-gradient(180deg, color-mix(in srgb, var(--palette-surface,#111923) 94%, transparent), color-mix(in srgb, var(--palette-bg-2,#090E14) 94%, transparent));
@@ -15,7 +14,6 @@
   --muted:var(--palette-muted,#8B98AB);
   --faint:var(--palette-faint,#5B6B7E);
   --accent:var(--palette-accent,#22D3EE);
-  --accent-dim:var(--palette-accent-soft,rgba(34,211,238,.12));
   --accent-glow:var(--palette-accent-glow,rgba(34,211,238,.32));
   --amber:var(--palette-accent-2,#FBBF24);
   --on-accent:var(--palette-on-accent,#03181C);
@@ -106,7 +104,6 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.03em;font-weight:800}
 .term-body{padding:1.2rem 1.3rem 1.4rem;font-family:var(--mono);font-size:.86rem;line-height:1.9;min-height:172px}
 .term-body .p{color:var(--accent)}
 .term-body .o{color:var(--text)}
-.term-body .m{color:var(--muted)}
 .caret{display:inline-block;width:9px;height:1.15em;background:var(--accent);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 

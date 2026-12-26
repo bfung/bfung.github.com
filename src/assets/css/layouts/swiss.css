@@ -118,7 +118,6 @@ h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-0.02em}
   text-decoration:none;white-space:nowrap;
 }
 .proj-links a:hover{color:var(--accent)}
-.proj-links a .arr{color:var(--accent)}
 
 /* ============ CONTACT BAND ============ */
 .band{background:var(--band);color:var(--on-band);padding:96px 0 0;scroll-margin-top:var(--bar)}

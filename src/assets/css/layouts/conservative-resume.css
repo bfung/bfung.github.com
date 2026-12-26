@@ -6,7 +6,6 @@
   --rule:var(--palette-border,#D8D2C4);
   --oxblood:var(--palette-accent,#6B1F2A);
   --oxblood-deep:var(--palette-accent-hover,#4A141C);
-  --card:var(--palette-surface,#FFFFFF);
   --pill-bg:var(--palette-bg-2,#F0ECE3);
   --pill-text:var(--palette-text,#3A382F);
   --serif:Georgia,'Charter','Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',serif;

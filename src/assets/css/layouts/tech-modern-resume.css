@@ -2,7 +2,6 @@
   /* Local layout tokens mapped to the shared color palette (palettes.css);
      native Tech Modern hex values are the no-JS/no-palette fallback. */
   --bg:var(--palette-bg,#05070A);
-  --bg2:var(--palette-bg-2,#0A0E13);
   --panel:var(--palette-surface,#0C1218);
   --glass:linear-gradient(180deg, color-mix(in srgb, var(--palette-muted,#94A3B8) 7.5%, transparent), color-mix(in srgb, var(--palette-muted,#94A3B8) 2.2%, transparent));
   --solid:linear-gradient(180deg, color-mix(in srgb, var(--palette-surface,#111923) 94%, transparent), color-mix(in srgb, var(--palette-bg-2,#090E14) 94%, transparent));
@@ -13,7 +12,6 @@
   --faint:var(--palette-faint,#5B6B7E);
   --accent:var(--palette-accent,#22D3EE);
   --accent-dim:var(--palette-accent-soft,rgba(34,211,238,.12));
-  --accent-glow:var(--palette-accent-glow,rgba(34,211,238,.32));
   --amber:var(--palette-accent-2,#FBBF24);
   --on-accent:var(--palette-on-accent,#03181C);
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -92,8 +90,6 @@ section{padding:64px 0;position:relative;scroll-margin-top:64px;content-visibili
 .job .when .now{display:inline-block;margin-top:8px;font-size:.64rem;letter-spacing:.12em;color:var(--amber);
   border:1px solid color-mix(in srgb, var(--amber) 35%, transparent);border-radius:6px;padding:.2rem .55rem}
 .job h3{font-size:1.28rem;margin-bottom:2px}
-.job h3 a{color:var(--text);text-decoration:none}
-.job h3 a:hover{color:var(--accent)}
 .job .co{font-size:.9rem;color:var(--muted);margin-bottom:.8rem}
 .job .co a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--faint)}
 .job .co a:hover{color:var(--accent);border-bottom-color:var(--accent)}

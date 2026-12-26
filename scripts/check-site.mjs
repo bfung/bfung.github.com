@@ -70,6 +70,9 @@ const site = JSON.parse(read("src/_data/site.json"));
       `picker [${pickerOrder}] vs ORDER [${order}]`,
     );
   }
+  // Must keep reading the SOURCE palettes.css: the built copy is
+  // minified (scripts/minify-css.mjs), which drops the attribute
+  // quotes this regex relies on.
   const css = read("src/assets/css/palettes.css");
   const cssSlugs = new Set(
     [...css.matchAll(/html\[data-palette="([a-z0-9-]+)"\]/g)].map((m) => m[1]),
@@ -377,6 +380,26 @@ for (const file of htmlFiles) {
       if (isExternal(m[1])) {
         fail(relPath, "no external fetch targets (offline site)", m[1]);
       }
+    }
+  }
+}
+
+// --- Built CSS is minified ----------------------------------------------
+// scripts/minify-css.mjs minifies docs/assets/css/ in place during
+// `npm run build`. If that step is ever dropped from the build chain,
+// built CSS would silently ship unminified; byte-identity with the
+// source file is the tell.
+{
+  for (const file of walk(join(root, "docs", "assets", "css"), [".css"])) {
+    const srcPath = join(root, "src", relative(join(root, "docs"), file));
+    if (!existsSync(srcPath)) {
+      fail(rel(file), "built CSS has no src counterpart");
+    } else if (readFileSync(file).equals(readFileSync(srcPath))) {
+      fail(
+        rel(file),
+        "built CSS must be minified (byte-identical to src; " +
+          "did scripts/minify-css.mjs drop out of the build?)",
+      );
     }
   }
 }

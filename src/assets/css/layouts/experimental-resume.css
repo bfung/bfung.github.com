@@ -3,12 +3,10 @@
   --void:var(--palette-bg,#101013);
   --bone:var(--palette-text,#F2EFE3);
   --lime:var(--palette-accent,#C8FF1E);
-  --red:color-mix(in srgb, var(--palette-accent-2,#FF3131) 78%, var(--palette-text,#F2EFE3));
   --red-inv:color-mix(in srgb, var(--palette-accent-2,#FF3131) 60%, var(--palette-bg,#101013));
   --violet:color-mix(in srgb, var(--palette-accent-2,#6E56CF) 58%, var(--palette-text,#F2EFE3));
   --display:Impact,"Arial Black","Franklin Gothic Heavy","Helvetica Neue",sans-serif;
   --mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
-  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -149,7 +147,7 @@ section{padding:10vh 5vw;position:relative}
 .job-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1)}
 .job.open .job-body{grid-template-rows:1fr}
 .job-body-inner{overflow:hidden}
-.job-body-inner .pad{padding:0 1rem 2.4rem 1rem}
+.job-body-inner .pad{padding:0 1rem 2.4rem}
 .job-body ul{list-style:none;margin-bottom:1.4rem;max-width:70ch}
 .job-body ul li{padding-left:1.6rem;position:relative;margin-bottom:.6rem;font-size:1rem}
 .job-body ul li::before{content:">";position:absolute;left:0;color:var(--lime);font-weight:700}

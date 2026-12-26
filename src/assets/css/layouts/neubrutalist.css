@@ -91,7 +91,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.02;letter-spacing:-.01em;text-
 .hero h1{font-size:clamp(3.2rem,11vw,7.5rem);margin-bottom:1rem}
 .hl{position:relative;display:inline-block;padding:0 .12em;z-index:0}
 .hl::before{
-  content:"";position:absolute;inset:8% -2% 4% -2%;background:var(--pop-1);
+  content:"";position:absolute;inset:8% -2% 4%;background:var(--pop-1);
   border:var(--bd);z-index:-1;transform:rotate(-1deg);
 }
 .hl.pink::before{background:var(--pop-2)}
@@ -186,5 +186,4 @@ section.block{padding:80px 0;scroll-margin-top:80px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
   .js .reveal{opacity:1;transform:none}
-  .marquee-inner{animation:none}
 }

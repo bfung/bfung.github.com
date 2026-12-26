@@ -6,7 +6,7 @@
   "scripts": {
     "bundle:rum": "esbuild src/assets/js/rum-init.src.js --bundle --minify --format=iife --sourcemap --sources-content=true --outfile=src/assets/js/rum-init.js",
     "upload:sourcemaps": "npm run bundle:rum && node scripts/upload-sourcemaps.mjs",
-    "build": "npm run bundle:rum && npx @11ty/eleventy && node scripts/build-sw.mjs",
+    "build": "npm run lint:css && npm run bundle:rum && npx @11ty/eleventy && node scripts/minify-css.mjs && node scripts/build-sw.mjs",
     "dev": "npm run bundle:rum && npx @11ty/eleventy && node scripts/build-sw.mjs && npx @11ty/eleventy --serve",
     "lint:js": "eslint src/assets/js eleventy.config.js eslint.config.js stylelint.config.js scripts",
     "lint:css": "stylelint \"src/assets/css/**/*.css\"",
@@ -14,10 +14,11 @@
     "lint:inline": "eslint \"docs/**/*.html\" && stylelint \"docs/**/*.html\"",
     "lint": "npm run lint:js && npm run lint:css",
     "check:site": "node scripts/check-site.mjs",
+    "check:unused-css": "node scripts/check-unused-css.mjs",
     "check:a11y": "node scripts/check-a11y.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run build && npm run lint && npm run lint:html && npm run lint:inline && npm run check:site && npm run format:check"
+    "check": "npm run build && npm run lint:js && npm run lint:html && npm run lint:inline && npm run check:site && npm run check:unused-css && npm run format:check"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0",
@@ -38,6 +39,7 @@
     "plotly.js-gl3d-dist-min": "4.4.0",
     "postcss-html": "^2.0.1",
     "prettier": "^3.10.3",
+    "purgecss": "^9.1.0",
     "stylelint": "^18.3.0",
     "stylelint-config-standard": "^41.1.0"
   },

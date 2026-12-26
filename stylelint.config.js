@@ -27,8 +27,19 @@ export default {
     // :not(.a, .b) form; rewriting could change the cascade.
     "selector-not-notation": null,
     "selector-pseudo-element-colon-notation": null,
-    "shorthand-property-no-redundant-values": null,
     "value-keyword-case": null,
+    // Correctness rules beyond the standard set (all verified clean
+    // when added, 2026-12-26). No referenceFiles for custom
+    // properties: var() fallbacks are the architecture (layout CSS
+    // references --palette-* tokens defined in palettes.css, loaded
+    // after it), so only same-file definitions are checked.
+    "no-unknown-custom-properties": true,
+    "function-no-unknown": true,
+    "no-unknown-animations": true,
+    "unit-no-unknown": true,
+    "color-no-invalid-hex": true,
+    // shorthand-property-no-redundant-values stays enabled (it is in
+    // the standard set): redundant shorthand values are dead bytes.
     // Cascade layers + per-palette token blocks intentionally restyle
     // the same selectors later in the file.
     "no-descending-specificity": null,
@@ -59,6 +70,12 @@ export default {
     {
       files: ["docs/**/*.html"],
       customSyntax: "postcss-html",
+      rules: {
+        // Inline styles reference custom properties defined in the
+        // external stylesheets, which Stylelint cannot see from the
+        // HTML file alone.
+        "no-unknown-custom-properties": null,
+      },
     },
   ],
 };
