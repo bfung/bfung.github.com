@@ -138,7 +138,7 @@ for (const file of htmlFiles) {
 }
 
 // No PII in the published output: no email, phone, or home zip.
-// (Email TLD must be alphabetic so plotly@2.35.3-style pins don't match.)
+// (Email TLD must be alphabetic so plotly@4.4.0-style pins don't match.)
 {
   const email = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
   const phone =
