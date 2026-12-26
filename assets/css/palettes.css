@@ -44,11 +44,12 @@
  * the mid-century/minimalist/swiss muted values, to keep faint visibly
  * lighter than muted) were darkened/lightened from the native tokens
  * to reach that. Re-check contrast before changing any of them.
- * Classic Indigo (the former default design) is the one palette with
- * light and dark variants, switched by data-theme; every other
- * palette is a fixed look. Its accent-2 is the teal-blue that is the
- * dark variant's accent (deepened in light mode for legibility); in
- * dark mode accent-2 becomes the indigo, so the pair stays distinct.
+ * Classic Indigo (the home design and initial palette) is the one
+ * palette with light and dark variants, switched by data-theme;
+ * every other palette is a fixed look. Its accent-2 is the teal-blue
+ * that is the dark variant's accent (deepened in light mode for
+ * legibility); in dark mode accent-2 becomes the indigo, so the pair
+ * stays distinct.
  */
 
 /* --- Shared derivations + shared-layout token mapping ----------------
@@ -73,7 +74,7 @@ html[data-palette] {
   --shadow: var(--palette-shadow);
 }
 
-/* --- Tech Modern (initial palette) ----------------------------------- */
+/* --- Tech Modern ------------------------------------------------------ */
 html[data-palette="tech-modern"] {
   --palette-bg: #05070a;
   --palette-bg-2: #0a0e13;
@@ -90,9 +91,9 @@ html[data-palette="tech-modern"] {
   color-scheme: dark;
 }
 
-/* --- Classic Indigo (former default; light + dark variants) ----------
+/* --- Classic Indigo (initial palette; light + dark variants) ---------
  * Values are style.css's original OKLCH tokens, so this palette on the
- * Classic Indigo layout reproduces the old default site exactly. */
+ * Classic Indigo layout reproduces the home site exactly. */
 html[data-palette="classic-indigo"] {
   --palette-bg: oklch(98% 0.005 240);
   --palette-bg-2: oklch(95% 0.008 240);

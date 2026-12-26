@@ -9,7 +9,8 @@
 <link rel="canonical" href="https://bfung.github.io/familytreeme/">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#05070a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f9fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050a0f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Benson Fung">
 <meta property="og:title" content="FamilyTreeMe | Benson Fung">
@@ -47,7 +48,7 @@
      stylesheets, so palette.js sets data-palette (and data-theme for
      the Classic Indigo variants) before first paint. Layout is chosen
      by URL; palette is colors only. See src/assets/js/palette.js. -->
-<script src="/assets/js/palette.js?v=e8307d55"></script>
+<script src="/assets/js/palette.js?v=521fbb11"></script>
 
     <!-- Self-hosted variable fonts (Inter + Outfit); see
          src/assets/css/fonts.css. Preload the latin faces used by
@@ -60,7 +61,7 @@
     <link rel="stylesheet" href="/assets/css/style.css?v=7fa60aa4">
 <!-- Palette tokens + picker styles: after the layout styles so the
      token remaps win. Colors only; layouts keep type and shape. -->
-<link rel="stylesheet" href="/assets/css/palettes.css?v=30842d5e">
+<link rel="stylesheet" href="/assets/css/palettes.css?v=bf3a2fcc">
 <!-- Datadog RUM: page views, resources, and user interactions -->
 <script src="/assets/js/rum-init.js?v=cbc54720" defer></script>
 </head>
@@ -88,7 +89,7 @@
         <div class="header-actions">
           
 <div class="bf-palette-picker">
-  <button class="bf-palette-cycle" type="button" data-palette-cycle aria-label="Color palette: Tech Modern — tap for next color palette, hold or use the arrow for all color palettes">
+  <button class="bf-palette-cycle" type="button" data-palette-cycle aria-label="Color palette: Classic Indigo — tap for next color palette, hold or use the arrow for all color palettes">
     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M12 22C6.49 22 2 17.51 2 12S6.49 2 12 2s10 4.04 10 9c0 3-2.5 5-5 5H12.5c-1.5 0-2.5 1-2.5 2.5 0 1.5 1 2 2 2.5.5.25 1 .5 1 1 0 .5-.5 1-1 1z"></path>
       <circle cx="7.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"></circle>
@@ -96,7 +97,7 @@
       <circle cx="16.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"></circle>
     </svg>
     <span class="bf-palette-dot" aria-hidden="true"></span>
-    <span class="bf-palette-sr-only sr-only" data-palette-cycle-name>Tech Modern</span>
+    <span class="bf-palette-sr-only sr-only" data-palette-cycle-name>Classic Indigo</span>
   </button>
   <button class="bf-palette-menu-btn" type="button" data-palette-menu-btn aria-haspopup="menu" aria-expanded="false" aria-label="Choose color palette">
     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
@@ -108,8 +109,8 @@
     <svg class="bf-palette-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
   </button>
   <ul class="bf-palette-menu" role="menu" aria-label="Color palette" data-palette-menu hidden>
-    <li role="none"><button type="button" role="menuitemradio" aria-checked="true" data-palette-option="tech-modern"><span class="bf-palette-swatch" style="--bf-swatch-bg: #05070a; --bf-swatch-accent: #22d3ee;" aria-hidden="true"></span>Tech Modern</button></li>
-    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="classic-indigo"><span class="bf-palette-swatch" style="--bf-swatch-bg: #ffffff; --bf-swatch-accent: #4f46e5;" aria-hidden="true"></span>Classic Indigo</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="true" data-palette-option="classic-indigo"><span class="bf-palette-swatch" style="--bf-swatch-bg: #ffffff; --bf-swatch-accent: #4f46e5;" aria-hidden="true"></span>Classic Indigo</button></li>
+    <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="tech-modern"><span class="bf-palette-swatch" style="--bf-swatch-bg: #05070a; --bf-swatch-accent: #22d3ee;" aria-hidden="true"></span>Tech Modern</button></li>
     <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="art-deco"><span class="bf-palette-swatch" style="--bf-swatch-bg: #0e1512; --bf-swatch-accent: #d4af37;" aria-hidden="true"></span>Art Deco</button></li>
     <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="conservative"><span class="bf-palette-swatch" style="--bf-swatch-bg: #faf8f4; --bf-swatch-accent: #6b1f2a;" aria-hidden="true"></span>Conservative</button></li>
     <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-palette-option="experimental"><span class="bf-palette-swatch" style="--bf-swatch-bg: #101013; --bf-swatch-accent: #c8ff1e;" aria-hidden="true"></span>Experimental</button></li>
