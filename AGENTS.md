@@ -9,6 +9,15 @@ Working instructions for this repository — Benson Fung's personal site.
 - One shared layout: `src/_includes/base.njk`. One shared `<head>`: `src/_includes/head.njk` (see Conventions). Global site data (name, canonical URL): `src/_data/site.json`.
 - Root passthrough files: `robots.txt`, `.nojekyll` (Pages serves the site as plain static files, not Jekyll).
 
+## Cardinal rule: show, don't tell (Benson, 2026-12-26)
+
+**Avoid lengthy explanation text that is not specialized knowledge — throughout the whole site, and in website development generally. Show the user, don't tell them.** Visitors learn by experiencing the site, not by reading about it.
+
+- No paragraphs explaining how the site, a feature, or a design works; no "ground rules", architecture notes, implementation details, or defending copy on visitor-facing pages. That material belongs in this file, code comments, and commit messages — not on the website.
+- Page copy is headings, labels, links, and the content itself. If a visitor would need an explanation, first fix the design so the affordance is obvious; any unavoidable hint is one short line.
+- Exceptions are content, not explanation: specialized/domain knowledge the page exists to convey (guides, resume, project descriptions), data sources and methodology notes needed to interpret data (kept compact), accessibility labels, and brief error/empty states.
+- When adding or editing a page, delete explanation text you find outside the content itself rather than polishing it. (Precedents: Fed Dot Plots copy stripped 2026-11-20; VibeRedesign hub explanation + Ground Rules removed 2026-12-26.)
+
 ## Development & operations
 
 - Install: `npm install`
