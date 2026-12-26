@@ -12,8 +12,8 @@ description: Every FOMC dot plot since 2012 as an interactive 3D scatter — 60 
 <section id="fdp" data-json="{{ '/assets/data/fed-dot-plots.json' | cacheBust }}" aria-label="Fed dot plots 3D chart">
   <details class="fdp-filters">
     <summary>Filters</summary>
-    <div class="afm-controls">
-    <div class="afm-row">
+    <div class="dp-controls">
+    <div class="dp-row">
       <label>SEP vintage from
         <input type="date" id="fdp-vintage-min" value="2012-01-25" min="2012-01-25" max="2026-12-09" aria-label="Earliest SEP vintage">
       </label>
@@ -21,7 +21,7 @@ description: Every FOMC dot plot since 2012 as an interactive 3D scatter — 60 
         <input type="date" id="fdp-vintage-max" value="2026-12-09" min="2012-01-25" max="2026-12-09" aria-label="Latest SEP vintage">
       </label>
     </div>
-    <div class="afm-row">
+    <div class="dp-row">
       <label>Target year from
         <input type="number" id="fdp-year-min" value="2012" min="2012" max="2029" aria-label="Earliest target year">
       </label>
@@ -31,14 +31,14 @@ description: Every FOMC dot plot since 2012 as an interactive 3D scatter — 60 
       <button type="button" class="ft-reset" id="fdp-reset">Reset</button>
       <button type="button" class="ft-reset" id="fdp-reset-view">Reset 3D view</button>
     </div>
-    <div class="afm-row">
+    <div class="dp-row">
       <label><input type="checkbox" id="fdp-show-median" checked> Show median path</label>
       <label><input type="checkbox" id="fdp-show-lr" checked> Show Longer run panel</label>
     </div>
     </div>
   </details>
 
-  <div class="afm-graph">
+  <div class="dp-graph">
     <div id="fdp-plot" class="fdp-plot" role="img" aria-label="3D scatter plot of FOMC dot plots: SEP vintage, target year, and federal funds rate"></div>
   </div>
 
@@ -54,7 +54,7 @@ description: Every FOMC dot plot since 2012 as an interactive 3D scatter — 60 
     </div>
   </div>
 
-  <div class="afm-detail" id="fdp-detail"></div>
+  <div class="dp-detail" id="fdp-detail"></div>
 
   <noscript>
     <p>The chart needs JavaScript. The underlying data is still available as <a href="/assets/data/fed-dot-plots.json">JSON</a>, and the table below is the same data in median form.</p>
@@ -62,15 +62,15 @@ description: Every FOMC dot plot since 2012 as an interactive 3D scatter — 60 
 
   <div id="fdp-lr-section">
     <h2>Longer run (neutral rate)</h2>
-    <div class="afm-graph">
+    <div class="dp-graph">
       <div id="fdp-lr-plot" class="fdp-lr-plot" role="img" aria-label="Longer-run dot plots over time: SEP vintage against federal funds rate"></div>
     </div>
-    <div class="afm-detail" id="fdp-lr-detail"></div>
+    <div class="dp-detail" id="fdp-lr-detail"></div>
   </div>
 
   <h2>Latest SEP — December 9, 2026: medians</h2>
-  <div class="afm-table-wrap">
-    <table class="afm-table" id="fdp-table">
+  <div class="dp-table-wrap">
+    <table class="dp-table" id="fdp-table">
       <thead>
         <tr><th>Target year</th><th style="text-align: right;">Participants</th><th style="text-align: right;">Median (derived)</th><th style="text-align: right;">Median (published, Table 1)</th><th style="text-align: right;">Range (derived)</th></tr>
       </thead>
