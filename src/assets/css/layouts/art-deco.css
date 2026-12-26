@@ -110,7 +110,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;let
 
 /* ============ HERO ============ */
 .hero{padding:150px 0 0;position:relative;overflow:hidden}
-.hero-panel{padding:72px 40px 64px;max-width:860px;margin:0 auto;position:relative;background:var(--panel)}
+.hero-panel{padding:72px 40px 64px;max-width:860px;margin:0 auto;position:relative;background-color:var(--panel)}
 .hero-panel .fan{position:absolute;left:50%;bottom:0;width:640px;max-width:120%;height:320px;transform:translateX(-50%);opacity:0}
 .js .hero-panel .fan{animation:fandraw 1.6s var(--ease) .2s forwards}
 @keyframes fandraw{from{opacity:0;transform:translateX(-50%) rotate(-8deg)}to{opacity:.42;transform:translateX(-50%) rotate(0)}}

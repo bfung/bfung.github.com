@@ -95,7 +95,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;let
 
 /* ============ RESUME HEADER ============ */
 .rhead{padding:150px 0 70px}
-.rhead-panel{padding:56px 40px;max-width:820px;margin:0 auto;background:var(--panel)}
+.rhead-panel{padding:56px 40px;max-width:820px;margin:0 auto;background-color:var(--panel)}
 .rhead h1{font-size:clamp(2.2rem,6vw,3.8rem);color:var(--champagne)}
 .rhead .role{font-family:var(--caps);font-size:.78rem;letter-spacing:.3em;color:var(--gold);margin:1.1rem 0}
 .rhead .summary{max-width:60ch;margin:0 auto 1.4rem;color:var(--champagne);font-size:1rem}

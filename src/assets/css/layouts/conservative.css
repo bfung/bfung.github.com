@@ -114,7 +114,7 @@ section.block{max-width:var(--measure);margin:0 auto;padding:3.5rem 0;scroll-mar
   font-family:var(--serif);font-size:3.2em;float:left;line-height:.9;
   padding-right:.12em;color:var(--oxblood);
 }
-.about p{margin-bottom:1.2rem}
+#about p{margin-bottom:1.2rem}
 .linkline{text-align:center;margin-top:2rem;font-size:.95rem;color:var(--muted)}
 .linkline a{color:var(--oxblood);text-decoration:none;margin:0 .45rem;position:relative}
 .linkline a::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:100%;background:var(--oxblood);transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
