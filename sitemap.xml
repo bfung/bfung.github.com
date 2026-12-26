@@ -11,7 +11,17 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bfung.github.io/vibe-redesign/</loc>
+    <loc>https://bfung.github.io/guides/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bfung.github.io/projects/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bfung.github.io/cve-by-quarter/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -21,24 +31,9 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://bfung.github.io/cve-by-quarter/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://bfung.github.io/fed-dot-plots/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bfung.github.io/projects/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bfung.github.io/guides/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bfung.github.io/guides/personal-website-muse-github-pages/</loc>
@@ -46,37 +41,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bfung.github.io/vibe-redesign/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bfung.github.io/guides/personal-website-muse-github-pages/prompts/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://bfung.github.io/vibe-redesign/conservative/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://bfung.github.io/vibe-redesign/experimental/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://bfung.github.io/vibe-redesign/mid-century/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://bfung.github.io/vibe-redesign/conservative/resume/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://bfung.github.io/vibe-redesign/experimental/resume/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://bfung.github.io/vibe-redesign/mid-century/resume/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -91,22 +61,42 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://bfung.github.io/vibe-redesign/tech-modern/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://bfung.github.io/vibe-redesign/tech-modern/resume/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://bfung.github.io/vibe-redesign/classic-indigo/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://bfung.github.io/vibe-redesign/classic-indigo/resume/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://bfung.github.io/vibe-redesign/conservative/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://bfung.github.io/vibe-redesign/conservative/resume/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://bfung.github.io/vibe-redesign/experimental/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://bfung.github.io/vibe-redesign/experimental/resume/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://bfung.github.io/vibe-redesign/mid-century/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://bfung.github.io/vibe-redesign/mid-century/resume/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -137,6 +127,16 @@
   </url>
   <url>
     <loc>https://bfung.github.io/vibe-redesign/swiss/resume/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://bfung.github.io/vibe-redesign/tech-modern/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://bfung.github.io/vibe-redesign/tech-modern/resume/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

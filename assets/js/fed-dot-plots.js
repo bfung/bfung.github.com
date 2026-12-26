@@ -276,7 +276,7 @@
         // dark-purple low end vanished against the dark card.
         colorscale: [[0, '#38bdf8'], [0.5, '#818cf8'], [1, '#f59e0b']],
         colorbar: {
-          title: 'SEP vintage',
+          title: { text: 'SEP vintage' },
           tickvals: cb.vals,
           ticktext: cb.text,
           len: 0.7,
@@ -399,27 +399,30 @@
         bgcolor: 'rgba(0,0,0,0)',
         camera: { eye: { x: 1.6, y: -1.4, z: 1.0 } },
         xaxis: {
-          title: 'SEP vintage',
+          title: { text: 'SEP vintage', font: { size: narrow ? 13 : 12 } },
           tickvals: ticks.vals, ticktext: ticks.text,
           gridcolor: t.grid, zerolinecolor: t.grid,
-          tickfont: { size: narrow ? 12 : 11 }, titlefont: { size: narrow ? 13 : 12 }
+          tickfont: { size: narrow ? 12 : 11 }
         },
         yaxis: {
-          title: 'Target year',
+          title: { text: 'Target year', font: { size: narrow ? 13 : 12 } },
           range: [bounds.yearMin - 0.5, bounds.yearMax + 0.5],
           tickvals: yticks.vals, ticktext: yticks.text,
           gridcolor: t.grid, zerolinecolor: t.grid,
-          tickfont: { size: narrow ? 12 : 11 }, titlefont: { size: narrow ? 13 : 12 }
+          tickfont: { size: narrow ? 12 : 11 }
         },
         zaxis: {
           // Short title on narrow screens: the full "Federal funds rate
           // (%)" clipped at the left edge at 356px wide.
-          title: narrow ? 'Rate (%)' : 'Federal funds rate (%)',
+          title: {
+            text: narrow ? 'Rate (%)' : 'Federal funds rate (%)',
+            font: { size: narrow ? 13 : 12 }
+          },
           range: [-0.5, 6.5],
           dtick: narrow ? 2 : 1,
           ticksuffix: '%',
           gridcolor: t.grid, zerolinecolor: t.grid,
-          tickfont: { size: narrow ? 12 : 11 }, titlefont: { size: narrow ? 13 : 12 }
+          tickfont: { size: narrow ? 12 : 11 }
         }
       }
     };
@@ -444,7 +447,12 @@
     // The modebar's camera/download icons overlapped the colourbar and
     // legend at phone width, so it is hidden below 700px; the "Reset 3D
     // view" button in the controls covers the camera reset instead.
-    return { responsive: true, displaylogo: false, displayModeBar: !isNarrow() };
+    // showSendToCloud: Plotly 4 adds a "Share chart" modebar button by
+    // default; the site has no third-party loads, so keep it off.
+    return {
+      responsive: true, displaylogo: false, displayModeBar: !isNarrow(),
+      showSendToCloud: false
+    };
   }
 
   function renderLr() {
@@ -532,13 +540,13 @@
         font: { size: isNarrow() ? 13 : 12 }
       },
       xaxis: {
-        title: 'SEP vintage',
+        title: { text: 'SEP vintage' },
         nticks: isNarrow() ? 5 : 10,
         gridcolor: t.grid, zerolinecolor: t.grid,
         tickfont: { size: isNarrow() ? 12 : 11 }
       },
       yaxis: {
-        title: 'Federal funds rate (%)',
+        title: { text: 'Federal funds rate (%)' },
         range: [1.5, 5],
         dtick: 0.5,
         ticksuffix: '%',
@@ -563,7 +571,7 @@
 
   // Tap-to-inspect: hover does not exist on a phone, so a tap on a dot
   // (or a median point) writes its detail into the box below the chart
-  // instead. plotly_click fires for gl3d scenes on touch in Plotly 2.25+.
+  // instead. plotly_click fires for gl3d scenes on touch.
   function setDetail(html) { detailEl.innerHTML = '<p>' + html + '</p>'; }
   function setLrDetail(html) { lrDetailEl.innerHTML = '<p>' + html + '</p>'; }
   // Bound per panel: Plotly.purge() on the Longer-run panel removes
