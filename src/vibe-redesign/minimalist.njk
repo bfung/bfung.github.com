@@ -15,6 +15,8 @@
 <meta name="twitter:title" content="Benson Fung — Minimalist | VibeRedesign">
 <meta name="twitter:description" content="Radical restraint: one narrow column, near-black on white, typography carrying everything.">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#05070a">
 <!-- Color palette: independent of this layout; sets data-palette before paint. See src/assets/js/palette.js. -->
 <script src="{{ '/assets/js/palette.js' | cacheBust }}"></script>
 <style>
@@ -125,7 +127,7 @@ footer.site .sep{margin:0 .5rem;color:var(--hairline)}
 </style>
 <link rel="stylesheet" href="{{ '/assets/css/palettes.css' | cacheBust }}">
   <!-- Datadog RUM -->
-  <script src="/assets/js/rum-init.js?v=1.0.0" defer></script>
+  <script src="{{ '/assets/js/rum-init.js' | cacheBust }}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

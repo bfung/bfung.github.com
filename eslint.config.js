@@ -29,7 +29,7 @@ export default [
       sourceType: "script",
       globals: {
         ...globals.browser,
-        // CDN libraries loaded by the pages that use them.
+        // Self-hosted vendor libraries (see eleventy.config.js).
         d3: "readonly",
         Plotly: "readonly",
         // familytreeme.js exposes a CommonJS export guard for Node tests.

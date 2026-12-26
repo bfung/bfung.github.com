@@ -93,18 +93,17 @@ const site = JSON.parse(read("src/_data/site.json"));
 }
 
 // --- Version sync ----------------------------------------------------------
-// Hardcoded ?v=<semver> cache-bust queries in templates and the RUM
-// init version must match package.json (see AGENTS.md Analytics).
+// Asset URLs use the cacheBust filter (content hash), never a hardcoded
+// ?v=<semver> query that someone must remember to bump; the RUM init
+// version must match package.json (see AGENTS.md Analytics).
 {
   for (const file of walk(join(root, "src"), [".njk"])) {
     const text = readFileSync(file, "utf8");
     for (const m of text.matchAll(/\?v=(\d+\.\d+\.\d+)/g)) {
-      if (m[1] !== pkg.version) {
-        fail(
-          rel(file),
-          `hardcoded ?v=${m[1]} must equal package.json version ${pkg.version}`,
-        );
-      }
+      fail(
+        rel(file),
+        `hardcoded ?v=${m[1]} cache-bust query is banned; use the cacheBust filter`,
+      );
     }
   }
   const rumSrc = read("src/assets/js/rum-init.src.js");
@@ -223,11 +222,164 @@ for (const file of htmlFiles) {
   }
 }
 
+// --- Offline / PWA ---------------------------------------------------------
+// The whole site must work without a network after the first visit
+// (AGENTS.md "Offline / PWA"): docs/sw.js precaches every built file
+// (except crawler/marker files), the manifest is valid with real
+// icons, every page links the manifest + theme-color, and no built
+// page loads anything from another origin. Outbound <a href> links
+// are fine; Datadog RUM beacons inside the generated rum-init.js
+// bundle are the one deliberate exception.
+{
+  const swPath = join(docsDir, "sw.js");
+  if (!existsSync(swPath)) {
+    fail("docs/sw.js", "service worker must exist in built output");
+  } else {
+    const sw = readFileSync(swPath, "utf8");
+    const precacheMatch = sw.match(/const PRECACHE = (\[[\s\S]*?\]);/);
+    let precache;
+    try {
+      precache = precacheMatch ? JSON.parse(precacheMatch[1]) : [];
+    } catch {
+      precache = [];
+    }
+    if (!precache.length) {
+      fail("docs/sw.js", "PRECACHE list must be present and non-empty");
+    }
+    const precached = new Set(precache);
+    const excluded = new Set([
+      "sitemap.xml",
+      "robots.txt",
+      ".nojekyll",
+      "sw.js",
+    ]);
+    for (const file of walk(docsDir)) {
+      const relPath = relative(docsDir, file).split("\\").join("/");
+      if (excluded.has(relPath) || relPath.endsWith(".map")) continue;
+      if (!precached.has(`/${relPath}`)) {
+        fail(
+          "docs/sw.js",
+          "every built file must be precached for offline use",
+          `/${relPath} missing from PRECACHE`,
+        );
+      }
+    }
+    for (const url of precache) {
+      if (!existsSync(join(docsDir, url))) {
+        fail("docs/sw.js", "precached URL must exist in docs/", url);
+      }
+    }
+  }
+
+  const manifestPath = join(docsDir, "manifest.webmanifest");
+  if (!existsSync(manifestPath)) {
+    fail("docs/manifest.webmanifest", "PWA manifest must exist in output");
+  } else {
+    let manifest = null;
+    try {
+      manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+    } catch (err) {
+      fail(
+        "docs/manifest.webmanifest",
+        "manifest must be valid JSON",
+        err.message,
+      );
+    }
+    if (manifest) {
+      for (const field of ["name", "short_name", "start_url", "display"]) {
+        if (!manifest[field]) {
+          fail("docs/manifest.webmanifest", `manifest needs ${field}`);
+        }
+      }
+      const iconSizes = new Set();
+      for (const icon of manifest.icons || []) {
+        iconSizes.add(icon.sizes);
+        if (!icon.src || !existsSync(urlToDocsPath(icon.src))) {
+          fail(
+            "docs/manifest.webmanifest",
+            "manifest icon must exist in docs/",
+            icon.src || "(no src)",
+          );
+        }
+      }
+      for (const size of ["192x192", "512x512"]) {
+        if (!iconSizes.has(size)) {
+          fail("docs/manifest.webmanifest", `manifest needs a ${size} icon`);
+        }
+      }
+    }
+  }
+
+  const isExternal = (url) =>
+    /^(?:https?:)?\/\//.test(url) &&
+    !url.startsWith(`${site.url}/`) &&
+    url !== site.url;
+  const bannedHosts =
+    /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|gravatar\.com/;
+  for (const file of htmlFiles) {
+    const text = readFileSync(file, "utf8");
+    if (!text.includes('rel="manifest"')) {
+      fail(rel(file), "built page must link the PWA manifest");
+    }
+    if (!text.includes('name="theme-color"')) {
+      fail(rel(file), "built page must set a theme-color");
+    }
+    if (bannedHosts.test(text)) {
+      fail(rel(file), "built page must not reference a third-party load host");
+    }
+    // Runtime loads only: src/href on load-bearing tags, not <a href>.
+    for (const m of text.matchAll(
+      /<(?:link|script|img|iframe|source|video|audio|embed|input)\b[^>]*?\b(?:src|href)="([^"]+)"/g,
+    )) {
+      if (isExternal(m[1])) {
+        fail(rel(file), "no external runtime loads (offline site)", m[1]);
+      }
+    }
+    for (const m of text.matchAll(
+      /<meta[^>]+(?:property="og:image"|name="twitter:image")[^>]+content="([^"]+)"/g,
+    )) {
+      if (!m[1].startsWith(`${site.url}/`)) {
+        fail(rel(file), "og/twitter image must be same-origin", m[1]);
+      }
+    }
+  }
+  for (const file of walk(docsDir, [".css"])) {
+    const text = readFileSync(file, "utf8");
+    if (bannedHosts.test(text)) {
+      fail(rel(file), "built CSS must not reference a third-party load host");
+    }
+    for (const m of text.matchAll(
+      /(?:url\(\s*['"]?|@import\s+['"])([^'")]+)/g,
+    )) {
+      if (isExternal(m[1].trim())) {
+        fail(rel(file), "no external CSS loads (offline site)", m[1]);
+      }
+    }
+  }
+  for (const file of walk(docsDir, [".js"])) {
+    const relPath = rel(file);
+    // Generated RUM bundle (Datadog beacons) and minified vendor
+    // bundles are exempt from source scanning; their load URLs are
+    // checked in the HTML above.
+    if (relPath === "docs/assets/js/rum-init.js") continue;
+    if (relPath.startsWith("docs/assets/js/vendor/")) continue;
+    const text = readFileSync(file, "utf8");
+    if (bannedHosts.test(text)) {
+      fail(relPath, "built JS must not reference a third-party load host");
+    }
+    for (const m of text.matchAll(/\bfetch\(\s*['"]([^'"]+)['"]/g)) {
+      if (isExternal(m[1])) {
+        fail(relPath, "no external fetch targets (offline site)", m[1]);
+      }
+    }
+  }
+}
+
 if (failures.length) {
   console.error(`check-site: ${failures.length} failure(s)`);
   for (const f of failures) console.error(`  ✖ ${f}`);
   process.exit(1);
 }
 console.log(
-  `check-site: OK (${htmlFiles.length} built pages, palette/version/PII/links/sitemap/_data schemas)`,
+  `check-site: OK (${htmlFiles.length} built pages, palette/version/PII/links/sitemap/_data schemas/offline)`,
 );

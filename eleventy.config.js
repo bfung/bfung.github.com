@@ -28,10 +28,38 @@ export default function (eleventyConfig) {
     }
   }
 
+  // Self-hosted vendor assets: exact-pinned npm packages passthrough-
+  // copied straight from node_modules, so no CDN is loaded at runtime
+  // (the site must work fully offline after the first visit) and no
+  // vendor blob is committed to the repo. D3 and Plotly keep their
+  // browser globals (d3 / Plotly); Plotly is the gl3d partial bundle
+  // (scatter3d + mesh3d + scatter, the only traces the Fed page uses).
+  // The fonts are the latin/latin-ext variable woff2 files wired up in
+  // src/assets/css/fonts.css. See AGENTS.md "Offline / PWA".
+  const vendorFiles = {
+    "node_modules/d3/dist/d3.min.js": "assets/js/vendor/d3.min.js",
+    "node_modules/plotly.js-gl3d-dist-min/plotly-gl3d.min.js":
+      "assets/js/vendor/plotly-gl3d.min.js",
+    "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2":
+      "assets/fonts/inter-latin-wght-normal.woff2",
+    "node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2":
+      "assets/fonts/inter-latin-ext-wght-normal.woff2",
+    "node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2":
+      "assets/fonts/outfit-latin-wght-normal.woff2",
+    "node_modules/@fontsource-variable/outfit/files/outfit-latin-ext-wght-normal.woff2":
+      "assets/fonts/outfit-latin-ext-wght-normal.woff2",
+  };
+  eleventyConfig.addPassthroughCopy(vendorFiles);
+  // Served URL -> source file, so cacheBust can hash vendor files too.
+  const vendorSources = Object.fromEntries(
+    Object.entries(vendorFiles).map(([src, dest]) => [`/${dest}`, src]),
+  );
+
   // Passthrough copy for root-level files
   eleventyConfig.addPassthroughCopy({
     "src/robots.txt": "robots.txt",
     "src/.nojekyll": ".nojekyll",
+    "src/manifest.webmanifest": "manifest.webmanifest",
   });
 
   // Cache-busting: append a short content hash to local asset URLs so
@@ -41,7 +69,8 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("cacheBust", (url) => {
     try {
-      const file = join("src", String(url).replace(/^\//, "").split("?")[0]);
+      const path = String(url).split("?")[0];
+      const file = vendorSources[path] || join("src", path.replace(/^\//, ""));
       const hash = createHash("md5")
         .update(readFileSync(file))
         .digest("hex")

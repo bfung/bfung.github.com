@@ -3,7 +3,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "properties": {
-    "avatar": { "format": "uri", "type": "string" },
+    "avatar": { "pattern": "^/assets/img/", "type": "string" },
     "location": { "minLength": 1, "type": "string" },
     "locationLong": { "minLength": 1, "type": "string" },
     "socials": {

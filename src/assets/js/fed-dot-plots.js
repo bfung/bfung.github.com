@@ -667,7 +667,7 @@
     renderTable();
     waitForPlotly(25, function (ok) {
       if (!ok) {
-        fail('Plotly.js did not load (jsDelivr CDN). The chart needs it; the table above and the JSON download still work.');
+        fail('Plotly.js did not load. The chart needs it; the table above and the JSON download still work.');
         return;
       }
       render();

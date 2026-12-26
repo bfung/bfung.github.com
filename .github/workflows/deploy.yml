@@ -88,6 +88,8 @@ jobs:
         run: |
           test -f docs/index.html
           test -f docs/assets/js/rum-init.js
+          test -f docs/sw.js
+          test -f docs/manifest.webmanifest
           test -f docs/.nojekyll
           missing=$(grep -rL 'rum-init\.js' docs --include='*.html' || true)
           if [ -n "$missing" ]; then

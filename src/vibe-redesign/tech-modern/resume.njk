@@ -15,6 +15,8 @@
 <meta name="twitter:title" content="Résumé — Tech Modern layout | VibeRedesign">
 <meta name="twitter:description" content="Changelog-style résumé: dark substrate, mono metadata, luminous cyan.">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#05070a">
 <meta name="color-scheme" content="light dark">
 <!-- Color palette: loaded synchronously in <head>, before the stylesheets,
      so palette.js sets data-palette before first paint. Palette = colors
@@ -165,7 +167,7 @@ footer{border-top:1px solid var(--border-soft);padding:2.2rem 0 2.6rem;margin-to
      token remaps win. -->
 <link rel="stylesheet" href="{{ '/assets/css/palettes.css' | cacheBust }}">
   <!-- Datadog RUM -->
-  <script src="/assets/js/rum-init.js?v=1.0.0" defer></script>
+  <script src="{{ '/assets/js/rum-init.js' | cacheBust }}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

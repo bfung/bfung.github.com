@@ -8,9 +8,11 @@ eleventyExcludeFromCollections: true
     <meta charset="UTF-8">
     <title>Resume | Benson Fung</title>
     <link rel="canonical" href="{{ site.url }}/resume/">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#05070a">
     <meta http-equiv="refresh" content="0; url=/resume/">
     <script>window.location.replace("/resume/");</script>
-    <script src="/assets/js/rum-init.js" defer></script>
+    <script src="{{ '/assets/js/rum-init.js' | cacheBust }}" defer></script>
   </head>
   <body>
     <p>This page has moved to <a href="/resume/">/resume/</a>.</p>

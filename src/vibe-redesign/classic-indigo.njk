@@ -7,7 +7,7 @@ permalink: /vibe-redesign/classic-indigo/index.html
 
 <section class="hero-section">
   <div class="avatar-container">
-    <img src="{{ profile.avatar }}?s=192" alt="Benson Fung Profile Picture" class="avatar" width="96" height="96" loading="eager">
+    <img src="{{ profile.avatar | cacheBust }}" alt="Benson Fung Profile Picture" class="avatar" width="96" height="96" loading="eager">
   </div>
   <h1>{{ site.name }}</h1>
   <p class="hero-tagline">
