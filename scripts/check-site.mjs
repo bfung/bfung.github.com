@@ -187,8 +187,11 @@ for (const file of htmlFiles) {
   }
 }
 
-// Sitemap: every loc exists, and every built page is listed except the
-// 404 page and the resume.html redirect stub.
+// Sitemap (generated from the page collection): no duplicate locs,
+// every loc exists, and every built page is listed except the 404 page
+// and the resume.html redirect stub. This stays an independent check:
+// it compares built HTML files against the sitemap, so a generation
+// bug (wrong exclusion, bad URL) still fails here.
 {
   const sitemapPath = join(docsDir, "sitemap.xml");
   if (!existsSync(sitemapPath)) {
@@ -204,6 +207,9 @@ for (const file of htmlFiles) {
         continue;
       }
       const path = loc.slice(site.url.length) || "/";
+      if (locPaths.has(path)) {
+        fail("docs/sitemap.xml", "sitemap loc must not be duplicated", loc);
+      }
       locPaths.add(path);
       if (!existsSync(urlToDocsPath(path))) {
         fail("docs/sitemap.xml", "sitemap loc must exist in docs/", loc);

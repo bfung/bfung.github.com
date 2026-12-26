@@ -62,6 +62,36 @@ export default function (eleventyConfig) {
     "src/manifest.webmanifest": "manifest.webmanifest",
   });
 
+  // Sitemap entries, generated from the page collection so new pages
+  // appear automatically. Templates opt out with
+  // eleventyExcludeFromCollections (404, resume.html redirect stub, the
+  // sitemap itself). Priority is by URL shape, preserving the values
+  // the old hand-maintained list used; no lastmod (a build-date stamp
+  // on every deploy would be dishonest to crawlers). Sorted by
+  // priority, then URL, so output is deterministic.
+  eleventyConfig.addCollection("sitemap", (collectionApi) =>
+    collectionApi
+      .getAll()
+      .filter((item) => item.url && item.url.endsWith("/"))
+      .map((item) => {
+        const url = item.url;
+        let priority = 0.6;
+        if (url === "/") priority = 1.0;
+        else if (url === "/resume/") priority = 0.8;
+        else if (url === "/projects/" || url === "/guides/") priority = 0.7;
+        else if (url.startsWith("/vibe-redesign/") && url !== "/vibe-redesign/")
+          priority = 0.5;
+        else if (url.startsWith("/guides/") && url.split("/").length > 4)
+          priority = 0.5;
+        return { url, priority: priority.toFixed(1) };
+      })
+      .sort(
+        (a, b) =>
+          b.priority - a.priority ||
+          (a.url < b.url ? -1 : a.url > b.url ? 1 : 0),
+      ),
+  );
+
   // Build-time year for footer copyright lines (no client JS needed).
   eleventyConfig.addGlobalData("buildYear", new Date().getFullYear());
 
