@@ -300,6 +300,14 @@
     flex: none;
   }
 
+  /* --- Footer --- */
+  /* Same centered column as .content-wrapper and .header-container,
+     so the footer text aligns with the body content at every width. */
+  .footer-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 var(--space-md);
+  }
 
   /* --- Responsive Mobile Navigation (progressively enhanced) --- */
   /* The hamburger toggle only appears on small screens when JS is available.
