@@ -112,7 +112,10 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") {
     const key = navigationKey(url.pathname);
     event.respondWith(
-      fetch(request)
+      // no-cache forces revalidation, so a deploy's HTML (and the
+      // asset hashes it references) is never served stale from the
+      // browser HTTP cache on the first load after publishing.
+      fetch(request, { cache: "no-cache" })
         .then((response) => {
           if (response.ok) {
             const copy = response.clone();
@@ -133,19 +136,25 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    caches.match(request, { ignoreSearch: true }).then(
+    // Exact match only (query string included): a changed asset's new
+    // ?v=<hash> misses and is fetched fresh, instead of ignoreSearch
+    // matching the previous deploy's precached copy. Offline, the
+    // network fetch rejects and the precache answers ignoreSearch.
+    caches.match(request).then(
       (hit) =>
         hit ||
-        fetch(request).then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches
-              .open(CACHE)
-              .then((cache) => cache.put(request, copy))
-              .catch(() => {});
-          }
-          return response;
-        }),
+        fetch(request)
+          .then((response) => {
+            if (response.ok) {
+              const copy = response.clone();
+              caches
+                .open(CACHE)
+                .then((cache) => cache.put(request, copy))
+                .catch(() => {});
+            }
+            return response;
+          })
+          .catch(() => caches.match(request, { ignoreSearch: true })),
     ),
   );
 });
