@@ -35,6 +35,10 @@ on:
   pull_request:
     branches: [master]
   workflow_dispatch:
+  # Annual rebuild on Jan 1 (08:00 UTC = midnight Pacific) so the
+  # build-time footer year rolls over without a code change.
+  schedule:
+    - cron: "0 8 1 1 *"
 
 jobs:
   check:
